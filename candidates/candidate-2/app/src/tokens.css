@@ -1,0 +1,55 @@
+/* STACKCHECK design tokens — compiled from the locked Mobbin skeleton
+   (design/references/mobbin-primary.png, Lovable security-scan screen) and the
+   adapted swiss-signal direction: warm paper, ink pill, one red signal colour.
+   Every UI style binds to these variables; no ad-hoc colours or radii. */
+
+@import url("https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap");
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #f7f5f0;
+  --bg-surface: #ffffff;
+  --bg-sunken: #efede6;
+
+  /* Lines */
+  --border-subtle: #e4e0d6;
+  --border-strong: #cfcabe;
+
+  /* Text */
+  --text-primary: #1c1a15;
+  --text-muted: #6d695d;
+
+  /* Accent — primary action only, never decorative */
+  --accent-primary: #191713;
+  --accent-primary-ink: #faf8f3;
+
+  /* Status — colour never alone; always paired with a word */
+  --status-success: #1d6a4c;
+  --status-success-tint: #e7f1ec;
+  --status-warning: #8a5a08;
+  --status-warning-tint: #f5ecdb;
+  --status-danger: #b32a18;
+  --status-danger-tint: #fbeae6;
+
+  /* Type */
+  --font-display: "Schibsted Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Schibsted Grotesk", "Segoe UI", sans-serif;
+  --font-data: "Geist Mono", ui-monospace, monospace;
+
+  /* Spacing — 4px scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 48px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+
+  /* Elevation — one soft shadow, the input card only */
+  --shadow-sm: 0 1px 2px rgba(28, 26, 21, 0.06);
+  --shadow-lift: 0 8px 24px rgba(28, 26, 21, 0.08);
+}

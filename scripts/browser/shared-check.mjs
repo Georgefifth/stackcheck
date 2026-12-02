@@ -54,7 +54,10 @@ try {
   ok(body.includes("cached as of 2026-12-02"), "cached-as-of label rendered");
   await page.screenshot({ path: `${outDir}/desktop-result.png` });
 
-  // ---------- representative product-use case (user-pasted input, outside the bundled example)
+  // ---------- representative product-use case (user-pasted input, outside the bundled example).
+  // Fresh load per case: the contract's flows start from the Check screen, so we never assume the
+  // compose box survives a screen transition (harness neutral to the Report layout).
+  await page.goto(url, { waitUntil: "networkidle" });
   const box = page.locator("textarea").first();
   await box.fill(composeText);
   await page.getByRole("button", { name: /check this stack/i }).click();
@@ -69,25 +72,27 @@ try {
   ok(rep2.includes("weak signal"), "representative: weak-signal chips rendered");
   ok((rep2.match(/users? reported/g) || []).length >= 4, "representative: per-card report counts rendered");
 
-  // ---------- error path (bad input preserved)
-  await box.fill("hello world");
+  // ---------- error path (bad input preserved) — fresh load back to the Check screen
+  await page.goto(url, { waitUntil: "networkidle" });
+  const box2 = page.locator("textarea").first();
+  await box2.fill("hello world");
   await page.getByRole("button", { name: /check this stack/i }).click();
   await page.getByText(/paste a docker compose file/i).first().waitFor({ timeout: 10000 });
   ok(true, "bad input: plain message shown");
-  ok((await box.inputValue()) === "hello world", "bad input: typed text preserved");
+  ok((await box2.inputValue()) === "hello world", "bad input: typed text preserved");
 
   // ---------- mobile: first + result, no horizontal scroll
   const mob = await browser.newContext({ viewport: { width: 390, height: 760 }, isMobile: true, hasTouch: true });
   const mpage = await mob.newPage();
   await mpage.goto(url, { waitUntil: "networkidle" });
+  const pill = await mpage.getByRole("button", { name: /check this stack/i }).boundingBox().catch(() => null);
+  ok(!!pill && pill.height >= 44, "mobile: primary action at least 44px tall (first state)");
   await mpage.screenshot({ path: `${outDir}/mobile.png` });
   await mpage.getByRole("button", { name: /check this stack/i }).click();
   await mpage.getByText(/checked \d+ service/i).first().waitFor({ timeout: 15000 });
   await mpage.screenshot({ path: `${outDir}/mobile-result.png` });
   const overflow = await mpage.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   ok(overflow <= 1, "mobile 390px: no horizontal scrolling", `overflow ${overflow}px`);
-  const pill = await mpage.getByRole("button", { name: /check this stack/i }).boundingBox().catch(() => null);
-  ok(!!pill && pill.height >= 44, "mobile: primary action at least 44px tall");
 } finally {
   await browser.close();
 }

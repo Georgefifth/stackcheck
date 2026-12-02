@@ -1,0 +1,297 @@
+{
+  "asOf": "2026-12-02",
+  "exampleCompose": "services:\n  jellyfin:\n    image: jellyfin/jellyfin:12.3\n  gitea:\n    image: gitea/gitea:1.25.4\n  nginx:\n    image: nginx:1.27\n  redis:\n    image: redis:7.2\n  postgres:\n    image: postgres:16.4\n",
+  "representativeCompose": "services:\n  grafana:\n    image: grafana/grafana:13.1.4\n  jellyfin:\n    image: jellyfin/jellyfin:12.3\n  immich-server:\n    image: ghcr.io/immich-app/immich-server:v3.1.0\n  vaultwarden:\n    image: vaultwarden/server:1.36.0\n  paperless-ngx:\n    image: ghcr.io/paperless-ngx/paperless-ngx:3.3.0\n",
+  "seededCorrupted": {
+    "service": "grafana",
+    "source": "https://github.com/grafana/grafana/issues/138872",
+    "quote": "After upgrading from 13.1.4 to 13.3.1, every public (shared) dashboard page GET /public-dashboards/:accessToken returns HTTP 404 with the error page \"Failed to load config\"."
+  },
+  "services": {
+    "grafana/grafana:13.1.4": {
+      "service": "grafana",
+      "repo": "grafana/grafana",
+      "coveredUntil": "13.3.1",
+      "rePin": "re-pin grafana/grafana:13.1.4 (the tag your stack installs now) before upgrading",
+      "releaseNotes": null,
+      "reports": [
+        {
+          "id": "grafana-138872",
+          "source": "https://github.com/grafana/grafana/issues/138872",
+          "apiPath": "/repos/grafana/grafana/issues/138872",
+          "commentsApiPath": "/repos/grafana/grafana/issues/138872/comments",
+          "title": "Public dashboards: page returns 500 \"Failed to get settings\" — preferences/merged 403 \"namespace mismatch\" for anonymous identity (regression 13.1.4 → 13.3.1)",
+          "reporter": "Edgar-ZP",
+          "affectedVersion": "13.3.1",
+          "classification": "finding",
+          "symptom": "public dashboard pages return HTTP 500 after the upgrade",
+          "quote": "After upgrading from 13.1.4 to 13.3.1, every public (shared) dashboard page GET /public-dashboards/:accessToken returns HTTP 500 with the error page \"Failed to get settings\".",
+          "quoteKind": "issue body",
+          "rawSource": "### What happened?\n\n  After upgrading from 13.1.4 to 13.3.1, every public (shared) dashboard page GET /public-dashboards/:accessToken returns HTTP 500 with the error page \"Failed to get settings\". This includes unknown/invalid tokens.\n\n  The public dashboard API keeps working:\n\n  - GET /api/public/dashboards/:accessToken → 200\n  - panel query endpoints → 200 (browser tabs that were already open keep refreshing)\n\n  Only the HTML/index render fails.\n\n  Server log at info level:\n\n  logger=context userId=0 orgId=5 uname= level=error msg=\"Failed to get settings\" error=unknown\n  logger=context userId=0 orgId=5 uname= level=error msg=\"Request Completed\" method=GET path=/public-dashboards/<token> status=500 handler=/public-dashboards/:accessToken status_source=server\n\n  At debug level, the index render calls the preferences API for the dashboard's org namespace while the request identity is the anonymous identity in a different org:\n\n  logger=grafana-apiserver level=debug msg=Request verb=GET url=http://localhost/apis/preferences.grafana.app/v1/namespaces/org-6/preferences/merged\n  logger=grafana-apiserver level=debug msg=Response status=\"403 Forbidden\" milliseconds=1\n  logger=grafana-apiserver level=debug msg=\"Body was not decodable (unable to check for Status)\" err=\"Object 'Kind' is missing in '{\\\"metadata\\\":{},\\\"status\\\":\\\"Failure\\\",\\\"message\\\":\\\"namespace\n  mismatch\\\",\\\"reason\\\":\\\"Forbidden\\\",\\\"code\\\":403}\\n'\"\n  logger=context userId=0 orgId=5 uname= level=error msg=\"Failed to get settings\" error=unknown\n  logger=context userId=0 orgId=5 uname= level=error msg=\"Request Completed\" method=GET path=/public-dashboards/<token> status=500\n\n  So the 403 from preferences/merged is surfaced as error=unknown, which aborts setIndexViewData and returns a 500.\n\n  In 13.1.4 the same requests only logged a harmless\n  logger=context userId=0 orgId=5 level=info msg=\"Access denied\" id=anonymous:0 permissions=\"action:teams:read scopes:\"\n  and the page rendered fine.\n\n\n### What did you expect to happen?\n\n  The public dashboard page renders as it did in 13.1.4. If merged preferences can't be resolved for the anonymous or public identity, fall back to defaults rather than failing the whole index render.\n\n\n### Did this work before?\n\n  Yes, on 13.1.4. It broke immediately after upgrading to 13.3.1: the first error came 36 seconds after startup. Reviewing the v13.3.1...v13.3.2 diff, nothing touches this path, so 13.3.2 is expected to be affected as well (not tested).\n\n\n### How do we reproduce it?\n\n  1. Multi-org Grafana with PostgreSQL backend.\n  2. Enable anonymous auth for org A ([auth.anonymous] enabled = true, org_name = <org A>). In our case org A has id 5.\n  3. In a different org B (in our case id 6; also seen for dashboards in orgs 7 and 10), create a dashboard and enable public sharing (public dashboard / shared dashboard, \"anyone with the link\").\n  4. Open /public-dashboards/<accessToken> in a browser without a session.\n  5. Result: HTTP 500 \"Failed to get settings\". With debug logging: preferences/merged → 403 namespace mismatch.\n\n  Not yet verified by us:\n  - whether a public dashboard in the anonymous org itself renders correctly;\n  - whether disabling anonymous auth avoids the issue.\n\n\n\n### Is the bug inside a dashboard panel?\n\n  No. It's the index/page render of /public-dashboards/:accessToken.\n\n\n### Environment (with versions)?\n\n  - Grafana version: 13.3.1 (grafana/grafana:13.3.1-ubuntu, OSS); previously 13.1.4\n  - Deployment: Docker on Linux, PostgreSQL database\n  - Auth: anonymous enabled (single anonymous org), several orgs with public dashboards\n  - Browser: any (also reproducible with curl)\n  - Feature toggles: defaults (no preferences-related toggles set explicitly)\n\n\n### Grafana platform?\n\nDocker\n\n### Datasource(s)?\n\n_No response_",
+          "verdict": {
+            "text": "maintainers labelled this bug and a regression",
+            "link": "https://github.com/grafana/grafana/issues/138872"
+          },
+          "countedAccounts": [
+            "Edgar-ZP"
+          ],
+          "confirmations": [],
+          "related": []
+        }
+      ],
+      "seededCorruptedClaim": {
+        "id": "seeded-corrupted-grafana-138872",
+        "source": "https://github.com/grafana/grafana/issues/138872",
+        "title": "Public dashboards: page returns 500 \"Failed to get settings\" — preferences/merged 403 \"namespace mismatch\" for anonymous identity (regression 13.1.4 → 13.3.1)",
+        "reporter": "Edgar-ZP",
+        "affectedVersion": "13.3.1",
+        "classification": "seeded-corrupted",
+        "quote": "After upgrading from 13.1.4 to 13.3.1, every public (shared) dashboard page GET /public-dashboards/:accessToken returns HTTP 404 with the error page \"Failed to load config\".",
+        "quoteKind": "issue body",
+        "rawSource": "### What happened?\n\n  After upgrading from 13.1.4 to 13.3.1, every public (shared) dashboard page GET /public-dashboards/:accessToken returns HTTP 500 with the error page \"Failed to get settings\". This includes unknown/invalid tokens.\n\n  The public dashboard API keeps working:\n\n  - GET /api/public/dashboards/:accessToken → 200\n  - panel query endpoints → 200 (browser tabs that were already open keep refreshing)\n\n  Only the HTML/index render fails.\n\n  Server log at info level:\n\n  logger=context userId=0 orgId=5 uname= level=error msg=\"Failed to get settings\" error=unknown\n  logger=context userId=0 orgId=5 uname= level=error msg=\"Request Completed\" method=GET path=/public-dashboards/<token> status=500 handler=/public-dashboards/:accessToken status_source=server\n\n  At debug level, the index render calls the preferences API for the dashboard's org namespace while the request identity is the anonymous identity in a different org:\n\n  logger=grafana-apiserver level=debug msg=Request verb=GET url=http://localhost/apis/preferences.grafana.app/v1/namespaces/org-6/preferences/merged\n  logger=grafana-apiserver level=debug msg=Response status=\"403 Forbidden\" milliseconds=1\n  logger=grafana-apiserver level=debug msg=\"Body was not decodable (unable to check for Status)\" err=\"Object 'Kind' is missing in '{\\\"metadata\\\":{},\\\"status\\\":\\\"Failure\\\",\\\"message\\\":\\\"namespace\n  mismatch\\\",\\\"reason\\\":\\\"Forbidden\\\",\\\"code\\\":403}\\n'\"\n  logger=context userId=0 orgId=5 uname= level=error msg=\"Failed to get settings\" error=unknown\n  logger=context userId=0 orgId=5 uname= level=error msg=\"Request Completed\" method=GET path=/public-dashboards/<token> status=500\n\n  So the 403 from preferences/merged is surfaced as error=unknown, which aborts setIndexViewData and returns a 500.\n\n  In 13.1.4 the same requests only logged a harmless\n  logger=context userId=0 orgId=5 level=info msg=\"Access denied\" id=anonymous:0 permissions=\"action:teams:read scopes:\"\n  and the page rendered fine.\n\n\n### What did you expect to happen?\n\n  The public dashboard page renders as it did in 13.1.4. If merged preferences can't be resolved for the anonymous or public identity, fall back to defaults rather than failing the whole index render.\n\n\n### Did this work before?\n\n  Yes, on 13.1.4. It broke immediately after upgrading to 13.3.1: the first error came 36 seconds after startup. Reviewing the v13.3.1...v13.3.2 diff, nothing touches this path, so 13.3.2 is expected to be affected as well (not tested).\n\n\n### How do we reproduce it?\n\n  1. Multi-org Grafana with PostgreSQL backend.\n  2. Enable anonymous auth for org A ([auth.anonymous] enabled = true, org_name = <org A>). In our case org A has id 5.\n  3. In a different org B (in our case id 6; also seen for dashboards in orgs 7 and 10), create a dashboard and enable public sharing (public dashboard / shared dashboard, \"anyone with the link\").\n  4. Open /public-dashboards/<accessToken> in a browser without a session.\n  5. Result: HTTP 500 \"Failed to get settings\". With debug logging: preferences/merged → 403 namespace mismatch.\n\n  Not yet verified by us:\n  - whether a public dashboard in the anonymous org itself renders correctly;\n  - whether disabling anonymous auth avoids the issue.\n\n\n\n### Is the bug inside a dashboard panel?\n\n  No. It's the index/page render of /public-dashboards/:accessToken.\n\n\n### Environment (with versions)?\n\n  - Grafana version: 13.3.1 (grafana/grafana:13.3.1-ubuntu, OSS); previously 13.1.4\n  - Deployment: Docker on Linux, PostgreSQL database\n  - Auth: anonymous enabled (single anonymous org), several orgs with public dashboards\n  - Browser: any (also reproducible with curl)\n  - Feature toggles: defaults (no preferences-related toggles set explicitly)\n\n\n### Grafana platform?\n\nDocker\n\n### Datasource(s)?\n\n_No response_",
+        "countedAccounts": [
+          "Edgar-ZP"
+        ],
+        "confirmations": [],
+        "related": []
+      }
+    },
+    "jellyfin/jellyfin:12.3": {
+      "service": "jellyfin",
+      "repo": "jellyfin/jellyfin",
+      "coveredUntil": "12.4",
+      "rePin": "stay on jellyfin/jellyfin:12.3 and back up /config/encoding.xml before upgrading to 12.4",
+      "releaseNotes": {
+        "url": "https://github.com/jellyfin/jellyfin/releases/tag/v12.4",
+        "apiPath": "/repos/jellyfin/jellyfin/releases/tags/v12.4",
+        "tag": "v12.4",
+        "words": 63,
+        "excerpt": "This minor release brings several bugfixes to improve your Jellyfin experience. As always, please ensure you take a full backup before upgrading!",
+        "evidence": "The v12.4 notes are 63 words and say \"bugfixes\" only — nothing about hardware acceleration, encoding.xml or a reset."
+      },
+      "reports": [
+        {
+          "id": "jellyfin-18584",
+          "source": "https://github.com/jellyfin/jellyfin/issues/18584",
+          "apiPath": "/repos/jellyfin/jellyfin/issues/18584",
+          "commentsApiPath": "/repos/jellyfin/jellyfin/issues/18584/comments",
+          "title": "Migration to 12.4.0 silently resets HardwareAccelerationType to \"none\" (all transcodes fall back to CPU)",
+          "reporter": "DeathOfBalance",
+          "affectedVersion": 12.4,
+          "classification": "finding",
+          "symptom": "hardware acceleration silently reset",
+          "quote": "After upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, `/config/encoding.xml` was rewritten with `<HardwareAccelerationType>none</HardwareAccelerationType>` although NVIDIA NVENC hardware acceleration was configured and working before the upgrade. All transcodes silently fell back to `libx264` on the CPU (~350% CPU usage, stuttering playback) with no warning in the logs or the dashboard.",
+          "quoteKind": "issue body",
+          "rawSource": "### Description of the bug\n\nAfter upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, `/config/encoding.xml`\nwas rewritten with `<HardwareAccelerationType>none</HardwareAccelerationType>` although NVIDIA NVENC\nhardware acceleration was configured and working before the upgrade. All transcodes silently fell\nback to `libx264` on the CPU (~350% CPU usage, stuttering playback) with no warning in the logs or\nthe dashboard. Users will typically blame GPU drivers instead of the server.\n\n### Reproduction steps\n\n1. Run a previous major version with Dashboard → Playback → Hardware acceleration = NVIDIA NVENC\n   (verified working: inside the container,\n   `ffmpeg -f lavfi -i testsrc=duration=1:size=320x240:rate=30 -c:v h264_nvenc -f null -` exits 0)\n2. Upgrade the image to 12.4.0 and recreate the container\n3. Check Dashboard → Playback, or read /config/encoding.xml\n\n### Current behavior\n\n`encoding.xml` contains `<HardwareAccelerationType>none</HardwareAccelerationType>` and\n`HardwareDecodingCodecs` reset to the pre-12 defaults (h264, vc1 only). ffmpeg transcode logs show\n`-codec:v:0 libx264 -preset veryfast` where `-codec:v:0 h264_nvenc` was expected.\n\n### Expected behavior\n\nThe hardware acceleration setting is preserved by the migration, or at minimum a startup warning /\ndashboard notice is emitted if it cannot be migrated.\n\n### Environment\n\n- Jellyfin 12.4.0 (linuxserver/jellyfin docker image, bundled jellyfin-ffmpeg 8.1.3)\n- NVIDIA GeForce RTX 2070, driver 595.112.07, nvidia-container-toolkit (`runtime: nvidia`)\n- Server: Linux, docker\n\n### Additional context\n\nNVENC was verified fully functional inside the updated container (test encode succeeds), so this is\npurely a settings-migration reset. Possibly related to #17861 (\"After migrations, my transcoding\nsections were back to default\") — however the reset still occurs on 12.4.0 with a clean encoding.xml\n(no `xsi:nil` attributes involved).\n\n### Workaround\n\nRe-select NVIDIA NVENC in Dashboard → Playback (or stop the server and edit encoding.xml while\nstopped).\n",
+          "verdict": {
+            "text": "no maintainer verdict yet"
+          },
+          "countedAccounts": [
+            "DeathOfBalance",
+            "warrenvirgilwilson"
+          ],
+          "confirmations": [
+            {
+              "quote": "I can confirm this.",
+              "quoteKind": "issue comment",
+              "account": "warrenvirgilwilson",
+              "url": "https://github.com/jellyfin/jellyfin/issues/18584#issuecomment-6602027720",
+              "rawSource": "I can confirm this."
+            }
+          ],
+          "related": [
+            {
+              "quote": "For me it was different - I was using VA-API with AMD for the past releases and now after upgrading to 12.4 it was suddenly changed to AMF instead, which didn't work in the container (at least that's what the UI said, didn't check the xml).",
+              "quoteKind": "issue comment",
+              "account": "der-eismann",
+              "url": "https://github.com/jellyfin/jellyfin/issues/18584#issuecomment-6603811526",
+              "note": "related report — VA-API with AMD switched to AMF instead (not counted, different symptom path)",
+              "rawSource": "For me it was different - I was using VA-API with AMD for the past releases and now after upgrading to 12.4 it was suddenly changed to AMF instead, which didn't work in the container (at least that's what the UI said, didn't check the xml). "
+            }
+          ]
+        }
+      ]
+    },
+    "ghcr.io/immich-app/immich-server:v3.1.0": {
+      "service": "immich-server",
+      "repo": "immich-app/immich",
+      "coveredUntil": "v3.4.2",
+      "rePin": "re-pin ghcr.io/immich-app/immich-server:v3.1.0 (the tag your stack installs now) before upgrading",
+      "releaseNotes": {
+        "url": "https://github.com/immich-app/immich/releases/tag/v3.4.0",
+        "apiPath": "/repos/immich-app/immich/releases/tags/v3.4.0",
+        "tag": "v3.4.0",
+        "words": 1909,
+        "excerpt": null,
+        "evidence": "The v3.4.0 notes are 1,909 words of highlights — nothing about metrics ports 8081/8082, loopback or Prometheus."
+      },
+      "reports": [
+        {
+          "id": "immich-33194",
+          "source": "https://github.com/immich-app/immich/issues/33194",
+          "apiPath": "/repos/immich-app/immich/issues/33194",
+          "commentsApiPath": "/repos/immich-app/immich/issues/33194/comments",
+          "title": "v3.4.0: Prometheus metrics ports 8081/8082 only listen on localhost inside the container, so scraping from another container no longer works",
+          "reporter": "BibleChris",
+          "affectedVersion": "v3.4.0",
+          "classification": "finding",
+          "symptom": "metrics ports bound to loopback only",
+          "quote": "After updating to Immich v3.4.0, the telemetry endpoints (`IMMICH_API_METRICS_PORT` default 8081, `IMMICH_MICROSERVICES_METRICS_PORT` default 8082) are only bound to loopback inside the `immich-server` container. Prometheus running in another container on the same Docker network gets \"connection refused\".",
+          "quoteKind": "issue body",
+          "rawSource": "### I have searched the existing issues, both open and closed, to make sure this is not a duplicate report.\n\n- [x] Yes\n\n### The bug\n\n**Summary**\nAfter updating to Immich v3.4.0, the telemetry endpoints (`IMMICH_API_METRICS_PORT` default 8081, `IMMICH_MICROSERVICES_METRICS_PORT` default 8082) are only bound to loopback inside the `immich-server` container. Prometheus running in another container on the same Docker network gets \"connection refused\". Before the update the same setup worked (target was \"up\"). I did not record the exact previous version.\n\n**Environment**\n- Immich server: v3.4.0 (image `ghcr.io/immich-app/immich-server:release`, `IMMICH_VERSION=release`)\n- Host: Unraid 7.3.4 (Linux 6.18.58), Docker Compose\n- Prometheus in a separate container on the same user-defined Docker network, scraping by container name (`immich_server:8081` and `immich_server:8082`)\n- Ports 8081/8082 are not published to the host (not needed, scraping happens inside the Docker network)\n\n**Relevant configuration**\n```yaml\nservices:\n  immich_server:\n    image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-v3}\n    environment:\n      IMMICH_TELEMETRY_INCLUDE: all\n```\n```yaml\n# prometheus.yml\nscrape_configs:\n  - job_name: immich\n    static_configs:\n      - targets: [\"immich_server:8081\", \"immich_server:8082\"]\n```\n\n**Expected**\nThe metrics endpoints are reachable from other containers on the same Docker network, as before the update.\n\n**Actual**\nPrometheus reports:\n`Get \"http://immich_server:8081/metrics\": dial tcp 10.20.1.88:8081: connect: connection refused` (same for 8082)\n\nInside the container, the listening sockets show that both ports are bound to `::1` only:\n- `/proc/net/tcp6`: `00000000000000000000000001000000:1F91` (8081) and `...:1F92` (8082)\n- no listener on `0.0.0.0` / `::` for these ports\n\n**Cause (from reading the shipped code, not confirmed by maintainers)**\n`telemetry.repository.js` calls `new PrometheusExporter({ port })` without a `host`. The bundled `@opentelemetry/exporter-prometheus@0.300.0` then uses its default `host: \"localhost\"` (`PrometheusExporter.cjs`). There is no Immich environment variable to set the bind address for the metrics server (`IMMICH_HOST` only applies to the main API port 2283).\n\n**Questions**\n1. Is the localhost-only binding intended in v3.4.0?\n2. If yes, what is the recommended way to scrape metrics from another container? An env var for the metrics bind address (e.g. `IMMICH_METRICS_HOST`) would be ideal.\n3. If not intended, could the exporter be created with `host: \"0.0.0.0\"` (or `::`) again?\n\n**Workaround I plan to use**\nA `socat` sidecar container in the Immich container's network namespace (`network_mode: \"service:immich_server\"`) that forwards a reachable port to `[::1]:8081` / `[::1]:8082`.\n\n**Not found**\nI did not find anything about this in the v3.4.0 release notes or in the [monitoring docs](https://docs.immich.app/features/monitoring).\n\n### The OS that Immich Server is running on\n\nUnraid 7.3.4\n\n### Version of Immich Server\n\nv3.4.0\n\n### Version of Immich Mobile App\n\nv3.3.4\n\n### Platform with the issue\n\n- [x] Server\n- [ ] Web\n- [ ] Mobile\n\n### Device make and model\n\n_No response_\n\n### Your docker-compose.yml content\n\n```YAML\nI used the official docker file.\n```\n\n### Your .env content\n\n```Shell\nThat's not relevant.\n```\n\n### Reproduction steps\n\n1.\n2.\n3.\n...\n\n\n### Relevant log output\n\n```shell\n\n```\n\n### Additional information\n\n_No response_",
+          "verdict": {
+            "text": "maintainers closed this issue as completed",
+            "link": "https://github.com/immich-app/immich/issues/33194"
+          },
+          "countedAccounts": [
+            "BibleChris"
+          ],
+          "confirmations": [],
+          "related": []
+        }
+      ]
+    },
+    "vaultwarden/server:1.36.0": {
+      "service": "vaultwarden",
+      "repo": "dani-garcia/vaultwarden",
+      "coveredUntil": "1.37.1",
+      "rePin": "re-pin vaultwarden/server:1.36.0 (current tag) before upgrading",
+      "releaseNotes": null,
+      "reports": [
+        {
+          "id": "vaultwarden-7530",
+          "source": "https://github.com/dani-garcia/vaultwarden/issues/7530",
+          "apiPath": "/repos/dani-garcia/vaultwarden/issues/7530",
+          "commentsApiPath": "/repos/dani-garcia/vaultwarden/issues/7530/comments",
+          "title": "Web vault login hangs indefinitely on 1.37.0/1.37.1 — \"Failed to execute 'decode' on 'TextDecoder': The encoded data was not valid\"",
+          "reporter": "gianter962",
+          "affectedVersion": "1.37.0",
+          "classification": "finding",
+          "symptom": "web vault login hangs indefinitely",
+          "quote": "After upgrading from 1.36.0 to 1.37.0 (and confirmed still present on 1.37.1), login via the web vault (browser) hangs indefinitely on the \"unlocking\" spinner and never completes.",
+          "quoteKind": "issue body",
+          "rawSource": "### Prerequisites\n\n- [x] I have searched the existing **Closed _AND_ Open** [Issues](https://github.com/dani-garcia/vaultwarden/issues?q=is%3Aissue%20) **_AND_** [Discussions](https://github.com/dani-garcia/vaultwarden/discussions?discussions_q=)\n- [x] I have searched and read the [documentation](https://github.com/dani-garcia/vaultwarden/wiki/)\n\n### Vaultwarden Support String\n\n**Describe the bug**\nAfter upgrading from 1.36.0 to 1.37.0 (and confirmed still present on 1.37.1), login via the web vault (browser) hangs indefinitely on the \"unlocking\" spinner and never completes. No error is shown to the user in the UI.\n\n**Steps to reproduce**\n1. Run Vaultwarden 1.36.0 — web vault login works correctly. Note: on 1.36.0 everything works fine (web vault, mobile app) EXCEPT the browser extension, which already had a separate/pre-existing issue.\n2. Upgrade to 1.37.0 (or 1.37.1) — web vault login now hangs after entering the master password.\n3. Open browser DevTools console during login attempt.\n\n**Console error observed**\nINFO initialize_user_crypto: bitwarden_core::key_management::local_user_data_key_state: WrappedLocalUserDataKey already exists in state, skipping\nINFO initialize_user_crypto: bitwarden_core::key_management::local_user_data_key_state: Getting the WrappedLocalUserDataKey from state\nUnhandled error in angular TypeError: Failed to execute 'decode' on 'TextDecoder': The encoded data was not valid.\n\n**What I've already ruled out**\n- Not browser cache/cookies: fails in incognito, and on a completely different browser/device never used with this instance.\n- Not a Service Worker issue: no Service Worker registered for the domain.\n- Not the reverse proxy: same nginx config worked perfectly on 1.36.0; no errors in nginx access/error logs during the failed login (request appears to fail client-side before completing).\n- Not account-specific data corruption: logging in from scratch (fresh login, not just an existing session/sync) on the official mobile app against the same server/account works correctly.\n\n**Environment**\n- Vaultwarden: 1.37.0 and 1.37.1 (both affected)\n- Previously working: 1.36.0 (except browser extension, which had a separate pre-existing issue)\n- Reverse proxy: nginx (manual config), proxy_buffering off, dedicated location block for /notifications/hub with WebSocket upgrade headers\n- Affected client: web vault only (browser), on desktop and mobile browsers\n- Not affected: official mobile app (fresh login works)\n\n**Additional context**\nThis looks like it may be related to the backwards-compatibility field changes discussed in #7473, but specific to the web-vault bundle rather than the native/mobile client.\n\n### Vaultwarden Build Version\n\nv1.37.1\n\n### Deployment method\n\nOfficial Container Image\n\n### Custom deployment method\n\n_No response_\n\n### Reverse Proxy\n\nnginx 1.26.3\n\n### Host/Server Operating System\n\nLinux\n\n### Operating System Version\n\nArchlinux\n\n### Clients\n\nWeb Vault\n\n### Client Version\n\nChrome 151.0.7922.71 - Vaultwarden Web 2026.6.4\n\n### Steps To Reproduce\n\nJust try to login on Vaultwarden Web\n\n\n### Expected Result\n\nEnter\n\n### Actual Result\n\nthe passwd page hangs\n\n### Logs\n\n```text\n\n```\n\n### Screenshots or Videos\n\n_No response_\n\n### Additional Context\n\n_No response_",
+          "verdict": {
+            "text": "maintainers closed this issue as completed",
+            "link": "https://github.com/dani-garcia/vaultwarden/issues/7530"
+          },
+          "countedAccounts": [
+            "gianter962"
+          ],
+          "confirmations": [],
+          "related": []
+        }
+      ]
+    },
+    "ghcr.io/paperless-ngx/paperless-ngx:3.3.0": {
+      "service": "paperless-ngx",
+      "repo": "paperless-ngx/paperless-ngx",
+      "coveredUntil": "3.4.2",
+      "rePin": null,
+      "releaseNotes": null,
+      "reports": [
+        {
+          "id": "paperless-14747",
+          "source": "https://github.com/paperless-ngx/paperless-ngx/issues/14747",
+          "apiPath": "/repos/paperless-ngx/paperless-ngx/issues/14747",
+          "commentsApiPath": "/repos/paperless-ngx/paperless-ngx/issues/14747/comments",
+          "title": "[BUG] Custom fields missing after update",
+          "reporter": "piepmax",
+          "affectedVersion": "3.4.2",
+          "classification": "rejected",
+          "symptom": "custom fields missing after the update",
+          "quote": "After the update to 3.4.2 my custom fields are missing.",
+          "quoteKind": "issue body",
+          "rawSource": "### AI usage\n\nNo AI tools were used\n\n### Description\n\nAfter the update to 3.4.2 my custom fields are missing.\n\n### Steps to reproduce\n\n1. Set a custom field\n2. Update vo 3.4.2\n3. Check your custom fields\n\n### Webserver logs\n\n```bash\n-\n```\n\n### Browser logs\n\n```bash\n\n```\n\n### Services logs\n\n```bash\n\n```\n\n### Paperless-ngx version\n\n3.4.2\n\n### Host OS\n\nDebian 13\n\n### Installation method\n\nDocker - official image\n\n### System status\n\n```json\n\n```\n\n### Browser\n\n_No response_\n\n### Configuration changes\n\n_No response_\n\n### Please confirm the following\n\n- [x] I believe this issue is a bug that affects all users of Paperless-ngx, not something specific to my installation.\n- [x] This issue is not about the OCR or archive creation of a specific file(s). Otherwise, please see above regarding OCR tools.\n- [x] I have already searched for relevant existing issues and discussions before opening this report.\n- [x] I have updated the title field above with a concise description.\n- [x] I have clearly disclosed any use of AI tools or agents in creating this report and I have not included any code analysis. I understand that failing to disclose this is a violation of the Code of Conduct.",
+          "verdict": {
+            "text": "maintainers could not reproduce this and closed it as not a bug",
+            "quote": "The steps described do not reproduce anything",
+            "quoteKind": "issue comment",
+            "account": "shamoon",
+            "role": "maintainer",
+            "link": "https://github.com/paperless-ngx/paperless-ngx/issues/14747#issuecomment-6826531928",
+            "closeState": "closed not_planned, label \"not a bug\"",
+            "rawSource": "This is not an actionable report so we’ll convert it to a discussion. The steps described do not reproduce anything as you might guess since this is not a widespread issue. For example https://demo.paperless-ngx.com/attributes/customfields\n\nYou will need to do some investigation, this is not something we are going to solve for you with a bug fix or whatever.\n\nCheck the database\nCheck permissions\nEtc\n\nWe’re happy to help based on what you find"
+          },
+          "countedAccounts": [
+            "piepmax"
+          ],
+          "confirmations": [],
+          "related": []
+        },
+        {
+          "id": "paperless-14795",
+          "source": "https://github.com/paperless-ngx/paperless-ngx/issues/14795",
+          "apiPath": "/repos/paperless-ngx/paperless-ngx/issues/14795",
+          "commentsApiPath": "/repos/paperless-ngx/paperless-ngx/issues/14795/comments",
+          "title": "[Bug] v3.5.0 container fails to start: LookupError: No installed app with label 'paperless' in init-migrations",
+          "reporter": "mattee02",
+          "affectedVersion": "3.5.0",
+          "classification": "rejected",
+          "outOfRange": true,
+          "symptom": "container fails to start after the upgrade",
+          "quote": "After upgrading the Docker image to `ghcr.io/paperless-ngx/paperless-ngx:3.5.0`, the container fails during startup inside the `init-migrations` s6 service and exits immediately.",
+          "quoteKind": "issue body",
+          "rawSource": "### AI usage\n\nYes, AI tools helped write this report\n\n### Description\n\nAfter upgrading the Docker image to `ghcr.io/paperless-ngx/paperless-ngx:3.5.0`, the container fails during startup inside the `init-migrations` s6 service and exits immediately.\n\n#### Context / Startup Script Inspection\n\nInspecting `/etc/s6-overlay/s6-rc.d/init-migrations/run` directly from the `3.5.0` image via:\n\n```bash\ndocker run --rm --entrypoint cat ghcr.io/paperless-ngx/paperless-ngx:3.5.0 /etc/s6-overlay/s6-rc.d/init-migrations/run\n\n```\n\nreturns the following script:\n\n```bash\n#!/command/with-contenv /usr/bin/bash\n# shellcheck shell=bash\ndeclare -r log_prefix=\"[init-migrations]\"\n\ndeclare -r data_dir=\"${PAPERLESS_DATA_DIR:-/usr/src/paperless/data}\"\n\necho \"${log_prefix} Apply database migrations...\"\n\ncd \"${PAPERLESS_SRC_DIR}\"\n\n# The whole migrate, with flock, needs to run as the right user\nif [[ -n \"${USER_IS_NON_ROOT}\" ]]; then\n    python3 manage.py check --tag compatibility paperless || exit 1\n    exec s6-setlock -n \"${data_dir}/migration_lock\" python3 manage.py migrate --skip-checks --no-input\nelse\n    s6-setuidgid paperless python3 manage.py check --tag compatibility paperless  || exit 1\n    exec s6-setuidgid paperless \\\n        s6-setlock -n \"${data_dir}/migration_lock\" \\\n        python3 manage.py migrate --skip-checks --no-input\nfi\n\n\n### Steps to reproduce\n\n1. Update the Paperless-ngx container image to `ghcr.io/paperless-ngx/paperless-ngx:3.5.0`.\n2. Start or recreate the stack using `docker compose up -d`.\n3. Observe the startup logs (`docker compose logs webserver`) when the `init-migrations` service executes.\n\n### Webserver logs\n\n```bash\n[init-migrations] Apply database migrations...\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.14/site-packages/django/apps/registry.py\", line 158, in get_app_config\n    return self.app_configs[app_label]\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^\nKeyError: 'paperless'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/usr/src/paperless/src/manage.py\", line 10, in <module>\n    execute_from_command_line(sys.argv)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/usr/local/lib/python3.14/site-packages/django/core/management/__init__.py\", line 442, in execute_from_command_line\n    utility.execute()\n    ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.14/site-packages/django/core/management/__init__.py\", line 436, in execute\n    self.fetch_command(subcommand).run_from_argv(self.argv)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/usr/local/lib/python3.14/site-packages/django/core/management/base.py\", line 420, in run_from_argv\n    self.execute(*args, **cmd_options)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.14/site-packages/django/core/management/base.py\", line 464, in execute\n    output = self.handle(*args, **options)\n  File \"/usr/local/lib/python3.14/site-packages/django/core/management/commands/check.py\", line 61, in handle\n    app_configs = [apps.get_app_config(app_label) for app_label in app_labels]\n                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/usr/local/lib/python3.14/site-packages/django/apps/registry.py\", line 165, in get_app_config\n    raise LookupError(message)\nLookupError: No installed app with label 'paperless'.\ns6-rc: warning: unable to start service init-migrations: command exited 1\n/run/s6/basedir/scripts/rc.init: warning: s6-rc failed to properly bring all the services up!\n/run/s6/basedir/scripts/rc.init: fatal: stopping the container.\n```\n\n### Browser logs\n\n```bash\n\n```\n\n### Services logs\n\n```bash\n\n```\n\n### Paperless-ngx version\n\n3.5.0\n\n### Host OS\n\nDebian 13 x86_64\n\n### Installation method\n\nDocker - official image\n\n### System status\n\n```json\n\n```\n\n### Browser\n\n_No response_\n\n### Configuration changes\n\n \\-          PAPERLESS_APPS: allauth.socialaccount.providers.openid_connect\n\\+          # PAPERLESS_APPS: allauth.socialaccount.providers.openid_connect\n\n\\- \t    image: ${PAPERLESS_IMAGE:-ghcr.io/paperless-ngx/paperless-ngx:3.4.2}\n\\+\t    image: ${PAPERLESS_IMAGE:-ghcr.io/paperless-ngx/paperless-ngx:3.5.0}\n\n### Please confirm the following\n\n- [x] I believe this issue is a bug that affects all users of Paperless-ngx, not something specific to my installation.\n- [x] This issue is not about the OCR or archive creation of a specific file(s). Otherwise, please see above regarding OCR tools.\n- [x] I have already searched for relevant existing issues and discussions before opening this report.\n- [x] I have updated the title field above with a concise description.\n- [x] I have clearly disclosed any use of AI tools or agents in creating this report and I have not included any code analysis. I understand that failing to disclose this is a violation of the Code of Conduct.",
+          "verdict": {
+            "text": "maintainers classified this as a user configuration error",
+            "link": "https://github.com/paperless-ngx/paperless-ngx/issues/14795",
+            "closeState": "closed not_planned, labels \"not a bug\" and \"ai\""
+          },
+          "countedAccounts": [
+            "mattee02"
+          ],
+          "confirmations": [],
+          "related": []
+        }
+      ]
+    },
+    "gitea/gitea:1.25.4": {
+      "service": "gitea",
+      "repo": "go-gitea/gitea",
+      "coveredUntil": "1.26.0",
+      "rePin": "re-pin gitea/gitea:1.25.4 (the tag your stack installs now) before upgrading",
+      "releaseNotes": null,
+      "reports": [
+        {
+          "id": "gitea-37390",
+          "source": "https://github.com/go-gitea/gitea/issues/37390",
+          "apiPath": "/repos/go-gitea/gitea/issues/37390",
+          "commentsApiPath": "/repos/go-gitea/gitea/issues/37390/comments",
+          "title": "Missing documentation of breaking change in release notes v1.26.0",
+          "reporter": "thbeu",
+          "affectedVersion": "1.26.0",
+          "classification": "disputed",
+          "symptom": "breaking changes after upgrading to 1.26.0",
+          "quote": "Missing documentation of breaking change in release notes v1.26.0",
+          "quoteKind": "issue title",
+          "rawSource": "Missing documentation of breaking change in release notes v1.26.0",
+          "verdict": {
+            "text": "maintainers and reporters disagree here"
+          },
+          "sides": {
+            "reporter": {
+              "quote": "From our perspective, both of these changes introduce breaking behavior.",
+              "account": "thbeu",
+              "role": "reporter",
+              "link": "https://github.com/go-gitea/gitea/issues/37390#issuecomment-4306472480",
+              "rawSource": "Thanks for the quick reply. We’ve noticed two changes after upgrading that appear to be breaking in our setup:\n\n* Workflow files need to be updated to use run_id instead of run_number in Gitea v1.26.0.\n* Previously generated workflow links (github.event.workflow_run.html_url) no longer resolve to the correct workflow run after upgrading (they worked as expected when created under Gitea v1.25.4).\n\nFrom our perspective, both of these changes introduce breaking behavior."
+            },
+            "maintainer": {
+              "quote": "have a migration for the change, so that it will not be considered as a break change.",
+              "account": "lunny",
+              "role": "maintainer",
+              "link": "https://github.com/go-gitea/gitea/issues/37390#issuecomment-4306422003",
+              "rawSource": "https://github.com/go-gitea/gitea/pull/37008 have a migration for the change, so that it will not be considered as a break change."
+            }
+          },
+          "countedAccounts": [
+            "thbeu"
+          ],
+          "confirmations": [],
+          "related": []
+        }
+      ]
+    }
+  }
+}
