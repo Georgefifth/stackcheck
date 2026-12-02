@@ -1,6 +1,6 @@
 # Browser findings (this build, lane QA)
 
-Method: `python3 scripts/precheck.py --root . --url http://127.0.0.1:4183 --explore` and `node scripts/browser/shared-check.mjs <url> <outDir> evidence/representative-stack.yml` (shared-check.mjs v2, identical for both builds), 2026-12-02. No lane or model identifiers appear in the captures.
+Method: `python3 scripts/precheck.py --root . --url http://127.0.0.1:4183 --explore` and `node scripts/browser/shared-check.mjs <url> <outDir> evidence/representative-stack.yml` (shared-check v4, identical for both builds), 2026-12-02. State of record: after repair round 1 (defect A fixed — the primary pill is fully inside the 1366x625 fold, measured y=490.8..542.8; defect B never applied here — bad input returns 200 with the message). No lane or model identifiers appear in the captures.
 
 ## Static precheck
 

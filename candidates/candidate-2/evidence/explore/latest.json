@@ -2,17 +2,12 @@
   "url": "http://127.0.0.1:4184",
   "seed": 42,
   "steps_per_viewport": 20,
-  "checked_at": "2026-12-02T13:05:10.481Z",
+  "checked_at": "2026-12-02T13:13:18.028Z",
   "viewports": [
     {
       "viewport": "desktop",
-      "steps_executed": 2,
-      "violation": {
-        "step": 2,
-        "invariant": "zero_console_errors",
-        "detail": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
-        "screenshot": "/home/yap/Test/Zyrelyx/candidates/candidate-2/evidence/explore/failure-desktop-step-2.png"
-      },
+      "steps_executed": 20,
+      "violation": null,
       "trace": [
         {
           "step": 1,
@@ -26,12 +21,251 @@
           "action": "click",
           "targetIdx": 2,
           "label": "button:Check this stack"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "targetIdx": 0,
+          "label": "a:Skip to main content"
+        },
+        {
+          "step": 4,
+          "action": "fill",
+          "targetIdx": 1,
+          "value": "Test <>&\"' 日本語 🚀",
+          "label": "textarea:textarea"
+        },
+        {
+          "step": 5,
+          "action": "click",
+          "targetIdx": 3,
+          "label": "button:Retry"
+        },
+        {
+          "step": 6,
+          "action": "click",
+          "targetIdx": 0,
+          "label": "a:Skip to main content"
+        },
+        {
+          "step": 7,
+          "action": "click",
+          "targetIdx": 2,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 8,
+          "action": "click",
+          "targetIdx": 0,
+          "label": "a:Skip to main content"
+        },
+        {
+          "step": 9,
+          "action": "click",
+          "targetIdx": 2,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 10,
+          "action": "reload",
+          "label": "page.reload()"
+        },
+        {
+          "step": 11,
+          "action": "click",
+          "targetIdx": 0,
+          "label": "a:Skip to main content"
+        },
+        {
+          "step": 12,
+          "action": "dblclick",
+          "targetIdx": 2,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 13,
+          "action": "fill",
+          "targetIdx": 4,
+          "value": "",
+          "label": "input:input"
+        },
+        {
+          "step": 14,
+          "action": "dblclick",
+          "targetIdx": 1,
+          "label": "button:Sort by risk"
+        },
+        {
+          "step": 15,
+          "action": "click",
+          "targetIdx": 1,
+          "label": "button:Sort by risk"
+        },
+        {
+          "step": 16,
+          "action": "dblclick",
+          "targetIdx": 3,
+          "label": "button:Copy the re-pin step — gitea"
+        },
+        {
+          "step": 17,
+          "action": "click",
+          "targetIdx": 1,
+          "label": "button:Sort by risk"
+        },
+        {
+          "step": 18,
+          "action": "click",
+          "targetIdx": 3,
+          "label": "button:Copy the re-pin step — gitea"
+        },
+        {
+          "step": 19,
+          "action": "click",
+          "targetIdx": 2,
+          "label": "button:Copy the re-pin step — jellyfin"
+        },
+        {
+          "step": 20,
+          "action": "dblclick",
+          "targetIdx": 0,
+          "label": "a:Skip to main content"
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "steps_executed": 20,
+      "violation": null,
+      "trace": [
+        {
+          "step": 1,
+          "action": "fill",
+          "targetIdx": 1,
+          "value": "Test <>&\"' 日本語 🚀",
+          "label": "textarea:textarea"
+        },
+        {
+          "step": 2,
+          "action": "click",
+          "targetIdx": 0,
+          "label": "a:Skip to main content"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "targetIdx": 0,
+          "label": "a:Skip to main content"
+        },
+        {
+          "step": 4,
+          "action": "click",
+          "targetIdx": 2,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 5,
+          "action": "dblclick",
+          "targetIdx": 2,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 6,
+          "action": "fill",
+          "targetIdx": 1,
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "label": "textarea:textarea"
+        },
+        {
+          "step": 7,
+          "action": "click",
+          "targetIdx": 0,
+          "label": "a:Skip to main content"
+        },
+        {
+          "step": 8,
+          "action": "click",
+          "targetIdx": 2,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 9,
+          "action": "dblclick",
+          "targetIdx": 3,
+          "label": "button:Retry"
+        },
+        {
+          "step": 10,
+          "action": "reload",
+          "label": "page.reload()"
+        },
+        {
+          "step": 11,
+          "action": "click",
+          "targetIdx": 2,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 12,
+          "action": "dblclick",
+          "targetIdx": 6,
+          "label": "button:Check another stack"
+        },
+        {
+          "step": 13,
+          "action": "dblclick",
+          "targetIdx": 0,
+          "label": "a:Skip to main content"
+        },
+        {
+          "step": 14,
+          "action": "fill",
+          "targetIdx": 1,
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "label": "textarea:textarea"
+        },
+        {
+          "step": 15,
+          "action": "fill",
+          "targetIdx": 1,
+          "value": "-999999",
+          "label": "textarea:textarea"
+        },
+        {
+          "step": 16,
+          "action": "click",
+          "targetIdx": 0,
+          "label": "a:Skip to main content"
+        },
+        {
+          "step": 17,
+          "action": "dblclick",
+          "targetIdx": 2,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 18,
+          "action": "dblclick",
+          "targetIdx": 2,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 19,
+          "action": "click",
+          "targetIdx": 2,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 20,
+          "action": "click",
+          "targetIdx": 0,
+          "label": "a:Skip to main content"
         }
       ]
     }
   ],
-  "status": "fail",
-  "reproduced": true,
+  "status": "ok",
+  "reproduced": null,
   "flaky_warning": false,
   "replay_command": "node scripts/browser/explore.mjs \"http://127.0.0.1:4184\" --seed 42 --steps 20 --out \"/home/yap/Test/Zyrelyx/candidates/candidate-2/evidence/explore\""
 }

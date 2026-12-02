@@ -31,7 +31,9 @@ body {
   width: 100%;
   max-width: 1080px;
   margin: 0 auto;
-  padding: var(--space-6) var(--space-4) var(--space-6);
+  /* 24px, not 48px: the first state — heading through the full pill — must fit
+     a 625px-tall laptop viewport without scrolling (repair round 1, defect A). */
+  padding: var(--space-5) var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
@@ -73,16 +75,18 @@ body {
 /* Type */
 .headline {
   font-family: var(--font-display);
-  font-size: 52px;
+  /* 40px, two lines at 1366 — sized so the whole input state clears the fold
+     (repair round 1, defect A). Mobile keeps its own 32px below. */
+  font-size: 40px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.1;
-  margin: 0 0 var(--space-3);
+  line-height: 1.15;
+  margin: 0 0 var(--space-2);
 }
 
 .lede {
   font-size: 17px;
-  margin: 0 0 var(--space-4);
+  margin: 0 0 var(--space-3);
   max-width: 62ch;
 }
 
@@ -141,6 +145,9 @@ body {
   font-size: 14px;
   line-height: 1.5;
   padding: var(--space-3);
+  /* Fixed ceiling with internal scroll: long pastes never push the primary
+     pill below the fold (repair round 1, defect A). */
+  max-height: 224px;
   resize: vertical;
 }
 
@@ -159,7 +166,7 @@ body {
 /* Buttons */
 .btn-primary {
   display: inline-block;
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
   background: var(--accent-primary);
   color: var(--accent-primary-ink);
   font-family: var(--font-body);
@@ -202,6 +209,26 @@ body {
 .btn-outline[aria-pressed='true'] {
   background: var(--bg-sunken);
   border-color: var(--text-primary);
+}
+
+/* Sort by risk: a small quiet toggle, not a bordered button (direction.md
+   borrowed it as the severity sort toggle). Border and ink return only while
+   pressed; the tap target stays 44px. */
+.btn-sort {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 8px 12px;
+}
+
+.btn-sort:hover {
+  background: var(--bg-sunken);
+}
+
+.btn-sort[aria-pressed='true'] {
+  background: var(--bg-sunken);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
 }
 
 .btn-link {

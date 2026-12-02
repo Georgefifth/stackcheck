@@ -389,7 +389,7 @@ export default function App() {
               <textarea
                 id="compose"
                 className="compose-box tag-mono"
-                rows={10}
+                rows={9}
                 value={compose}
                 spellCheck={false}
                 onChange={(e) => setCompose(e.target.value)}

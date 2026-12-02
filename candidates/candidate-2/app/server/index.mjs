@@ -46,7 +46,10 @@ app.post('/api/check', async (req, res) => {
   const token = typeof req.body?.token === 'string' && req.body.token.trim() ? req.body.token.trim() : null;
 
   if (!compose.trim() || parsePins(compose).length === 0) {
-    return res.status(400).json({
+    // A check that ran and found bad input is a successful check: HTTP 200 with
+    // the message in the body. 4xx/5xx are reserved for transport and server
+    // faults, so a user typo never logs a browser console error.
+    return res.status(200).json({
       error: 'Paste a docker compose file — the part with image: lines',
     });
   }

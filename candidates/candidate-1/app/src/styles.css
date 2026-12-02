@@ -699,6 +699,57 @@ input[type="password"] {
   color: var(--text-muted);
 }
 
+/* Desktop: keep the whole first state (including the full primary pill)
+   inside a 1366x625 fold without scrolling. */
+@media (min-width: 641px) {
+  .check-shell {
+    padding-top: var(--space-3);
+  }
+
+  .check-shell .brand {
+    margin-bottom: var(--space-1);
+    font-size: 18px;
+  }
+
+  .check-card {
+    padding: var(--space-4) var(--space-6) var(--space-4);
+  }
+
+  .check-card h1 {
+    margin-bottom: var(--space-2);
+    font-size: 38px;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .lede {
+    margin-bottom: var(--space-3);
+    max-width: none;
+    font-size: 16px;
+  }
+
+  .field-head {
+    margin-bottom: var(--space-1);
+  }
+
+  .check-card textarea {
+    height: 176px;
+    min-height: 0;
+  }
+
+  .check-card .helper {
+    margin-top: var(--space-1);
+  }
+
+  .check-card .primary-button {
+    margin-top: var(--space-2);
+  }
+
+  .check-note {
+    margin-top: var(--space-2);
+  }
+}
+
 @media (max-width: 640px) {
   body {
     font-size: 16px;
@@ -741,7 +792,22 @@ input[type="password"] {
   }
 
   .sort-button {
-    width: 100%;
+    width: auto;
+    align-self: flex-start;
+    border-color: transparent;
+    background: transparent;
+    padding: 0 var(--space-1);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .sort-button:hover {
+    background: var(--bg-sunken);
+  }
+
+  .sort-button[aria-pressed="true"] {
+    border-color: var(--border-strong);
+    background: var(--bg-surface);
   }
 
   .service-card {

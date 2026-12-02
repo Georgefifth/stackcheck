@@ -61,7 +61,14 @@ export async function runCheck({ compose, token, useClientCache = true }: CheckO
         : 'The check failed — the service did not answer. Try again.';
     throw new Error(message);
   }
-  const value = (await res.json()) as CheckResult;
+  const value = (await res.json()) as CheckResult & { error?: string };
+  // Validation outcomes arrive over HTTP 200 with the message in the body
+  // (repair round 1, defect B): surface the same message through the same
+  // error path as before — inline message, typed text preserved — without a
+  // console error. Not cached: a bad input is never a result.
+  if (value && typeof value.error === 'string' && value.error) {
+    throw new Error(value.error);
+  }
   if (!token && useClientCache) writeCachedResult(compose, value);
   return value;
 }
