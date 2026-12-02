@@ -1,0 +1,223 @@
+Zyrelyx Global AI Hackathon: Architect, deploy, and scale next generation AI agents and autonomous SaaS. - Devpost
+
+We've detected that you are using an unsupported browser. Please
+upgrade your browser
+to Internet Explorer 10 or higher.
+
+Log in
+
+Sign up
+
+Join a hackathon
+
+Devpost
+
+Participate in our public hackathons
+
+Hackathons
+
+Projects
+
+Devpost for Teams
+
+Access your company's private hackathons
+
+Login
+
+Host a hackathon
+
+Devpost
+
+Grow your developer ecosystem and promote your platform
+
+Host a public hackathon
+
+Devpost for Teams
+
+Drive innovation, collaboration, and retention within your organization
+
+Host an internal hackathon
+
+By use case
+
+AI hackathons
+
+Customer hackathons
+
+Employee hackathons
+
+Public hackathons
+
+Resources
+
+Blog
+
+Insights into hackathon planning and participation
+
+Customer stories
+
+Inspiration from peers and other industry leaders
+
+Planning guides
+
+Best practices for planning online and in-person hackathons
+
+Webinars & events
+
+Upcoming events and on-demand recordings
+
+Help desk
+
+Common questions and support documentation
+
+Join a hackathon
+
+Devpost
+
+Participate in our public hackathons
+
+Hackathons
+
+Projects
+
+Devpost for Teams
+
+Access your company's private hackathons
+
+Login
+
+Host a hackathon
+
+Devpost
+
+Grow your developer ecosystem and promote your platform
+
+Host a public hackathon
+
+Devpost for Teams
+
+Drive innovation, collaboration, and retention within your organization
+
+Host an internal hackathon
+
+By use case
+
+AI hackathons
+
+Customer hackathons
+
+Employee hackathons
+
+Public hackathons
+
+Resources
+
+Blog
+
+Insights into hackathon planning and participation
+
+Customer stories
+
+Inspiration from peers and other industry leaders
+
+Planning guides
+
+Best practices for planning online and in-person hackathons
+
+Webinars & events
+
+Upcoming events and on-demand recordings
+
+Help desk
+
+Common questions and support documentation
+
+Log in
+
+Sign up
+
+Zyrelyx Global AI Hackathon
+
+Deadline: Dec 7, 2026 @ 10:30am IST
+
+Join hackathon
+
+Zyrelyx Global AI Hackathon
+
+Descend
+
+Overview
+
+My projects
+
+Participants (273)
+
+Resources
+
+Rules
+
+Project gallery
+
+Updates
+
+Discussions
+
+Original Sprint Work & Disclosure: All core application code, prompts/agent logic, and creative work submitted for this hackathon must be developed during the Dec 1 – Dec 7, 2026 sprint window. You may use existing open-source libraries, frameworks, public APIs, pre-trained foundation models, and starter templates, provided all third-party components and external code are properly credited and disclosed in your repository and submission.
+
+Team Formation & Limits: Participants may compete individually or in teams of up to 4 members . Each participant may belong to only one team and contribute to one submitted project. Teams may form before or during Round 1, and all team members must be registered on the Devpost submission.
+
+Intellectual Property & Showcase Rights: Participants retain full ownership and intellectual property rights to the projects they create. By submitting a project, you grant Zyrelyx a non-exclusive, royalty-free license to display, link to, and feature your project name, team details, written summary, and demo video on Devpost and in official event recaps, galleries, and winner announcements.
+
+Integrity, Fair Play & Code of Conduct: All participants, teammates, and judges must follow Devpost Community Guidelines and maintain respectful, professional conduct across all event spaces. Plagiarism, submitting pre-existing commercial products as new sprint builds, fabricating demo results or metrics, tampering with submissions, or harassing others will result in immediate disqualification.
+
+Judging Process & Finality: Submissions will be evaluated between Dec 8 and Dec 12, 2026 using the published rubric, with results announced on Dec 13, 2026 . Incomplete submissions or entries missing required links/media after the deadline may be disqualified. All judging evaluations and final award decisions are final.
+
+Devpost
+
+About
+
+Careers
+
+Contact
+
+Help
+
+Hackathons
+
+Browse hackathons
+
+Explore projects
+
+Host a hackathon
+
+Hackathon guides
+
+Portfolio
+
+Your projects
+
+Your hackathons
+
+Settings
+
+Connect
+
+Twitter
+
+Discord
+
+Facebook
+
+LinkedIn
+
+© 2026 Devpost, Inc. All rights reserved.
+
+Community guidelines
+
+Security
+
+CA notice
+
+Privacy policy
+
+Terms of service

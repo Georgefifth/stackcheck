@@ -1,10 +1,11 @@
 {
   "hackathon_name": "Zyrelyx",
   "devpost_url": "https://zyrelyx-global-ai-hackathon.devpost.com/",
-  "deadline_iso": "",
-  "video_max_seconds": 180,
+  "deadline_iso": "2026-12-07T10:30:00+05:30",
+  "video_max_seconds": 240,
   "required_paths": [
-    "LICENSE"
+    "LICENSE",
+    "README.md"
   ],
   "sponsor_tech": [],
   "processes_user_input": false,
