@@ -17,7 +17,7 @@ Real colours, each with a job. Say where each is used and where it must not be.
 - Accent (primary action only): `#191713` — the ink pill "Check this stack" and primary buttons only; never decorative, never borders.
 - Accent text: `#FAF8F3` — labels on the ink pill; never on paper.
 - Secondary / rule: `#E4E0D6` — hairlines between findings and input borders; never for text.
-- Highlight / success: `#1D6A4C` — the "quote verified against the issue body" line only; never buttons.
+- Highlight / success: `#1D6A4C` — the "quote checked against the issue body, word for word" line only; never buttons.
 - Warning: `#8A5A08` — maintainer-disputed and weak-signal chips only; never the primary action.
 - Error / signal: `#B32A18` — the "Not in the release notes" stamp and breakage chips only; this is the one colour that may raise its voice. Never a button, never a background wash.
 
@@ -37,7 +37,7 @@ Evidence workbench: one centered column (max-width 1080px) on warm paper. The in
 
 ## Signature element
 
-The evidence stamp and its quote block: a red letterpress-style "Not in the release notes" flag above the affected service's finding, paired with a mono verbatim quote block under a hairline, each carrying a green line reading "quote verified against the issue body" and the issue link — a card that looks like filed evidence rather than a generated summary.
+The evidence stamp and its quote block: a red letterpress-style "Not in the release notes" flag above the affected service's finding, paired with a mono verbatim quote block under a hairline, each carrying a green line reading "quote checked against the issue body, word for word" and the issue link — a card that looks like filed evidence rather than a generated summary.
 
 ## Why this fits the user
 

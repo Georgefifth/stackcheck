@@ -80,7 +80,9 @@ services:
       - source: https://github.com/paperless-ngx/paperless-ngx/issues/14747
         quote: 'After the update to 3.4.2 my custom fields are missing.'
         affected_version: 3.4.2
-        count_label: 1 user reported
+        classification: maintainer-rejected weak signal (NEVER a confirmed finding)
+        expected_render: weak-signal chip ("reported once, not confirmed") with the verdict line "maintainers could not reproduce this and closed it as not a bug", maintainer quote shown ("The steps described do not reproduce anything" — shamoon, MEMBER, 2026-11-12), excluded from confirmed-break counts
+        maintainer_verdict: closed not_planned by maintainer shamoon, label "not a bug" (verified 2026-12-02 from evidence/fixtures-raw/paperless-ngx-search.json and evidence/fixtures-raw/paperless-14747-comments.json)
     deliberately_included_out_of_range:
       - source: https://github.com/paperless-ngx/paperless-ngx/issues/14795
         quote: 'After upgrading the Docker image to `ghcr.io/paperless-ngx/paperless-ngx:3.5.0`, the container fails during startup inside the `init-migrations` s6 service and exits immediately.'
@@ -91,5 +93,6 @@ services:
 
 expected_summary:
   cards: 5
-  cards_with_findings: 5
-  note: the summary line's counts must equal the cards actually rendered
+  cards_with_confirmed_findings: 4
+  cards_with_confirmed_findings_names: grafana, jellyfin, immich-server, vaultwarden
+  note: the summary line's counts must equal the cards actually rendered; paperless-ngx carries only maintainer-rejected weak signals and never counts as a confirmed break

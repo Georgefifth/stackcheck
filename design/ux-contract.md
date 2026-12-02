@@ -27,7 +27,7 @@ Every label a user will read, written the way they would say it. No internal nam
 |---|---|---|
 | image pin / pinned tag | the exact version your stack installs | input helper text |
 | quote-or-drop gate | every claim shown here matches a real issue word for word | report footer |
-| quote verified | quote checked against the issue, word for word | under each quote |
+| quote checked | quote checked against the issue body, word for word | under each quote |
 | release-note omission flag | Not in the release notes | finding flag |
 | maintainer verdict | what the project maintainers concluded | finding verdict line |
 | dispute flag | maintainers and reporters disagree here | finding verdict line |
