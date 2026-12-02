@@ -40,6 +40,14 @@ const STEPS = [
   "Decide with proof",
 ];
 
+const centerOf = (r) =>
+  r
+    ? {
+        originX: +((r.xPct + r.wPct / 2).toFixed(1)),
+        originY: +((r.yPct + r.hPct / 2).toFixed(1)),
+      }
+    : { originX: 50, originY: 45 };
+
 function LiveBeat({ id, chapter, detail, activeIndex, zoomKeyframes, clicks, children }) {
   const beat = B[id];
   return (
@@ -47,7 +55,7 @@ function LiveBeat({ id, chapter, detail, activeIndex, zoomKeyframes, clicks, chi
       <CameraStage
         brand="Stackcheck"
         chapter={chapter}
-        urlBar="localhost:5173"
+        urlBar="stackcheck-zyrelyx.vercel.app"
         videoSrc={`clip-${id}.mp4`}
         zoomKeyframes={zoomKeyframes}
         clickFrames={clicks || []}
@@ -156,19 +164,16 @@ export const Video = () => {
         detail="No account. No token. Saved data, labelled as of 2026-12-02."
         activeIndex={1}
         zoomKeyframes={[
-          { fromFrame: 86, toFrame: 230, scale: 1.3, originX: 37, originY: 70 },
+          { fromFrame: 69, toFrame: 158, scale: 1.3, ...centerOf(B["s-a"].spotlights?.pill) },
         ]}
-        clicks={[112]}
+        clicks={[148]}
       >
         <SpotlightCallout
-          xPct={23}
-          yPct={64}
-          wPct={28}
-          hPct={16}
+          rect={B["s-a"].spotlights?.pill}
           label="One click — report in 99 ms"
           tagPosition="top"
-          fromFrame={86}
-          toFrame={225}
+          fromFrame={69}
+          toFrame={144}
         />
       </LiveBeat>
 
@@ -178,31 +183,24 @@ export const Video = () => {
         detail="Count, red stamp, the full release notes, and quotes checked word for word."
         activeIndex={2}
         zoomKeyframes={[
-          { fromFrame: 60, toFrame: 240, scale: 1.25, originX: 54, originY: 33 },
-          { fromFrame: 250, toFrame: 470, scale: 1.3, originX: 50, originY: 64 },
-          { fromFrame: 485, toFrame: 645, scale: 1.3, originX: 50, originY: 74 },
+          { fromFrame: 33, toFrame: 138, scale: 1.18, ...centerOf(B["s-b"].spotlights?.stamp) },
+          { fromFrame: 262, toFrame: 565, scale: 1.2, ...centerOf(B["s-b"].spotlights?.quote) },
         ]}
-        clicks={[110]}
+        clicks={[137]}
       >
         <SpotlightCallout
-          xPct={38}
-          yPct={24}
-          wPct={32}
-          hPct={17}
+          rect={B["s-b"].spotlights?.stamp}
           label="Not in the release notes"
           tagPosition="top"
-          fromFrame={64}
-          toFrame={240}
+          fromFrame={33}
+          toFrame={133}
         />
         <SpotlightCallout
-          xPct={30}
-          yPct={58}
-          wPct={40}
-          hPct={26}
+          rect={B["s-b"].spotlights?.quote}
           label="Their exact words, each linked"
           tagPosition="top"
-          fromFrame={275}
-          toFrame={465}
+          fromFrame={262}
+          toFrame={560}
         />
       </LiveBeat>
 
@@ -212,31 +210,23 @@ export const Video = () => {
         detail="The re-pin step names the tag to return to. One click copies it."
         activeIndex={3}
         zoomKeyframes={[
-          { fromFrame: 6, toFrame: 58, scale: 1.2, originX: 51, originY: 26 },
-          { fromFrame: 60, toFrame: 235, scale: 1.3, originX: 31, originY: 53 },
-          { fromFrame: 310, toFrame: 468, scale: 1.15, originX: 42, originY: 25 },
+          { fromFrame: 36, toFrame: 202, scale: 1.2, ...centerOf(B["s-c"].spotlights?.repin) },
+          { fromFrame: 222, toFrame: 458, scale: 1.16, ...centerOf(B["s-c"].spotlights?.reloaded) },
         ]}
-        clicks={[14, 82]}
+        clicks={[14, 122]}
       >
         <SpotlightCallout
-          xPct={8}
-          yPct={41}
-          wPct={46}
-          hPct={21}
+          rect={B["s-c"].spotlights?.repin}
           label="One click copies the re-pin step"
           tagPosition="top"
-          fromFrame={64}
-          toFrame={238}
+          fromFrame={38}
+          toFrame={198}
         />
         <SpotlightCallout
-          xPct={16}
-          yPct={10}
-          wPct={52}
-          hPct={20}
+          rect={B["s-c"].spotlights?.reloaded}
           label="Reload: same report, same compose"
-          tagPosition="top"
-          fromFrame={330}
-          toFrame={462}
+          fromFrame={222}
+          toFrame={455}
         />
       </LiveBeat>
 
@@ -246,19 +236,16 @@ export const Video = () => {
         detail="A live dispute, quoted and linked. Stackcheck does not pick a winner."
         activeIndex={4}
         zoomKeyframes={[
-          { fromFrame: 40, toFrame: 430, scale: 1.25, originX: 50, originY: 50 },
+          { fromFrame: 24, toFrame: 525, scale: 1.18, ...centerOf(B["s-d1"].spotlights?.dispute) },
         ]}
         clicks={[]}
       >
         <SpotlightCallout
-          xPct={26}
-          yPct={33}
-          wPct={48}
-          hPct={33}
+          rect={B["s-d1"].spotlights?.dispute}
           label="Reporter and maintainer, verbatim"
           tagPosition="top"
-          fromFrame={60}
-          toFrame={430}
+          fromFrame={24}
+          toFrame={520}
         />
       </LiveBeat>
 
@@ -268,19 +255,16 @@ export const Video = () => {
         detail="Maintainer-rejected reports render with the verdict, never as confirmed breaks."
         activeIndex={4}
         zoomKeyframes={[
-          { fromFrame: 120, toFrame: 400, scale: 1.28, originX: 50, originY: 46 },
+          { fromFrame: 105, toFrame: 472, scale: 1.18, ...centerOf(B["s-d2"].spotlights?.weak) },
         ]}
-        clicks={[15, 30, 88]}
+        clicks={[15, 81]}
       >
         <SpotlightCallout
-          xPct={22}
-          yPct={30}
-          wPct={54}
-          hPct={30}
+          rect={B["s-d2"].spotlights?.weak}
           label="Rejected by maintainers — weak signals only"
           tagPosition="top"
-          fromFrame={150}
-          toFrame={425}
+          fromFrame={105}
+          toFrame={468}
         />
       </LiveBeat>
 
@@ -290,19 +274,16 @@ export const Video = () => {
         detail="A seeded corrupted quote is dropped and counted — a real gate decision."
         activeIndex={4}
         zoomKeyframes={[
-          { fromFrame: 90, toFrame: 330, scale: 1.35, originX: 32, originY: 66 },
+          { fromFrame: 105, toFrame: 438, scale: 1.32, ...centerOf(B["s-d3"].spotlights?.drop) },
         ]}
-        clicks={[13, 24, 82]}
+        clicks={[15, 82]}
       >
         <SpotlightCallout
-          xPct={10}
-          yPct={62}
-          wPct={48}
-          hPct={13}
+          rect={B["s-d3"].spotlights?.drop}
           label="One corrupted quote: dropped and counted"
           tagPosition="top"
-          fromFrame={110}
-          toFrame={410}
+          fromFrame={105}
+          toFrame={434}
         />
       </LiveBeat>
 

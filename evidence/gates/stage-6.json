@@ -2,7 +2,7 @@
   "stage": 6,
   "title": "Demo video",
   "exit": 10,
-  "at": "2026-12-02T16:15:36+00:00",
+  "at": "2026-12-02T16:19:42+00:00",
   "failed": [],
   "human": [
     "Watch the video once with sound. Set `human_approved_demo: yes` in STATE.md."

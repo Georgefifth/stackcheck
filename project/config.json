@@ -23,6 +23,6 @@
   "test": "npm run test -- --run gate",
   "start": "npm run dev",
   "local_url": "http://localhost:5173",
-  "live_url": "http://localhost:5173",
+  "live_url": "https://stackcheck-zyrelyx.vercel.app",
   "repo_url": ""
 }

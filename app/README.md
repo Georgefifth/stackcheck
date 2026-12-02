@@ -4,7 +4,7 @@ The product surface: paste a docker compose file. See what users actually report
 
 ## Try it in 10 seconds (instant demo)
 
-1. Open the app — http://localhost:5173 when run locally.
+1. Open the app — **https://stackcheck-zyrelyx.vercel.app** (or http://localhost:5173 when run locally).
 2. The Example stack is preloaded and labelled **Example**.
 3. Click **Check this stack**. One card per service appears immediately, with verbatim linked quotes, maintainer verdicts and re-pin steps.
 

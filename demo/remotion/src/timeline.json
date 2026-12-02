@@ -1,6 +1,6 @@
 {
   "fps": 30,
-  "frames": 4397,
+  "frames": 4370,
   "beats": [
     {
       "id": "photo-open",
@@ -10,8 +10,8 @@
       "audioDuration": 15.552,
       "voice": "en-US-ChristopherNeural",
       "from": 0,
-      "frames": 484,
-      "durationSec": 16.133,
+      "frames": 481,
+      "durationSec": 16.033,
       "audioDur": 15.552
     },
     {
@@ -21,9 +21,9 @@
       "minSeconds": 18,
       "audioDuration": 18.912,
       "voice": "en-US-ChristopherNeural",
-      "from": 484,
-      "frames": 584,
-      "durationSec": 19.467,
+      "from": 481,
+      "frames": 581,
+      "durationSec": 19.367,
       "audioDur": 18.912
     },
     {
@@ -34,17 +34,32 @@
       "minSeconds": 9,
       "audioDuration": 13.056,
       "voice": "en-US-ChristopherNeural",
-      "from": 1068,
-      "frames": 409,
-      "durationSec": 13.633,
+      "from": 1062,
+      "frames": 406,
+      "durationSec": 13.533,
       "audioDur": 13.056,
       "focusFrames": [
         {
-          "frame": 112,
+          "frame": 148,
           "x": 709,
-          "y": 806
+          "y": 806,
+          "rect": {
+            "xPct": 29.22,
+            "yPct": 71.69,
+            "wPct": 15.42,
+            "hPct": 5.93
+          }
         }
-      ]
+      ],
+      "spotlights": {
+        "pill": {
+          "frame": 69,
+          "xPct": 29.11,
+          "yPct": 71.51,
+          "wPct": 15.63,
+          "hPct": 6.3
+        }
+      }
     },
     {
       "id": "s-b",
@@ -54,27 +69,50 @@
       "minSeconds": 18,
       "audioDuration": 21.144,
       "voice": "en-US-ChristopherNeural",
-      "from": 1477,
-      "frames": 651,
-      "durationSec": 21.7,
+      "from": 1468,
+      "frames": 648,
+      "durationSec": 21.6,
       "audioDur": 21.144,
       "focusFrames": [
         {
-          "frame": 110,
+          "frame": 137,
           "x": 1045,
-          "y": 360
+          "y": 360,
+          "rect": {
+            "xPct": 33.54,
+            "yPct": 30.58,
+            "wPct": 41.77,
+            "hPct": 5.56
+          }
         },
         {
-          "frame": 258,
+          "frame": 467,
           "x": 960,
-          "y": 791
-        },
-        {
-          "frame": 481,
-          "x": 960,
-          "y": 930
+          "y": 650,
+          "rect": {
+            "xPct": 24.01,
+            "yPct": 58.43,
+            "wPct": 51.98,
+            "hPct": 3.43
+          }
         }
-      ]
+      ],
+      "spotlights": {
+        "stamp": {
+          "frame": 33,
+          "xPct": 24.01,
+          "yPct": 29.38,
+          "wPct": 51.98,
+          "hPct": 7.96
+        },
+        "quote": {
+          "frame": 262,
+          "xPct": 24.01,
+          "yPct": 38.08,
+          "wPct": 51.98,
+          "hPct": 23.78
+        }
+      }
     },
     {
       "id": "s-c",
@@ -84,22 +122,57 @@
       "minSeconds": 14,
       "audioDuration": 15.312,
       "voice": "en-US-ChristopherNeural",
-      "from": 2128,
-      "frames": 476,
-      "durationSec": 15.867,
+      "from": 2116,
+      "frames": 473,
+      "durationSec": 15.767,
       "audioDur": 15.312,
       "focusFrames": [
         {
           "frame": 14,
           "x": 976,
-          "y": 264
+          "y": -16,
+          "rect": {
+            "xPct": 46.82,
+            "yPct": 0,
+            "wPct": 8.02,
+            "hPct": 0.4
+          }
         },
         {
-          "frame": 82,
+          "frame": 122,
           "x": 590,
-          "y": 570
+          "y": 570,
+          "rect": {
+            "xPct": 24.69,
+            "yPct": 49.97,
+            "wPct": 12.08,
+            "hPct": 5.56
+          }
         }
-      ]
+      ],
+      "spotlights": {
+        "repin": {
+          "frame": 33,
+          "xPct": 24.01,
+          "yPct": 43.32,
+          "wPct": 51.98,
+          "hPct": 13.41
+        },
+        "repinEnd": {
+          "frame": 199,
+          "xPct": 24.01,
+          "yPct": 43.32,
+          "wPct": 51.98,
+          "hPct": 13.41
+        },
+        "reloaded": {
+          "frame": 216,
+          "xPct": 22.6,
+          "yPct": 7.59,
+          "wPct": 54.79,
+          "hPct": 5.93
+        }
+      }
     },
     {
       "id": "s-d1",
@@ -109,22 +182,32 @@
       "minSeconds": 13,
       "audioDuration": 18.048,
       "voice": "en-US-ChristopherNeural",
-      "from": 2604,
-      "frames": 558,
-      "durationSec": 18.6,
+      "from": 2589,
+      "frames": 555,
+      "durationSec": 18.5,
       "audioDur": 18.048,
       "focusFrames": [
         {
-          "frame": 14,
+          "frame": 198,
           "x": 960,
-          "y": 1461
-        },
-        {
-          "frame": 143,
-          "x": 960,
-          "y": 597
+          "y": 534,
+          "rect": {
+            "xPct": 24.01,
+            "yPct": 45.44,
+            "wPct": 51.98,
+            "hPct": 8.03
+          }
         }
-      ]
+      ],
+      "spotlights": {
+        "dispute": {
+          "frame": 14,
+          "xPct": 24.01,
+          "yPct": 36.83,
+          "wPct": 51.98,
+          "hPct": 26.33
+        }
+      }
     },
     {
       "id": "s-d2",
@@ -134,37 +217,59 @@
       "minSeconds": 13,
       "audioDuration": 16.008,
       "voice": "en-US-ChristopherNeural",
-      "from": 3162,
-      "frames": 497,
-      "durationSec": 16.567,
+      "from": 3144,
+      "frames": 494,
+      "durationSec": 16.467,
       "audioDur": 16.008,
       "focusFrames": [
         {
           "frame": 15,
           "x": 544,
-          "y": -875
+          "y": -938
         },
         {
-          "frame": 30,
+          "frame": 29,
           "x": 960,
-          "y": 587
+          "y": 587,
+          "rect": {
+            "xPct": 29.22,
+            "yPct": 41.09,
+            "wPct": 41.56,
+            "hPct": 26.48
+          }
         },
         {
-          "frame": 88,
+          "frame": 81,
           "x": 709,
-          "y": 810
+          "y": 810,
+          "rect": {
+            "xPct": 29.22,
+            "yPct": 72.06,
+            "wPct": 15.42,
+            "hPct": 5.93
+          }
         },
         {
-          "frame": 103,
+          "frame": 275,
           "x": 960,
-          "y": 3220
-        },
-        {
-          "frame": 235,
-          "x": 960,
-          "y": 552
+          "y": 655,
+          "rect": {
+            "xPct": 24.01,
+            "yPct": 56.67,
+            "wPct": 51.98,
+            "hPct": 8.03
+          }
         }
-      ]
+      ],
+      "spotlights": {
+        "weak": {
+          "frame": 97,
+          "xPct": 24.01,
+          "yPct": 33,
+          "wPct": 51.98,
+          "hPct": 34.01
+        }
+      }
     },
     {
       "id": "s-d3",
@@ -174,32 +279,48 @@
       "minSeconds": 13,
       "audioDuration": 14.76,
       "voice": "en-US-ChristopherNeural",
-      "from": 3659,
-      "frames": 460,
-      "durationSec": 15.333,
+      "from": 3638,
+      "frames": 457,
+      "durationSec": 15.233,
       "audioDur": 14.76,
       "focusFrames": [
         {
-          "frame": 13,
+          "frame": 15,
           "x": 544,
-          "y": -2634
+          "y": -2531
         },
         {
-          "frame": 24,
+          "frame": 29,
           "x": 960,
-          "y": 591
+          "y": 591,
+          "rect": {
+            "xPct": 29.22,
+            "yPct": 41.46,
+            "wPct": 41.56,
+            "hPct": 26.48
+          }
         },
         {
           "frame": 82,
           "x": 709,
-          "y": 810
-        },
-        {
-          "frame": 95,
-          "x": 567,
-          "y": 791
+          "y": 810,
+          "rect": {
+            "xPct": 29.22,
+            "yPct": 72.06,
+            "wPct": 15.42,
+            "hPct": 5.93
+          }
         }
-      ]
+      ],
+      "spotlights": {
+        "drop": {
+          "frame": 99,
+          "xPct": 22.6,
+          "yPct": 71.36,
+          "wPct": 13.8,
+          "hPct": 3.8
+        }
+      }
     },
     {
       "id": "closing",
@@ -208,9 +329,9 @@
       "minSeconds": 8,
       "audioDuration": 8.688,
       "voice": "en-US-ChristopherNeural",
-      "from": 4119,
-      "frames": 278,
-      "durationSec": 9.267,
+      "from": 4095,
+      "frames": 275,
+      "durationSec": 9.167,
       "audioDur": 8.688
     }
   ],
@@ -237,237 +358,237 @@
     },
     {
       "startMs": 10384,
-      "endMs": 12919,
+      "endMs": 12874,
       "text": "What they leave out is already waiting in the"
     },
     {
-      "startMs": 12919,
-      "endMs": 16073,
+      "startMs": 12874,
+      "endMs": 15973,
       "text": "issue tracker, filed by people who upgraded before you."
     },
     {
-      "startMs": 16233,
-      "endMs": 18801,
+      "startMs": 16133,
+      "endMs": 18701,
       "text": "Stackcheck does three things."
     },
     {
-      "startMs": 18801,
-      "endMs": 22443,
+      "startMs": 18701,
+      "endMs": 22343,
       "text": "It reads the pinned image tags in your compose file."
     },
     {
-      "startMs": 22443,
-      "endMs": 25880,
+      "startMs": 22343,
+      "endMs": 25780,
       "text": "It matches each version to real issue reports."
     },
     {
-      "startMs": 25880,
-      "endMs": 30267,
+      "startMs": 25780,
+      "endMs": 30167,
       "text": "Then a quote gate drops any claim that is not verbatim in its source."
     },
     {
-      "startMs": 30267,
-      "endMs": 32736,
+      "startMs": 30167,
+      "endMs": 32590,
       "text": "What survives is evidence: what users"
     },
     {
-      "startMs": 32736,
-      "endMs": 35540,
+      "startMs": 32590,
+      "endMs": 35340,
       "text": "reported, and what maintainers concluded."
     },
     {
-      "startMs": 35700,
-      "endMs": 37739,
+      "startMs": 35500,
+      "endMs": 37539,
       "text": "Here is the whole product."
     },
     {
-      "startMs": 37739,
-      "endMs": 40888,
+      "startMs": 37539,
+      "endMs": 40688,
       "text": "The example stack is already in the box."
     },
     {
-      "startMs": 40888,
-      "endMs": 42487,
+      "startMs": 40688,
+      "endMs": 42287,
       "text": "One click."
     },
     {
-      "startMs": 42487,
-      "endMs": 46092,
+      "startMs": 42287,
+      "endMs": 45892,
       "text": "The report is on screen in ninety-nine milliseconds."
     },
     {
-      "startMs": 46092,
-      "endMs": 47727,
+      "startMs": 45892,
+      "endMs": 47527,
       "text": "No account."
     },
     {
-      "startMs": 47727,
-      "endMs": 49173,
+      "startMs": 47527,
+      "endMs": 48873,
       "text": "No token."
     },
     {
-      "startMs": 49333,
-      "endMs": 51516,
+      "startMs": 49033,
+      "endMs": 51216,
       "text": "Jellyfin comes first."
     },
     {
-      "startMs": 51516,
-      "endMs": 54252,
+      "startMs": 51216,
+      "endMs": 53952,
       "text": "Two users reported that upgrading to twelve"
     },
     {
-      "startMs": 54252,
-      "endMs": 57370,
+      "startMs": 53952,
+      "endMs": 57070,
       "text": "point four silently reset hardware acceleration."
     },
     {
-      "startMs": 57370,
-      "endMs": 60567,
+      "startMs": 57070,
+      "endMs": 60267,
       "text": "A red stamp: not in the release notes."
     },
     {
-      "startMs": 60567,
-      "endMs": 62333,
+      "startMs": 60267,
+      "endMs": 62033,
       "text": "Open the notes."
     },
     {
-      "startMs": 62333,
-      "endMs": 65194,
+      "startMs": 62033,
+      "endMs": 64894,
       "text": "Sixty-three words of bugfixes."
     },
     {
-      "startMs": 65194,
-      "endMs": 67775,
+      "startMs": 64894,
+      "endMs": 67430,
       "text": "And here are their exact words, linked to the"
     },
     {
-      "startMs": 67775,
-      "endMs": 70873,
+      "startMs": 67430,
+      "endMs": 70473,
       "text": "issue, each checked word for word against the source."
     },
     {
-      "startMs": 71033,
-      "endMs": 72723,
+      "startMs": 70633,
+      "endMs": 72323,
       "text": "How to recover."
     },
     {
-      "startMs": 72723,
-      "endMs": 78024,
+      "startMs": 72323,
+      "endMs": 77624,
       "text": "Stay on twelve point three and back up encoding dot xml before you upgrade."
     },
     {
-      "startMs": 78024,
-      "endMs": 80464,
+      "startMs": 77624,
+      "endMs": 80064,
       "text": "One click copies the step."
     },
     {
-      "startMs": 80464,
-      "endMs": 83204,
+      "startMs": 80064,
+      "endMs": 82804,
       "text": "Now watch: reload the page."
     },
     {
-      "startMs": 83204,
-      "endMs": 86740,
+      "startMs": 82804,
+      "endMs": 86240,
       "text": "The report and your compose come back exactly as they were."
     },
     {
-      "startMs": 86900,
-      "endMs": 89227,
+      "startMs": 86400,
+      "endMs": 88727,
       "text": "Not every report is settled."
     },
     {
-      "startMs": 89227,
-      "endMs": 91980,
+      "startMs": 88727,
+      "endMs": 91480,
       "text": "Gitea's card shows a live dispute."
     },
     {
-      "startMs": 91980,
-      "endMs": 95045,
+      "startMs": 91480,
+      "endMs": 94545,
       "text": "The reporter says: breaking change."
     },
     {
-      "startMs": 95045,
-      "endMs": 98374,
+      "startMs": 94545,
+      "endMs": 97874,
       "text": "The maintainer says: it has a migration."
     },
     {
-      "startMs": 98374,
-      "endMs": 100958,
+      "startMs": 97874,
+      "endMs": 100458,
       "text": "Both sides are quoted and linked."
     },
     {
-      "startMs": 100958,
-      "endMs": 103470,
+      "startMs": 100458,
+      "endMs": 102970,
       "text": "Stackcheck shows the argument."
     },
     {
-      "startMs": 103470,
-      "endMs": 105340,
+      "startMs": 102970,
+      "endMs": 104740,
       "text": "It does not pick a winner."
     },
     {
-      "startMs": 105500,
-      "endMs": 107839,
+      "startMs": 104900,
+      "endMs": 107239,
       "text": "Now paste a real stack."
     },
     {
-      "startMs": 107839,
-      "endMs": 112659,
+      "startMs": 107239,
+      "endMs": 112059,
       "text": "Paperless-ngx has two reports, and the maintainers rejected both."
     },
     {
-      "startMs": 112659,
-      "endMs": 116866,
+      "startMs": 112059,
+      "endMs": 116266,
       "text": "They render as weak signals, with the maintainer's own words."
     },
     {
-      "startMs": 116866,
-      "endMs": 119342,
+      "startMs": 116266,
+      "endMs": 118742,
       "text": "Never as confirmed breaks."
     },
     {
-      "startMs": 119342,
-      "endMs": 121907,
+      "startMs": 118742,
+      "endMs": 121207,
       "text": "Weak evidence stays visibly weak."
     },
     {
-      "startMs": 122067,
-      "endMs": 126882,
+      "startMs": 121367,
+      "endMs": 126182,
       "text": "This paste carries one deliberately corrupted quote, our own self-test."
     },
     {
-      "startMs": 126882,
-      "endMs": 130572,
+      "startMs": 126182,
+      "endMs": 129872,
       "text": "The gate drops it and counts it: one claim dropped."
     },
     {
-      "startMs": 130572,
-      "endMs": 134070,
+      "startMs": 129872,
+      "endMs": 133370,
       "text": "Nothing renders unless its words match the source."
     },
     {
-      "startMs": 134070,
-      "endMs": 137240,
+      "startMs": 133370,
+      "endMs": 136440,
       "text": "Every number on screen is a real gate decision."
     },
     {
-      "startMs": 137400,
-      "endMs": 139054,
+      "startMs": 136600,
+      "endMs": 138254,
       "text": "Stackcheck."
     },
     {
-      "startMs": 139054,
-      "endMs": 141218,
+      "startMs": 138254,
+      "endMs": 140418,
       "text": "Paste a compose file."
     },
     {
-      "startMs": 141218,
-      "endMs": 144035,
+      "startMs": 140418,
+      "endMs": 143182,
       "text": "See what actually broke when people upgraded each"
     },
     {
-      "startMs": 144035,
-      "endMs": 146507,
+      "startMs": 143182,
+      "endMs": 145607,
       "text": "pinned image, before you touch your stack."
     }
   ]

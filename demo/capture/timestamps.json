@@ -5,15 +5,32 @@
     "session": "demo",
     "focus": [
       {
-        "t": 3.32,
+        "t": 4.89,
         "x": 709,
-        "y": 806
+        "y": 806,
+        "rect": {
+          "xPct": 29.22,
+          "yPct": 71.69,
+          "wPct": 15.42,
+          "hPct": 5.93
+        }
+      }
+    ],
+    "spotlights": [
+      {
+        "id": "pill",
+        "sel": ".primary-button",
+        "t": 2.28,
+        "xPct": 29.11,
+        "yPct": 71.51,
+        "wPct": 15.63,
+        "hPct": 6.3
       }
     ],
     "file": "/home/yap/Test/Zyrelyx/demo/capture/raw/session-demo.webm",
     "range": [
       0,
-      12.13
+      13.44
     ]
   },
   {
@@ -22,25 +39,52 @@
     "session": "demo",
     "focus": [
       {
-        "t": 3.42,
+        "t": 3.91,
         "x": 1045,
-        "y": 360
+        "y": 360,
+        "rect": {
+          "xPct": 33.54,
+          "yPct": 30.58,
+          "wPct": 41.77,
+          "hPct": 5.56
+        }
       },
       {
-        "t": 8,
+        "t": 13.32,
         "x": 960,
-        "y": 791
+        "y": 650,
+        "rect": {
+          "xPct": 24.01,
+          "yPct": 58.43,
+          "wPct": 51.98,
+          "hPct": 3.43
+        }
+      }
+    ],
+    "spotlights": [
+      {
+        "id": "stamp",
+        "sel": ".notes-evidence",
+        "t": 0.93,
+        "xPct": 24.01,
+        "yPct": 29.38,
+        "wPct": 51.98,
+        "hPct": 7.96
       },
       {
-        "t": 14.9,
-        "x": 960,
-        "y": 930
+        "id": "quote",
+        "sel": ".quote-block",
+        "t": 7.48,
+        "xPct": 24.01,
+        "yPct": 38.08,
+        "wPct": 51.98,
+        "hPct": 23.78
       }
     ],
     "file": "/home/yap/Test/Zyrelyx/demo/capture/raw/session-demo.webm",
     "range": [
-      12.13,
-      32.31
+      13.44,
+      31.91
     ]
   },
   {
@@ -49,20 +93,61 @@
     "session": "demo",
     "focus": [
       {
-        "t": 0.42,
+        "t": 0.39,
         "x": 976,
-        "y": 264
+        "y": -16,
+        "rect": {
+          "xPct": 46.82,
+          "yPct": 0,
+          "wPct": 8.02,
+          "hPct": 0.4
+        }
       },
       {
-        "t": 2.42,
+        "t": 3.28,
         "x": 590,
-        "y": 570
+        "y": 570,
+        "rect": {
+          "xPct": 24.69,
+          "yPct": 49.97,
+          "wPct": 12.08,
+          "hPct": 5.56
+        }
+      }
+    ],
+    "spotlights": [
+      {
+        "id": "repin",
+        "sel": ".repin",
+        "t": 0.9,
+        "xPct": 24.01,
+        "yPct": 43.32,
+        "wPct": 51.98,
+        "hPct": 13.41
+      },
+      {
+        "id": "repinEnd",
+        "sel": ".repin",
+        "t": 5.35,
+        "xPct": 24.01,
+        "yPct": 43.32,
+        "wPct": 51.98,
+        "hPct": 13.41
+      },
+      {
+        "id": "reloaded",
+        "sel": ".report-header",
+        "t": 5.8,
+        "xPct": 22.6,
+        "yPct": 7.59,
+        "wPct": 54.79,
+        "hPct": 5.93
       }
     ],
     "file": "/home/yap/Test/Zyrelyx/demo/capture/raw/session-demo.webm",
     "range": [
-      32.31,
-      46.36
+      31.91,
+      44.64
     ]
   },
   {
@@ -71,20 +156,32 @@
     "session": "demo",
     "focus": [
       {
-        "t": 0.39,
+        "t": 5.76,
         "x": 960,
-        "y": 1461
-      },
+        "y": 534,
+        "rect": {
+          "xPct": 24.01,
+          "yPct": 45.44,
+          "wPct": 51.98,
+          "hPct": 8.03
+        }
+      }
+    ],
+    "spotlights": [
       {
-        "t": 3.97,
-        "x": 960,
-        "y": 597
+        "id": "dispute",
+        "sel": ".service-dispute .verdict",
+        "t": 0.41,
+        "xPct": 24.01,
+        "yPct": 36.83,
+        "wPct": 51.98,
+        "hPct": 26.33
       }
     ],
     "file": "/home/yap/Test/Zyrelyx/demo/capture/raw/session-demo.webm",
     "range": [
-      46.36,
-      61.81
+      44.64,
+      60.79
     ]
   },
   {
@@ -93,35 +190,59 @@
     "session": "demo",
     "focus": [
       {
-        "t": 0.42,
+        "t": 0.41,
         "x": 544,
-        "y": -875
+        "y": -938
       },
       {
-        "t": 0.81,
+        "t": 0.79,
         "x": 960,
-        "y": 587
+        "y": 587,
+        "rect": {
+          "xPct": 29.22,
+          "yPct": 41.09,
+          "wPct": 41.56,
+          "hPct": 26.48
+        }
       },
       {
-        "t": 2.4,
+        "t": 2.19,
         "x": 709,
-        "y": 810
+        "y": 810,
+        "rect": {
+          "xPct": 29.22,
+          "yPct": 72.06,
+          "wPct": 15.42,
+          "hPct": 5.93
+        }
       },
       {
-        "t": 2.83,
+        "t": 7.47,
         "x": 960,
-        "y": 3220
-      },
+        "y": 655,
+        "rect": {
+          "xPct": 24.01,
+          "yPct": 56.67,
+          "wPct": 51.98,
+          "hPct": 8.03
+        }
+      }
+    ],
+    "spotlights": [
       {
-        "t": 6.42,
-        "x": 960,
-        "y": 552
+        "id": "weak",
+        "sel": ".service-weak .report-weak",
+        "t": 2.63,
+        "xPct": 24.01,
+        "yPct": 33,
+        "wPct": 51.98,
+        "hPct": 34.01
       }
     ],
     "file": "/home/yap/Test/Zyrelyx/demo/capture/raw/session-demo.webm",
     "range": [
-      61.81,
-      75.41
+      60.79,
+      74.2
     ]
   },
   {
@@ -130,30 +251,48 @@
     "session": "demo",
     "focus": [
       {
-        "t": 0.41,
+        "t": 0.4,
         "x": 544,
-        "y": -2634
+        "y": -2531
       },
       {
         "t": 0.77,
         "x": 960,
-        "y": 591
+        "y": 591,
+        "rect": {
+          "xPct": 29.22,
+          "yPct": 41.46,
+          "wPct": 41.56,
+          "hPct": 26.48
+        }
       },
       {
-        "t": 2.58,
+        "t": 2.16,
         "x": 709,
-        "y": 810
-      },
+        "y": 810,
+        "rect": {
+          "xPct": 29.22,
+          "yPct": 72.06,
+          "wPct": 15.42,
+          "hPct": 5.93
+        }
+      }
+    ],
+    "spotlights": [
       {
-        "t": 3,
-        "x": 567,
-        "y": 791
+        "id": "drop",
+        "sel": ".drop-counter",
+        "t": 2.6,
+        "xPct": 22.6,
+        "yPct": 71.36,
+        "wPct": 13.8,
+        "hPct": 3.8
       }
     ],
     "file": "/home/yap/Test/Zyrelyx/demo/capture/raw/session-demo.webm",
     "range": [
-      75.41,
-      89.88
+      74.2,
+      86.2
     ]
   }
 ]

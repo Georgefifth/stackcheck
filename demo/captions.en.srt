@@ -15,189 +15,189 @@ Tonight you want to bump a few of them.
 The release notes say bugfixes.
 
 5
-00:00:10,384 --> 00:00:12,919
+00:00:10,384 --> 00:00:12,874
 What they leave out is already waiting in the
 
 6
-00:00:12,919 --> 00:00:16,073
+00:00:12,874 --> 00:00:15,973
 issue tracker, filed by people who upgraded before you.
 
 7
-00:00:16,233 --> 00:00:18,801
+00:00:16,133 --> 00:00:18,701
 Stackcheck does three things.
 
 8
-00:00:18,801 --> 00:00:22,443
+00:00:18,701 --> 00:00:22,343
 It reads the pinned image tags in your compose file.
 
 9
-00:00:22,443 --> 00:00:25,880
+00:00:22,343 --> 00:00:25,780
 It matches each version to real issue reports.
 
 10
-00:00:25,880 --> 00:00:30,267
+00:00:25,780 --> 00:00:30,167
 Then a quote gate drops any claim that is not verbatim in its source.
 
 11
-00:00:30,267 --> 00:00:32,736
+00:00:30,167 --> 00:00:32,590
 What survives is evidence: what users
 
 12
-00:00:32,736 --> 00:00:35,540
+00:00:32,590 --> 00:00:35,340
 reported, and what maintainers concluded.
 
 13
-00:00:35,700 --> 00:00:37,739
+00:00:35,500 --> 00:00:37,539
 Here is the whole product.
 
 14
-00:00:37,739 --> 00:00:40,888
+00:00:37,539 --> 00:00:40,688
 The example stack is already in the box.
 
 15
-00:00:40,888 --> 00:00:42,487
+00:00:40,688 --> 00:00:42,287
 One click.
 
 16
-00:00:42,487 --> 00:00:46,092
+00:00:42,287 --> 00:00:45,892
 The report is on screen in ninety-nine milliseconds.
 
 17
-00:00:46,092 --> 00:00:47,727
+00:00:45,892 --> 00:00:47,527
 No account.
 
 18
-00:00:47,727 --> 00:00:49,173
+00:00:47,527 --> 00:00:48,873
 No token.
 
 19
-00:00:49,333 --> 00:00:51,516
+00:00:49,033 --> 00:00:51,216
 Jellyfin comes first.
 
 20
-00:00:51,516 --> 00:00:54,252
+00:00:51,216 --> 00:00:53,952
 Two users reported that upgrading to twelve
 
 21
-00:00:54,252 --> 00:00:57,370
+00:00:53,952 --> 00:00:57,070
 point four silently reset hardware acceleration.
 
 22
-00:00:57,370 --> 00:01:00,567
+00:00:57,070 --> 00:01:00,267
 A red stamp: not in the release notes.
 
 23
-00:01:00,567 --> 00:01:02,333
+00:01:00,267 --> 00:01:02,033
 Open the notes.
 
 24
-00:01:02,333 --> 00:01:05,194
+00:01:02,033 --> 00:01:04,894
 Sixty-three words of bugfixes.
 
 25
-00:01:05,194 --> 00:01:07,775
+00:01:04,894 --> 00:01:07,430
 And here are their exact words, linked to the
 
 26
-00:01:07,775 --> 00:01:10,873
+00:01:07,430 --> 00:01:10,473
 issue, each checked word for word against the source.
 
 27
-00:01:11,033 --> 00:01:12,723
+00:01:10,633 --> 00:01:12,323
 How to recover.
 
 28
-00:01:12,723 --> 00:01:18,024
+00:01:12,323 --> 00:01:17,624
 Stay on twelve point three and back up encoding dot xml before you upgrade.
 
 29
-00:01:18,024 --> 00:01:20,464
+00:01:17,624 --> 00:01:20,064
 One click copies the step.
 
 30
-00:01:20,464 --> 00:01:23,204
+00:01:20,064 --> 00:01:22,804
 Now watch: reload the page.
 
 31
-00:01:23,204 --> 00:01:26,740
+00:01:22,804 --> 00:01:26,240
 The report and your compose come back exactly as they were.
 
 32
-00:01:26,900 --> 00:01:29,227
+00:01:26,400 --> 00:01:28,727
 Not every report is settled.
 
 33
-00:01:29,227 --> 00:01:31,980
+00:01:28,727 --> 00:01:31,480
 Gitea's card shows a live dispute.
 
 34
-00:01:31,980 --> 00:01:35,045
+00:01:31,480 --> 00:01:34,545
 The reporter says: breaking change.
 
 35
-00:01:35,045 --> 00:01:38,374
+00:01:34,545 --> 00:01:37,874
 The maintainer says: it has a migration.
 
 36
-00:01:38,374 --> 00:01:40,958
+00:01:37,874 --> 00:01:40,458
 Both sides are quoted and linked.
 
 37
-00:01:40,958 --> 00:01:43,470
+00:01:40,458 --> 00:01:42,970
 Stackcheck shows the argument.
 
 38
-00:01:43,470 --> 00:01:45,340
+00:01:42,970 --> 00:01:44,740
 It does not pick a winner.
 
 39
-00:01:45,500 --> 00:01:47,839
+00:01:44,900 --> 00:01:47,239
 Now paste a real stack.
 
 40
-00:01:47,839 --> 00:01:52,659
+00:01:47,239 --> 00:01:52,059
 Paperless-ngx has two reports, and the maintainers rejected both.
 
 41
-00:01:52,659 --> 00:01:56,866
+00:01:52,059 --> 00:01:56,266
 They render as weak signals, with the maintainer's own words.
 
 42
-00:01:56,866 --> 00:01:59,342
+00:01:56,266 --> 00:01:58,742
 Never as confirmed breaks.
 
 43
-00:01:59,342 --> 00:02:01,907
+00:01:58,742 --> 00:02:01,207
 Weak evidence stays visibly weak.
 
 44
-00:02:02,067 --> 00:02:06,882
+00:02:01,367 --> 00:02:06,182
 This paste carries one deliberately corrupted quote, our own self-test.
 
 45
-00:02:06,882 --> 00:02:10,572
+00:02:06,182 --> 00:02:09,872
 The gate drops it and counts it: one claim dropped.
 
 46
-00:02:10,572 --> 00:02:14,070
+00:02:09,872 --> 00:02:13,370
 Nothing renders unless its words match the source.
 
 47
-00:02:14,070 --> 00:02:17,240
+00:02:13,370 --> 00:02:16,440
 Every number on screen is a real gate decision.
 
 48
-00:02:17,400 --> 00:02:19,054
+00:02:16,600 --> 00:02:18,254
 Stackcheck.
 
 49
-00:02:19,054 --> 00:02:21,218
+00:02:18,254 --> 00:02:20,418
 Paste a compose file.
 
 50
-00:02:21,218 --> 00:02:24,035
+00:02:20,418 --> 00:02:23,182
 See what actually broke when people upgraded each
 
 51
-00:02:24,035 --> 00:02:26,507
+00:02:23,182 --> 00:02:25,607
 pinned image, before you touch your stack.

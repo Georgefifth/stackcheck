@@ -8,7 +8,7 @@ Release notes under-report breaking changes; the real reports live in the issue 
 
 ## Try it in 10 seconds (instant demo)
 
-1. Open the app — http://localhost:5173 for this local build.
+1. Open the app — **https://stackcheck-zyrelyx.vercel.app** (or http://localhost:5173 locally).
 2. The Example stack is preloaded and labelled **Example**.
 3. Click **Check this stack**. The report appears immediately: one card per service with verbatim linked quotes, maintainer verdicts, and re-pin steps.
 

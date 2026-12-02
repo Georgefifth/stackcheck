@@ -44,6 +44,10 @@ For Kiro, run `bash scripts/install_kiro_port.sh` once (see `kiro/README.md`).
 
 Registering for the hackathon, logging in, filling or submitting the Devpost form, publishing posts, uploading to YouTube, entering credentials or 2FA. Prepare everything; stop before these.
 
+## Auto-deploy (pre-authorized)
+
+Deploying the built app to a **free-tier public host** (`vercel`, `render`, or GitHub Pages `github.io` via `gh`) using pre-authenticated host CLIs is **pre-authorized from Stage 3 onward**. Always set `project/config.json` `live_url` to the deployed `https://` URL and verify HTTP 200 + `probe.mjs` against it instead of leaving `live_url` on `localhost`. For Vercel, run non-interactively with `NO_UPDATE_NOTIFIER=1 vercel --prod --yes </dev/null`. Never upgrade to a paid tier or delete an existing production service without asking first.
+
 ## Safety
 
 - Work only inside this folder. Do not read other projects.

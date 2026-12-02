@@ -148,14 +148,14 @@ export function CameraStage({
     }
   }
 
-  // Optional expansion from studio 2-col (1296px) to full-width (1812px) on dense screens
+  // Optional expansion from studio 2-col (1296px) to wide 16:9 (1422px) on dense screens
   let expandP = 0;
   for (const win of expandWindows) {
     const enter = spring({ frame: Math.max(0, frame - win.fromFrame), fps, config: { damping: 22, stiffness: 120 } });
     const leave = win.toFrame != null ? easeOut(frame, win.toFrame - 18, win.toFrame) : 0;
     expandP = Math.max(expandP, enter * (1 - leave));
   }
-  const browserWidth = Math.round(1296 + (1812 - 1296) * expandP);
+  const browserWidth = Math.round(1296 + (1422 - 1296) * expandP);
 
   let ringAlpha = 0;
   for (const cf of clickFrames) {
@@ -227,25 +227,49 @@ export function CameraStage({
 
 /**
  * Primitive 3: Viewport-percentage spotlight overlay synced inside CameraStage.
+ * Prefers DOM-measured `rect` ({ xPct, yPct, wPct, hPct }) from timestamps.json/timeline.json.
  */
-export function SpotlightCallout({ xPct, yPct, wPct, hPct, label, tagPosition = 'top', fromFrame = 0, toFrame = 9999 }) {
+export function SpotlightCallout({
+  xPct,
+  yPct,
+  wPct,
+  hPct,
+  rect,
+  label,
+  tagPosition,
+  fromFrame = 0,
+  toFrame = 9999,
+}) {
   const frame = useCurrentFrame();
   if (frame < fromFrame || frame > toFrame) return null;
+  const x = rect?.xPct ?? xPct;
+  const y = rect?.yPct ?? yPct;
+  const w = rect?.wPct ?? wPct;
+  const h = rect?.hPct ?? hPct;
+  if (x == null || y == null || w == null || h == null || w <= 0 || h <= 0) return null;
   const enter = easeOut(frame, fromFrame, fromFrame + 14);
   const exit = toFrame < 9000 ? easeOut(frame, toFrame - 12, toFrame) : 0;
   const opacity = enter * (1 - exit);
+  const resolvedTagPos = tagPosition || (y < 9 ? 'bottom' : 'top');
+  const alignRight = x > 55 && resolvedTagPos !== 'right';
   return (
     <div
       className="dr-spotlight"
       style={{
-        left: `${xPct}%`,
-        top: `${yPct}%`,
-        width: `${wPct}%`,
-        height: `${hPct}%`,
+        left: `${x}%`,
+        top: `${y}%`,
+        width: `${w}%`,
+        height: `${h}%`,
         opacity,
       }}
     >
-      {label && <div className={`dr-spotlight-tag dr-spotlight-tag-${tagPosition}`}>{label}</div>}
+      {label && (
+        <div
+          className={`dr-spotlight-tag dr-spotlight-tag-${resolvedTagPos}${alignRight ? ' dr-spotlight-tag-align-right' : ''}`}
+        >
+          {label}
+        </div>
+      )}
     </div>
   );
 }

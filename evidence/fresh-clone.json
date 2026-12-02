@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "commit": "ae6f8f33ce07ccde89728e73af2a1ecb516d8ec9",
+  "commit": "ca3e737ed658b2c3839b77ff3013ec98548ddbb8",
   "source": "/home/yap/Test/Zyrelyx",
   "steps": [
     "install: ok",
@@ -8,5 +8,5 @@
     "start: ok (http://localhost:5173 answers 200)",
     "probe: ok"
   ],
-  "at": "2026-12-02T15:40:49+00:00"
+  "at": "2026-12-02T16:17:38+00:00"
 }

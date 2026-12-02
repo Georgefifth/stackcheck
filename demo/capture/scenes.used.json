@@ -7,12 +7,35 @@
       {
         "type": "waitFor",
         "sel": "#compose",
-        "__focus": null
+        "__focus": null,
+        "__focusRect": null
       },
       {
         "type": "wait",
-        "ms": 2600,
-        "__focus": null
+        "ms": 1200,
+        "__focus": null,
+        "__focusRect": null
+      },
+      {
+        "type": "measure",
+        "id": "pill",
+        "sel": ".primary-button",
+        "padPx": 10,
+        "waitMs": 120,
+        "__focus": null,
+        "__focusRect": null,
+        "__measure": {
+          "xPct": 29.11,
+          "yPct": 71.51,
+          "wPct": 15.63,
+          "hPct": 6.3
+        }
+      },
+      {
+        "type": "wait",
+        "ms": 2200,
+        "__focus": null,
+        "__focusRect": null
       },
       {
         "type": "click",
@@ -20,24 +43,49 @@
         "__focus": [
           709,
           806.28125
-        ]
+        ],
+        "__focusRect": {
+          "xPct": 29.22,
+          "yPct": 71.69,
+          "wPct": 15.42,
+          "hPct": 5.93
+        }
       },
       {
         "type": "waitFor",
         "sel": ".report-shell",
-        "__focus": null
+        "__focus": null,
+        "__focusRect": null
       },
       {
         "type": "wait",
-        "ms": 8200,
-        "__focus": null
+        "ms": 8000,
+        "__focus": null,
+        "__focusRect": null
       }
     ],
     "__focusLog": [
       {
-        "t": 3.33,
+        "t": 4.94,
         "x": 709,
-        "y": 806
+        "y": 806,
+        "rect": {
+          "xPct": 29.22,
+          "yPct": 71.69,
+          "wPct": 15.42,
+          "hPct": 5.93
+        }
+      }
+    ],
+    "__spotlights": [
+      {
+        "id": "pill",
+        "sel": ".primary-button",
+        "t": 2.31,
+        "xPct": 29.11,
+        "yPct": 71.51,
+        "wPct": 15.63,
+        "hPct": 6.3
       }
     ]
   },
@@ -48,12 +96,35 @@
       {
         "type": "waitFor",
         "sel": ".stamp",
-        "__focus": null
+        "__focus": null,
+        "__focusRect": null
       },
       {
         "type": "wait",
-        "ms": 3000,
-        "__focus": null
+        "ms": 800,
+        "__focus": null,
+        "__focusRect": null
+      },
+      {
+        "type": "measure",
+        "id": "stamp",
+        "sel": ".notes-evidence",
+        "padPx": 8,
+        "waitMs": 120,
+        "__focus": null,
+        "__focusRect": null,
+        "__measure": {
+          "xPct": 24.01,
+          "yPct": 29.38,
+          "wPct": 51.98,
+          "hPct": 7.96
+        }
+      },
+      {
+        "type": "wait",
+        "ms": 2600,
+        "__focus": null,
+        "__focusRect": null
       },
       {
         "type": "click",
@@ -61,55 +132,110 @@
         "__focus": [
           1045,
           360.296875
-        ]
+        ],
+        "__focusRect": {
+          "xPct": 33.54,
+          "yPct": 30.58,
+          "wPct": 41.77,
+          "hPct": 5.56
+        }
       },
       {
         "type": "wait",
-        "ms": 4200,
-        "__focus": null
+        "ms": 3200,
+        "__focus": null,
+        "__focusRect": null
       },
       {
-        "type": "scrollIntoView",
-        "sel": ".quote-text",
-        "__focus": [
-          960,
-          790.6875
-        ]
+        "type": "exec",
+        "js": "document.querySelector('.quote-block')?.scrollIntoView({ behavior: 'instant', block: 'center' })",
+        "__focus": null,
+        "__focusRect": null
+      },
+      {
+        "type": "measure",
+        "id": "quote",
+        "sel": ".quote-block",
+        "padPx": 8,
+        "waitMs": 400,
+        "__focus": null,
+        "__focusRect": null,
+        "__measure": {
+          "xPct": 24.01,
+          "yPct": 38.08,
+          "wPct": 51.98,
+          "hPct": 23.78
+        }
       },
       {
         "type": "wait",
-        "ms": 6500,
-        "__focus": null
+        "ms": 5500,
+        "__focus": null,
+        "__focusRect": null
       },
       {
         "type": "hover",
         "sel": ".verified-line",
         "__focus": [
           960,
-          929.578125
-        ]
+          649.578125
+        ],
+        "__focusRect": {
+          "xPct": 24.01,
+          "yPct": 58.43,
+          "wPct": 51.98,
+          "hPct": 3.43
+        }
       },
       {
         "type": "wait",
-        "ms": 4300,
-        "__focus": null
+        "ms": 4200,
+        "__focus": null,
+        "__focusRect": null
       }
     ],
     "__focusLog": [
       {
-        "t": 15.6,
+        "t": 17.54,
         "x": 1045,
-        "y": 360
+        "y": 360,
+        "rect": {
+          "xPct": 33.54,
+          "yPct": 30.58,
+          "wPct": 41.77,
+          "hPct": 5.56
+        }
       },
       {
-        "t": 20.19,
+        "t": 27.06,
         "x": 960,
-        "y": 791
+        "y": 650,
+        "rect": {
+          "xPct": 24.01,
+          "yPct": 58.43,
+          "wPct": 51.98,
+          "hPct": 3.43
+        }
+      }
+    ],
+    "__spotlights": [
+      {
+        "id": "stamp",
+        "sel": ".notes-evidence",
+        "t": 14.53,
+        "xPct": 24.01,
+        "yPct": 29.38,
+        "wPct": 51.98,
+        "hPct": 7.96
       },
       {
-        "t": 27.11,
-        "x": 960,
-        "y": 930
+        "id": "quote",
+        "sel": ".quote-block",
+        "t": 21.15,
+        "xPct": 24.01,
+        "yPct": 38.08,
+        "wPct": 51.98,
+        "hPct": 23.78
       }
     ]
   },
@@ -122,13 +248,35 @@
         "sel": ".recovery-link",
         "__focus": [
           976,
-          263.546875
-        ]
+          -16.453125
+        ],
+        "__focusRect": {
+          "xPct": 46.82,
+          "yPct": 0,
+          "wPct": 8.02,
+          "hPct": 0.4
+        }
+      },
+      {
+        "type": "measure",
+        "id": "repin",
+        "sel": ".repin",
+        "padPx": 8,
+        "waitMs": 500,
+        "__focus": null,
+        "__focusRect": null,
+        "__measure": {
+          "xPct": 24.01,
+          "yPct": 43.32,
+          "wPct": 51.98,
+          "hPct": 13.41
+        }
       },
       {
         "type": "wait",
-        "ms": 1600,
-        "__focus": null
+        "ms": 2000,
+        "__focus": null,
+        "__focusRect": null
       },
       {
         "type": "click",
@@ -136,39 +284,120 @@
         "__focus": [
           590,
           569.671875
-        ]
+        ],
+        "__focusRect": {
+          "xPct": 24.69,
+          "yPct": 49.97,
+          "wPct": 12.08,
+          "hPct": 5.56
+        }
       },
       {
         "type": "wait",
-        "ms": 2400,
-        "__focus": null
+        "ms": 2000,
+        "__focus": null,
+        "__focusRect": null
+      },
+      {
+        "type": "measure",
+        "id": "repinEnd",
+        "sel": ".repin",
+        "padPx": 8,
+        "waitMs": 80,
+        "__focus": null,
+        "__focusRect": null,
+        "__measure": {
+          "xPct": 24.01,
+          "yPct": 43.32,
+          "wPct": 51.98,
+          "hPct": 13.41
+        }
       },
       {
         "type": "goto",
         "url": "http://localhost:5173",
-        "__focus": null
+        "__focus": null,
+        "__focusRect": null
       },
       {
         "type": "waitFor",
         "sel": ".report-shell",
-        "__focus": null
+        "__focus": null,
+        "__focusRect": null
+      },
+      {
+        "type": "measure",
+        "id": "reloaded",
+        "sel": ".report-header",
+        "padPx": 10,
+        "waitMs": 400,
+        "__focus": null,
+        "__focusRect": null,
+        "__measure": {
+          "xPct": 22.6,
+          "yPct": 7.59,
+          "wPct": 54.79,
+          "hPct": 5.93
+        }
       },
       {
         "type": "wait",
-        "ms": 8200,
-        "__focus": null
+        "ms": 6000,
+        "__focus": null,
+        "__focusRect": null
       }
     ],
     "__focusLog": [
       {
-        "t": 32.83,
+        "t": 32.66,
         "x": 976,
-        "y": 264
+        "y": -16,
+        "rect": {
+          "xPct": 46.82,
+          "yPct": 0,
+          "wPct": 8.02,
+          "hPct": 0.4
+        }
       },
       {
-        "t": 34.84,
+        "t": 35.58,
         "x": 590,
-        "y": 570
+        "y": 570,
+        "rect": {
+          "xPct": 24.69,
+          "yPct": 49.97,
+          "wPct": 12.08,
+          "hPct": 5.56
+        }
+      }
+    ],
+    "__spotlights": [
+      {
+        "id": "repin",
+        "sel": ".repin",
+        "t": 33.17,
+        "xPct": 24.01,
+        "yPct": 43.32,
+        "wPct": 51.98,
+        "hPct": 13.41
+      },
+      {
+        "id": "repinEnd",
+        "sel": ".repin",
+        "t": 37.67,
+        "xPct": 24.01,
+        "yPct": 43.32,
+        "wPct": 51.98,
+        "hPct": 13.41
+      },
+      {
+        "id": "reloaded",
+        "sel": ".report-header",
+        "t": 38.13,
+        "xPct": 22.6,
+        "yPct": 7.59,
+        "wPct": 54.79,
+        "hPct": 5.93
       }
     ]
   },
@@ -177,42 +406,75 @@
     "session": "demo",
     "actions": [
       {
-        "type": "scrollIntoView",
-        "sel": ".service-dispute",
-        "__focus": [
-          960,
-          1461.3046875
-        ]
+        "type": "exec",
+        "js": "document.querySelector('.service-dispute .verdict')?.scrollIntoView({ behavior: 'instant', block: 'center' })",
+        "__focus": null,
+        "__focusRect": null
+      },
+      {
+        "type": "measure",
+        "id": "dispute",
+        "sel": ".service-dispute .verdict",
+        "padPx": 8,
+        "waitMs": 400,
+        "__focus": null,
+        "__focusRect": null,
+        "__measure": {
+          "xPct": 24.01,
+          "yPct": 36.83,
+          "wPct": 51.98,
+          "hPct": 26.33
+        }
       },
       {
         "type": "wait",
-        "ms": 3200,
-        "__focus": null
+        "ms": 5000,
+        "__focus": null,
+        "__focusRect": null
       },
       {
         "type": "hover",
         "sel": ".dispute-side .mini-quote",
         "__focus": [
           960,
-          597.109375
-        ]
+          534.109375
+        ],
+        "__focusRect": {
+          "xPct": 24.01,
+          "yPct": 45.44,
+          "wPct": 51.98,
+          "hPct": 8.03
+        }
       },
       {
         "type": "wait",
-        "ms": 10500,
-        "__focus": null
+        "ms": 9500,
+        "__focus": null,
+        "__focusRect": null
       }
     ],
     "__focusLog": [
       {
-        "t": 46.89,
+        "t": 50.96,
         "x": 960,
-        "y": 1461
-      },
+        "y": 534,
+        "rect": {
+          "xPct": 24.01,
+          "yPct": 45.44,
+          "wPct": 51.98,
+          "hPct": 8.03
+        }
+      }
+    ],
+    "__spotlights": [
       {
-        "t": 50.49,
-        "x": 960,
-        "y": 597
+        "id": "dispute",
+        "sel": ".service-dispute .verdict",
+        "t": 45.55,
+        "xPct": 24.01,
+        "yPct": 36.83,
+        "wPct": 51.98,
+        "hPct": 26.33
       }
     ]
   },
@@ -225,13 +487,15 @@
         "sel": ".quiet-button",
         "__focus": [
           543.5,
-          -875
-        ]
+          -938
+        ],
+        "__focusRect": null
       },
       {
         "type": "waitFor",
         "sel": "#compose",
-        "__focus": null
+        "__focus": null,
+        "__focusRect": null
       },
       {
         "type": "fill",
@@ -240,12 +504,19 @@
         "__focus": [
           960,
           586.78125
-        ]
+        ],
+        "__focusRect": {
+          "xPct": 29.22,
+          "yPct": 41.09,
+          "wPct": 41.56,
+          "hPct": 26.48
+        }
       },
       {
         "type": "wait",
-        "ms": 1200,
-        "__focus": null
+        "ms": 1000,
+        "__focus": null,
+        "__focusRect": null
       },
       {
         "type": "click",
@@ -253,65 +524,117 @@
         "__focus": [
           709,
           810.28125
-        ]
+        ],
+        "__focusRect": {
+          "xPct": 29.22,
+          "yPct": 72.06,
+          "wPct": 15.42,
+          "hPct": 5.93
+        }
       },
       {
         "type": "waitFor",
-        "sel": ".report-shell",
-        "__focus": null
+        "sel": ".service-weak .verdict",
+        "__focus": null,
+        "__focusRect": null
       },
       {
-        "type": "scrollIntoView",
-        "sel": ".service-weak",
-        "__focus": [
-          960,
-          3219.640625
-        ]
+        "type": "exec",
+        "js": "document.querySelector('.service-weak .report-weak')?.scrollIntoView({ behavior: 'instant', block: 'center' })",
+        "__focus": null,
+        "__focusRect": null
+      },
+      {
+        "type": "measure",
+        "id": "weak",
+        "sel": ".service-weak .report-weak",
+        "padPx": 8,
+        "waitMs": 400,
+        "__focus": null,
+        "__focusRect": null,
+        "__measure": {
+          "xPct": 24.01,
+          "yPct": 33,
+          "wPct": 51.98,
+          "hPct": 34.01
+        }
       },
       {
         "type": "wait",
-        "ms": 3200,
-        "__focus": null
+        "ms": 4500,
+        "__focus": null,
+        "__focusRect": null
       },
       {
         "type": "hover",
         "sel": ".service-weak .mini-quote",
         "__focus": [
           960,
-          552.390625
-        ]
+          655.390625
+        ],
+        "__focusRect": {
+          "xPct": 24.01,
+          "yPct": 56.67,
+          "wPct": 51.98,
+          "hPct": 8.03
+        }
       },
       {
         "type": "wait",
-        "ms": 6200,
-        "__focus": null
+        "ms": 5000,
+        "__focus": null,
+        "__focusRect": null
       }
     ],
     "__focusLog": [
       {
-        "t": 62.42,
+        "t": 61.88,
         "x": 544,
-        "y": -875
+        "y": -938
       },
       {
-        "t": 62.81,
+        "t": 62.26,
         "x": 960,
-        "y": 587
+        "y": 587,
+        "rect": {
+          "xPct": 29.22,
+          "yPct": 41.09,
+          "wPct": 41.56,
+          "hPct": 26.48
+        }
       },
       {
-        "t": 64.41,
+        "t": 63.68,
         "x": 709,
-        "y": 810
+        "y": 810,
+        "rect": {
+          "xPct": 29.22,
+          "yPct": 72.06,
+          "wPct": 15.42,
+          "hPct": 5.93
+        }
       },
       {
-        "t": 64.84,
+        "t": 69.02,
         "x": 960,
-        "y": 3220
-      },
+        "y": 655,
+        "rect": {
+          "xPct": 24.01,
+          "yPct": 56.67,
+          "wPct": 51.98,
+          "hPct": 8.03
+        }
+      }
+    ],
+    "__spotlights": [
       {
-        "t": 68.44,
-        "x": 960,
-        "y": 552
+        "id": "weak",
+        "sel": ".service-weak .report-weak",
+        "t": 64.12,
+        "xPct": 24.01,
+        "yPct": 33,
+        "wPct": 51.98,
+        "hPct": 34.01
       }
     ]
   },
@@ -324,13 +647,15 @@
         "sel": ".quiet-button",
         "__focus": [
           543.5,
-          -2634
-        ]
+          -2531
+        ],
+        "__focusRect": null
       },
       {
         "type": "waitFor",
         "sel": "#compose",
-        "__focus": null
+        "__focus": null,
+        "__focusRect": null
       },
       {
         "type": "fill",
@@ -339,12 +664,19 @@
         "__focus": [
           960,
           590.78125
-        ]
+        ],
+        "__focusRect": {
+          "xPct": 29.22,
+          "yPct": 41.46,
+          "wPct": 41.56,
+          "hPct": 26.48
+        }
       },
       {
         "type": "wait",
-        "ms": 1400,
-        "__focus": null
+        "ms": 1000,
+        "__focus": null,
+        "__focusRect": null
       },
       {
         "type": "click",
@@ -352,47 +684,86 @@
         "__focus": [
           709,
           810.28125
-        ]
+        ],
+        "__focusRect": {
+          "xPct": 29.22,
+          "yPct": 72.06,
+          "wPct": 15.42,
+          "hPct": 5.93
+        }
       },
       {
         "type": "waitFor",
         "sel": ".drop-counter",
-        "__focus": null
+        "__focus": null,
+        "__focusRect": null
       },
       {
-        "type": "scrollIntoView",
+        "type": "exec",
+        "js": "document.querySelector('.drop-counter')?.scrollIntoView({ behavior: 'instant', block: 'center' })",
+        "__focus": null,
+        "__focusRect": null
+      },
+      {
+        "type": "measure",
+        "id": "drop",
         "sel": ".drop-counter",
-        "__focus": [
-          566.5,
-          791.1875
-        ]
+        "padPx": 10,
+        "waitMs": 400,
+        "__focus": null,
+        "__focusRect": null,
+        "__measure": {
+          "xPct": 22.6,
+          "yPct": 71.36,
+          "wPct": 13.8,
+          "hPct": 3.8
+        }
       },
       {
         "type": "wait",
-        "ms": 10500,
-        "__focus": null
+        "ms": 8500,
+        "__focus": null,
+        "__focusRect": null
       }
     ],
     "__focusLog": [
       {
-        "t": 76.05,
+        "t": 75.43,
         "x": 544,
-        "y": -2634
+        "y": -2531
       },
       {
-        "t": 76.42,
+        "t": 75.8,
         "x": 960,
-        "y": 591
+        "y": 591,
+        "rect": {
+          "xPct": 29.22,
+          "yPct": 41.46,
+          "wPct": 41.56,
+          "hPct": 26.48
+        }
       },
       {
-        "t": 78.23,
+        "t": 77.21,
         "x": 709,
-        "y": 810
-      },
+        "y": 810,
+        "rect": {
+          "xPct": 29.22,
+          "yPct": 72.06,
+          "wPct": 15.42,
+          "hPct": 5.93
+        }
+      }
+    ],
+    "__spotlights": [
       {
-        "t": 78.65,
-        "x": 567,
-        "y": 791
+        "id": "drop",
+        "sel": ".drop-counter",
+        "t": 77.65,
+        "xPct": 22.6,
+        "yPct": 71.36,
+        "wPct": 13.8,
+        "hPct": 3.8
       }
     ]
   }

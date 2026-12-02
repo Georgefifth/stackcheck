@@ -18,7 +18,9 @@ chk "chromium for playwright" 'ls "$HOME/.cache/ms-playwright" 2>/dev/null | gre
 chk "ffmpeg (demo stage)" 'command -v ffmpeg' "install ffmpeg before stage 6" 0
 chk "demo-recorder (stage 6 capture)" 'test -f "$HOME/tools/demo-recorder/record-demo.js"' "clone demo-recorder to ~/tools/demo-recorder" 0
 chk "edge-tts (stage 6 narration)" 'command -v edge-tts' "pip install edge-tts before stage 6" 0
-chk "gh (GitHub CLI)"     'command -v gh && gh auth status' "gh auth login (needed to create and push the repo)" 0
+chk "gh (GitHub CLI)"     'command -v gh && gh auth status' "gh auth login (needed to create and push the repo / github.io)" 0
+chk "vercel (free deploy)" 'command -v vercel' "npm i -g vercel && vercel login (optional)" 0
+chk "render (free deploy)" 'command -v render' "install render CLI (optional)" 0
 chk "network to devpost"  'curl -sL -m 15 -o /dev/null -w "%{http_code}" -A "Mozilla/5.0" https://devpost.com | grep -q 200' "check your connection" 0
 echo
 [ $ok = 0 ] && echo "Ready." || echo "Fix the MISSING items above."

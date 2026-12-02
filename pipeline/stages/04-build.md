@@ -7,7 +7,7 @@ Goal: add the features that move the judging criteria, one contract at a time, e
 1. Pick the next item from `project/spec.md` by value: what will appear in the video, what the highest-weighted criterion rewards, what reduces the chance of a judge getting stuck. Reliability before breadth.
 2. Write `contracts/sprint-NN.md` from `pipeline/templates/contract.md`. Run `/hack-review contract sprint-NN` so the evaluator tightens the checks before you build.
 3. Build it. Keep to the design direction and the glossary. New screens obey one-primary-action.
-4. Self-check: run `python3 scripts/precheck.py --root . --url <local_url> --explore` and `node scripts/browser/probe.mjs <live_url> --out evidence/probe`. Deploy.
+4. Self-check: run `python3 scripts/precheck.py --root . --url <local_url> --explore`, deploy updated build to the free-tier public `live_url` (`vercel` / `render` / `github.io`), keep `project/config.json` `live_url` current, and run `node scripts/browser/probe.mjs <live_url> --out evidence/probe`.
 5. Run `/hack-review sprint-NN`. Fix findings. Maximum 3 rounds per contract.
 6. If it still fails after 3 rounds, cut the feature: remove it from the product, the README, the claims and the storyboard. Record it under "Out of scope" in `project/brief.md`. A half-built feature is worse than none.
 7. Tick the contract boxes only from the evaluator's report.
