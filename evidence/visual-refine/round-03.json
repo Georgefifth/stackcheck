@@ -1,0 +1,65 @@
+{
+  "status": "refine",
+  "exit": 1,
+  "model": "vultr/mimo-v2.6-pro",
+  "grade": "passable",
+  "model_pass": false,
+  "effective_pass": false,
+  "summary": "The input state is calm and on-token, but it ships with half-cut code rows and a native resize grip in the compose box, a warm red-tinted secondary pill that spends the one signal colour on a button, and a muted lede that flattens the type hierarchy.",
+  "defects": [
+    {
+      "severity": "high",
+      "viewport": "both",
+      "area": "Example secondary pill",
+      "observed": "The outlined \"Example\" pill at the top-right of the compose field renders with a warm red/pink tinted border and label, so a secondary utility action reads as the loudest thing on the screen and spends the single red signal colour on a button — exactly what the direction forbids (error/signal \"never a button, never a background wash\").",
+      "fix_css": ".field-action { background: transparent; border: 1px solid var(--border-strong); color: var(--text-primary); border-radius: var(--radius-pill); padding: var(--space-2) var(--space-4); font-size: 12px; font-weight: 500; }\n.field-action:hover { border-color: var(--accent-primary); }\n/* remove any border-color/background using var(--status-danger) or var(--status-danger-tint) on this control */"
+    },
+    {
+      "severity": "high",
+      "viewport": "both",
+      "area": "Compose box — clipped row",
+      "observed": "The last visible code line in the compose textarea (\"image: redis:7.2\") is sliced through the middle of the glyphs at the box's bottom edge in both screenshots, so the field reads as a broken/clipped row rather than content continuing below the fold.",
+      "fix_css": ".compose-box { line-height: 24px; /* snap height to whole lines */ min-height: 240px; padding-block-end: var(--space-4); scroll-padding-block-end: var(--space-4); overflow-y: auto; }\n@media (max-width: 640px) { .compose-box { min-height: 216px; } }"
+    },
+    {
+      "severity": "medium",
+      "viewport": "both",
+      "area": "Compose box — UA chrome",
+      "observed": "A browser-default textarea resize grip is visible in the bottom-right corner of the compose box, overlapping the half-cut code line and clashing with the otherwise flat, hairline-ruled field.",
+      "fix_css": ".compose-box { resize: none; }\n.compose-box::-webkit-resizer { display: none; }"
+    },
+    {
+      "severity": "medium",
+      "viewport": "both",
+      "area": "Lede sentence / type hierarchy",
+      "observed": "The single supporting sentence (\"Paste a docker compose file and see what users reported…\") is set in --text-muted at 17px, so the primary value sentence sits at caption weight/colour while a 12px bold label below it is darker — the hierarchy between 52px headline, lede and caption collapses into two greys.",
+      "fix_css": ".lede { color: var(--text-primary); font-size: 17px; line-height: 1.5; max-width: 56ch; }\n.field-label { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }"
+    },
+    {
+      "severity": "medium",
+      "viewport": "both",
+      "area": "Headline leading",
+      "observed": "Display leading is under 1.0 on desktop (two 52px lines ~50px apart, 0.96) and exactly 1.0 on mobile (32px/32px), so the descenders of \"broke\" and the ascenders of \"people\" nearly touch and the block reads cramped against an otherwise airy card.",
+      "fix_css": ".hero-title { font-family: var(--font-display); font-weight: 700; font-size: 52px; line-height: 1.05; letter-spacing: -0.02em; }\n@media (max-width: 640px) { .hero-title { font-size: 32px; line-height: 1.12; } }"
+    },
+    {
+      "severity": "medium",
+      "viewport": "desktop",
+      "area": "Helper caption measure",
+      "observed": "The helper caption under the compose box wraps at roughly 530px inside a 780px content measure, leaving a ~250px void to its right and orphaning \"2026-12-02.\" onto a line of its own — a ragged, cramped block in an otherwise wide, calm card.",
+      "fix_css": ".helper { max-width: 72ch; color: var(--text-muted); font-size: 14px; line-height: 1.5; text-wrap: pretty; }\n.helper .fetched { font-family: var(--font-data); font-size: 13px; white-space: nowrap; }"
+    },
+    {
+      "severity": "medium",
+      "viewport": "both",
+      "area": "Example affordance duplication",
+      "observed": "The \"Example\" pill and the helper line \"Example data fetched 2026-12-02.\" both announce example data on the same card, so one state is told twice and the date reads as a competing status chip.",
+      "fix_css": "/* keep the pill as the single affordance; move the date into a quiet mono meta line beside it */\n.field-meta { font-family: var(--font-data); font-size: 12px; color: var(--text-muted); }\n/* delete \"Example data fetched\" from the helper <p>, or delete the pill and keep one hairline meta row */"
+    }
+  ],
+  "desktop": "evidence/probe/desktop-fold.png",
+  "mobile": "evidence/probe/mobile-fold.png",
+  "references": [
+    "design/references/mobbin-primary.png"
+  ]
+}

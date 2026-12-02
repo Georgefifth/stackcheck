@@ -1,0 +1,58 @@
+{
+  "status": "refine",
+  "exit": 1,
+  "model": "vultr/mimo-v2.6-pro",
+  "grade": "passable",
+  "model_pass": false,
+  "effective_pass": false,
+  "summary": "The input state is calm and largely on-direction, but mid-line clipped compose content, a truncated pinned tag on mobile and a grey non-token card surface keep it short of a shippable product.",
+  "defects": [
+    {
+      "severity": "high",
+      "viewport": "both",
+      "area": "Compose textarea",
+      "observed": "The compose content is sliced mid-line at the bottom edge — 'redis:' and its 'image:' line are cut through the descenders with no visible continuation affordance, so the sample stack reads as truncated data rather than a scrollable field.",
+      "fix_css": "Give the textarea room for full lines and internal breathing space: `.compose { min-height: 240px; padding: var(--space-4); line-height: 1.6; overflow-y: auto; border-radius: var(--radius-sm); }` and round the example content to whole visible lines so no line is ever half-cut at rest."
+    },
+    {
+      "severity": "high",
+      "viewport": "mobile",
+      "area": "Compose textarea (mono line overflow)",
+      "observed": "The mono line 'image: jellyfin/jellyfin:12' runs to the textarea's right edge with zero right padding and is truncated mid-tag — the pinned version, the exact evidence this tool exists for, is unreadable on 390px.",
+      "fix_css": "`textarea { font-family: var(--font-data); white-space: pre; overflow-x: auto; padding-inline: var(--space-4); }` plus `overscroll-behavior-inline: contain;` so long image references scroll horizontally instead of being amputated at the padding box."
+    },
+    {
+      "severity": "medium",
+      "viewport": "both",
+      "area": "Card surface",
+      "observed": "The input card renders as a flat grey-olive fill (#EFEDE6-ish) rather than the locked #FFFFFF card on warm paper; the canvas itself also reads greyer and muddier than --bg-canvas #F7F5F0, so the whole screen looks slightly dirty instead of paper-on-paper.",
+      "fix_css": "`body { background: var(--bg-canvas); } .input-card { background: var(--bg-surface); }` — bind both explicitly and remove any inherited `--bg-sunken` fill from the card."
+    },
+    {
+      "severity": "medium",
+      "viewport": "both",
+      "area": "Hero type hierarchy",
+      "observed": "The descriptive sentence under the headline is rendered in muted grey and recedes almost to caption level, leaving only one heavy headline against a wall of grey — body prose should sit at ink 400 so the display/body/small three-step hierarchy is legible.",
+      "fix_css": ".hero-sub { color: var(--text-primary); font-size: 17px; line-height: 1.5; font-weight: 400; } — reserve `var(--text-muted)` for the caption line and timestamps only."
+    },
+    {
+      "severity": "medium",
+      "viewport": "desktop",
+      "area": "Page rhythm / empty margins",
+      "observed": "~150px of dead space between the 'Stackcheck' masthead and the card top inside an already narrow 880px column, so the single-card screen floats mid-canvas with unbalanced air instead of reading as one deliberate centred composition.",
+      "fix_css": "Tighten to the 4px scale: `.shell { min-height: 100dvh; display: grid; align-content: center; padding-block: var(--space-6); gap: var(--space-6); max-width: 1080px; margin-inline: auto; }` and remove the extra top margin currently pushing the card down."
+    },
+    {
+      "severity": "medium",
+      "viewport": "both",
+      "area": "Helper caption + framing borders",
+      "observed": "The meta paragraph under the field is a 3–4 line muted blob that breaks '2026-12-02' mid-token across lines, and it sits inside double framing — a full 1px box around the textarea plus a 1px card border and shadow — where hairlines and spacing would read cleaner.",
+      "fix_css": "Caption: wrap the date in `font-family: var(--font-data); white-space: nowrap;` and set `.hint { max-width: 56ch; color: var(--text-muted); font-size: 14px; }`. Framing: drop the card border (`border: none; box-shadow: var(--shadow-lift);`) and soften the textarea edge to `border: 1px solid var(--border-subtle);`."
+    }
+  ],
+  "desktop": "evidence/probe/desktop-fold.png",
+  "mobile": "evidence/probe/mobile-fold.png",
+  "references": [
+    "design/references/mobbin-primary.png"
+  ]
+}

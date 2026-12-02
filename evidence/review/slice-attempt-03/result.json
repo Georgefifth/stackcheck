@@ -1,0 +1,140 @@
+{
+  "stage": "slice",
+  "status": "passed",
+  "mode": "multi",
+  "checks": {
+    "candidate-1": [
+      {
+        "argv": [
+          "python3",
+          "scripts/precheck.py",
+          "--root",
+          "candidates/candidate-1",
+          "--url",
+          "http://127.0.0.1:4183",
+          "--explore"
+        ],
+        "exit": 0,
+        "output": "[ok] code_lint (15 warn)\n[ok] ui_lint\n[ok] quality: npm run typecheck\n[ok] quality: npm run test -- --run\n[ok] build: npm run build\n[ok] test: npm run test -- --run gate\n[ok] explore\n\nPRECHECK OK\n"
+      },
+      {
+        "argv": [
+          "node",
+          "scripts/browser/shared-check.mjs",
+          "http://127.0.0.1:4183",
+          "evidence/review-inputs/candidate-1",
+          "evidence/representative-stack.yml"
+        ],
+        "exit": 0,
+        "output": "PASS primary pill 'Check this stack' FULLY visible without scrolling (1366x625)\nPASS example stack labelled 'Example'\nPASS example summary reads 'Checked 5 services — 2 with reports'\nPASS jellyfin card reads '2 users reported'\nPASS flag 'Not in the release notes' rendered\nPASS quote-verification line rendered\nPASS re-pin step names pinned tag and file\nPASS gitea dispute verdict line rendered\nPASS cached-as-of label rendered\nPASS representative: 5 service cards rendered\nPASS representative: grafana #138872 quote rendered\nPASS representative: immich #33194 quote rendered\nPASS representative: vaultwarden #7530 quote rendered\nPASS representative: #14747 rejection verdict rendered\nPASS representative: #14795 rejection verdict rendered\nPASS representative: weak-signal chips rendered (glossary chip text)\nPASS representative: per-card report counts rendered\nPASS bad input: plain message shown\nPASS bad input: typed text preserved\nPASS mobile: primary action at least 44px tall (first state)\nPASS mobile 390px: no horizontal scrolling\n\nSHARED CHECK OK\n"
+      }
+    ],
+    "candidate-2": [
+      {
+        "argv": [
+          "python3",
+          "scripts/precheck.py",
+          "--root",
+          "candidates/candidate-2",
+          "--url",
+          "http://127.0.0.1:4184",
+          "--explore"
+        ],
+        "exit": 0,
+        "output": "[ok] code_lint (22 warn)\n[ok] ui_lint\n[ok] quality: npm run typecheck\n[ok] quality: npm run test -- --run\n[ok] build: npm run build\n[ok] test: npm run test -- --run gate\n[ok] explore\n\nPRECHECK OK\n"
+      },
+      {
+        "argv": [
+          "node",
+          "scripts/browser/shared-check.mjs",
+          "http://127.0.0.1:4184",
+          "evidence/review-inputs/candidate-2",
+          "evidence/representative-stack.yml"
+        ],
+        "exit": 0,
+        "output": "PASS primary pill 'Check this stack' FULLY visible without scrolling (1366x625)\nPASS example stack labelled 'Example'\nPASS example summary reads 'Checked 5 services — 2 with reports'\nPASS jellyfin card reads '2 users reported'\nPASS flag 'Not in the release notes' rendered\nPASS quote-verification line rendered\nPASS re-pin step names pinned tag and file\nPASS gitea dispute verdict line rendered\nPASS cached-as-of label rendered\nPASS representative: 5 service cards rendered\nPASS representative: grafana #138872 quote rendered\nPASS representative: immich #33194 quote rendered\nPASS representative: vaultwarden #7530 quote rendered\nPASS representative: #14747 rejection verdict rendered\nPASS representative: #14795 rejection verdict rendered\nPASS representative: weak-signal chips rendered (glossary chip text)\nPASS representative: per-card report counts rendered\nPASS bad input: plain message shown\nPASS bad input: typed text preserved\nPASS mobile: primary action at least 44px tall (first state)\nPASS mobile 390px: no horizontal scrolling\n\nSHARED CHECK OK\n"
+      }
+    ]
+  },
+  "reviews": [
+    {
+      "candidate": "candidate-1",
+      "model": "vultr/glm-5.3-flash",
+      "criteria": "Verify the observed core result and error recovery against the shared task and contract. Inspect the representative product-use findings, including the starting condition, baseline, result and any required follow-on use. Fail a confirmed missing capability or outcome. Block if there is only bundled-demo evidence or the actual result cannot be established.",
+      "snapshot": "f60e74e833722a6dcef4dd4b552faddef2a4e6b8247c076f67edfb37624b899b",
+      "verdict": "PASS",
+      "reason": "Core flow and error path (shared fixtures, shared-check v4, identical procedure for both builds): 21/21 assertions PASS. Expected per the shared task: the labelled example renders the summary 'Checked 5 services — 2 with reports', the Jellyfin '2 users reported' card with the red 'Not in the release notes' flag, the quote-verified line, the re-pin step naming pinned tag 12.3 and /config/encoding.xml, the dispute line with both sides, and 'cached as of 2026-12-02'; observed: all rendered. Error path: expected a plain message with input preserved; observed non-compose input returns the message and the typed text is preserved in the box (bad input returns 200 with the message; defect B never applied in this build). Static precheck: code_lint/ui_lint/typecheck ok, 13 tests across 4 files, build verifies every quote against its raw source and fails on mismatch, gate self-test 3/3. Independent representative case outside the bundled example — reproduction: load the app fresh at the Check screen, paste the committed 5-service compose from evidence/representative-stack.yml (grafana 13.1.4, jellyfin 12.3, immich v3.1.0, vaultwarden 1.36.0, paperless-ngx 3.3.0; raw sources in evidence/fixtures-raw/), click 'Check this stack', wait for the summary line. Observed: 5 service cards with verbatim quotes (grafana #138872, jellyfin #18584, immich #33194, vaultwarden #7530, paperless #14747); maintainer-rejected #14747 and #14795 rendered ONLY as weak signals with their verdict lines and excluded from confirmed-break counts; per-card counts per the counting rule. Baseline: manual per-service release-note reading plus hand-searching each repo's issues and hand-triage (50 candidates to classify, 3 maintainer rejections to catch); the observed run produced the go/no-go picture in one paste in seconds. Payoff demonstrated (quote-verified reports with maintainer verdicts and re-pin steps from one pasted stack); follow-on use is the same flow re-run and not required for the one-off payoff. First-time visitor / visual prominence: single heading + one sentence with one dominant ink pill 'Check this stack' and a labelled preloaded example; the pill is measured at y=490.8..542.8, fully inside the 1366x625 fold without scrolling (defect A fixed in repair round 1); the result state leads with the summary line and the red #B32A18 omission flag is the only loud colour, matching the approved visual expectations. Viewports: mobile 390x760 primary action >= 44px tall, no horizontal scrolling, no overflow in browser exploration; captures at both viewports (desktop, desktop-result, mobile, mobile-result) carry no lane or model identifiers. hard_checks: check 1 and check 2 both exit 0. No confirmed missing capability or outcome, and the evidence is not bundled-demo-only.",
+      "evidence": [
+        "browser findings",
+        "product-use findings",
+        "approved visual expectations",
+        "hard_checks"
+      ]
+    },
+    {
+      "candidate": "candidate-1",
+      "model": "vultr/qwen3.8-flash-next",
+      "criteria": "Inspect the actual desktop and mobile first and result screenshots against the approved direction and reference images. For each state, name what draws attention first, what a visitor can see without scrolling, and whether that matches the intended outcome and action. Return FAIL with the specific viewport, state, screenshot and violated expectation when the wrong action dominates or the layout obscures key information that the approved direction says to show. Use BLOCKED if required screenshots or the approved visual expectations are absent. A clean browser report alone cannot satisfy this review. Reserve preferences on styling for A/B.",
+      "snapshot": "f60e74e833722a6dcef4dd4b552faddef2a4e6b8247c076f67edfb37624b899b",
+      "verdict": "PASS",
+      "reason": "Visual review of all four state captures against the frozen 'approved visual expectations', with the 'browser findings' measurements used only to corroborate what the screenshots show. Desktop first state (image1, 1366x625): attention lands on ONE plain display heading ('See what actually broke when people upgraded each pinned image') and ONE supporting sentence; below them a single centered white card on the warm paper ground contains the compose box preloaded with the labelled 'Example' and one dominant full-width ink pill 'Check this stack'. Expected: pill visible without scrolling; observed: pill fully within the fold (measured y=490.8..542.8 in the 625px fold, after repair round 1), and it is the strongest element by weight and contrast, so the primary action dominates as intended. Secondary affordances ('Example' chip, Enter/Shift+Enter helper line, 'No account and no token needed… fetched 2026-12-02' footer) read as quiet text, not competing buttons. Mobile first state (image3, 390x760): identical order stacked in one column; compose box and pill full width; pill visible without scrolling and >= 44px tall with no horizontal scroll (shared mobile assertion PASS). Desktop result state (image2, 1366x625): the summary line 'Checked 5 services — 2 with reports' is first and is the largest, darkest element (counts match the 5 rendered cards, confirmed in 'browser findings' and the independently run 'product-use findings' representative case); 'Sort by risk' sits in the results header as a small toggle; the jellyfin finding is EXPANDED by default without any interaction — mono quote block, own-row source link, and the green 'quote checked against the issue body, word for word' line are visible without scrolling. The red 'Not in the release notes' flag, maintainer verdict lines, weak-signal chips and re-pin step render below the captured fold but require no interaction to reveal, which satisfies the approved wording 'EXPANDED by default … visible WITHOUT interaction' (the direction mandates 'WITHOUT scrolling' only for the first-state pill); nothing the direction requires to be shown is obscured. Mobile result state (image4, 390x760): summary line first, 'Sort by risk' as a quiet row, one column of stacked rows, mono quotes wrapping full width with links on their own rows, body >= 16px, no horizontal scroll. Squint/hierarchy test holds at both viewports: the pill (first state) and the summary line (result state) remain the strongest elements; the red (#B32A18) signal appears only where allowed and no slop-check violations (dark neon, purple/indigo gradients, glassmorphism, KPI tiles, ALL-CAPS walls, emoji, chat bubbles, decorative numbers) appear in any capture; the build reads at least as finished as the approved reference (image5). Reproduction: serve the build, capture the Check screen at 1366x625 and 390x760, run the labelled example (or paste the committed 5-service compose manifest from 'product-use findings'), click 'Check this stack', and capture both result viewports; all 21 shared browser assertions passed on this build. Remaining styling preferences (e.g., the rounded container wrapping result rows versus the strictest reading of 'hairline finding rows') do not obscure key information and are reserved for A/B per stage rules.",
+      "evidence": [
+        "approved visual expectations",
+        "image1",
+        "image2",
+        "image3",
+        "image4",
+        "image5",
+        "browser findings",
+        "product-use findings"
+      ]
+    },
+    {
+      "candidate": "candidate-2",
+      "model": "vultr/deepseek-v4.1-flash-1017",
+      "criteria": "Verify the observed core result and error recovery against the shared task and contract. Inspect the representative product-use findings, including the starting condition, baseline, result and any required follow-on use. Fail a confirmed missing capability or outcome. Block if there is only bundled-demo evidence or the actual result cannot be established.",
+      "snapshot": "9713ae0f26fe2ae47f8b501cf9aaea8da47bb72dfc21cb6572853a44c0ffb97f",
+      "status": "invalid_output"
+    },
+    {
+      "candidate": "candidate-2",
+      "model": "vultr/deepseek-v4.1-flash-1017",
+      "criteria": "Verify the observed core result and error recovery against the shared task and contract. Inspect the representative product-use findings, including the starting condition, baseline, result and any required follow-on use. Fail a confirmed missing capability or outcome. Block if there is only bundled-demo evidence or the actual result cannot be established.",
+      "snapshot": "9713ae0f26fe2ae47f8b501cf9aaea8da47bb72dfc21cb6572853a44c0ffb97f",
+      "verdict": "PASS",
+      "reason": "The stage requirements and acceptance criteria are all met by the supplied evidence after repair round 1. Core flow passed 21/21 shared assertions: at 1366x625 the primary 'Check this stack' pill is visible without scrolling (measured y=528..576), and the bundled example returns 'Checked 5 services — 2 with reports', the Jellyfin '2 users reported' card, the red 'Not in the release notes' flag, the quote-verification line, the pinned tag 12.3 and /config/encoding.xml step, the dispute line, and 'cached as of 2026-12-02'. Error recovery was observed: non-compose input returns HTTP 200, displays the plain message, preserves the typed text, and produces no console error. The representative case was independently run from evidence/representative-stack.yml, a committed five-service compose file (grafana/grafana:13.1.4, jellyfin/jellyfin:12.3, immich v3.1.0, vaultwarden 1.36.0, paperless-ngx 3.3.0) rather than the bundled example. Reproduction was: fresh load on the Check screen, paste the manifest compose block, click 'Check this stack', wait for the summary. Observed: five service cards and all expected quoted reports, including grafana #138872, jellyfin #18584 with the re-pin step, immich #33194, vaultwarden #7530, and paperless #14747; the two maintainer-rejected paperless reports appeared only as weak signals with verdict lines and were excluded from confirmed-break counts. The baseline workflow was per-service release-note reading plus manual issue search and triage (50 candidates, 3 maintainer rejections), while the observed one-paste run produced the go/no-go picture in seconds. Follow-on re-check after bumping reuses the same flow and is not required for the one-off payoff. The first-state hierarchy is met: one plain heading and sentence, one centered input card with the labelled example, one dominant ink pill, and quiet secondary text; the result state leads with the summary and expanded findings, keeps the red flag prominent, renders 'Sort by risk' as a small quiet toggle, and places the cache/token/counter/quote-rule footer as expected. Both viewports meet the contract: 1366x625 has the primary pill in the fold and the red flag plus first verdict in the first viewport; 390x760 uses one column with full-width wrapping, a primary action at least 44px tall, and no horizontal scrolling.",
+      "evidence": [
+        "browser findings",
+        "product-use findings",
+        "approved visual expectations",
+        "hard_checks"
+      ]
+    },
+    {
+      "candidate": "candidate-2",
+      "model": "vultr/qwen3.8-flash-next",
+      "criteria": "Inspect the actual desktop and mobile first and result screenshots against the approved direction and reference images. For each state, name what draws attention first, what a visitor can see without scrolling, and whether that matches the intended outcome and action. Return FAIL with the specific viewport, state, screenshot and violated expectation when the wrong action dominates or the layout obscures key information that the approved direction says to show. Use BLOCKED if required screenshots or the approved visual expectations are absent. A clean browser report alone cannot satisfy this review. Reserve preferences on styling for A/B.",
+      "snapshot": "9713ae0f26fe2ae47f8b501cf9aaea8da47bb72dfc21cb6572853a44c0ffb97f",
+      "verdict": "FAIL",
+      "reason": "Desktop result state (image2) violates two approved expectations. (1) The approved direction requires that on EVERY result card the maintainer verdict line is visible without interaction, but the jellyfin card shows 'what the project maintainers concluded: no maintainer verdict yet' — the actual verdict line is absent; per product-use findings the maintainer verdict lines are rendered only on the paperless cards (#14747, #14795). (2) The approved direction requires the red 'Not in the release notes' flag to appear 'beside evidence of what the notes DO say'; in image2 the red flag appears on the jellyfin card with no release-notes evidence anywhere in the viewport (no notes text visible). Measured reproduction: load the app, click 'Check this stack' on the preloaded Example, capture the Report screen at 1366x625 — the first (jellyfin) card shows the flag and no maintainer verdict or notes evidence. The desktop and mobile first states (image1, image3) and mobile result state (image4) match the approved direction: attention lands on the heading, the dominant 'Check this stack' pill is visible without scrolling (pill y=528..576 at 1366x625 per browser findings), the summary line leads the result state at both viewports, and 'Sort by risk' is a small quiet toggle. image5 is a ChatGPT login screenshot, not the build's approved reference, but the textual approved visual expectations are present and sufficient to establish the outcome.",
+      "evidence": [
+        "image2",
+        "image1",
+        "image3",
+        "image4",
+        "approved visual expectations",
+        "browser findings",
+        "product-use findings"
+      ],
+      "failure": {
+        "criterion": "Result state: maintainer verdict line on EVERY card and the red omission flag beside evidence of what the notes DO say, both visible without interaction at desktop 1366x625.",
+        "expected": "Every result card shows the maintainer verdict line; the red 'Not in the release notes' flag sits beside evidence of what the release notes do say, within the first viewport.",
+        "observed": "image2 (desktop result, 1366x625): the jellyfin card shows 'what the project maintainers concluded: no maintainer verdict yet' with no verdict line, and the red 'Not in the release notes' flag with no release-notes evidence visible in the viewport.",
+        "steps": "1) Load the app fresh (Check screen). 2) Click 'Check this stack' with the preloaded Example. 3) Capture the Report screen at 1366x625. 4) Observe the jellyfin card: red omission flag without release-notes evidence beside it, and no maintainer verdict line on the card."
+      }
+    }
+  ],
+  "decisions": [],
+  "winner": "candidate-1",
+  "basis": "acceptance"
+}

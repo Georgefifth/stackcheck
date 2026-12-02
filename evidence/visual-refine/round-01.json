@@ -1,0 +1,79 @@
+{
+  "status": "refine",
+  "exit": 1,
+  "model": "vultr/mimo-v2.6-pro",
+  "grade": "passable",
+  "model_pass": false,
+  "effective_pass": false,
+  "summary": "A calm, well-intentioned input state, but the card sits on a grey sunken tint instead of white paper, the desktop primary pill is stretched like a mobile button, and the compose input wraps and clips mid-token on mobile — not yet a finished commercial surface.",
+  "defects": [
+    {
+      "severity": "high",
+      "viewport": "both",
+      "area": "Input card surface",
+      "observed": "The card renders as a grey-sunken tint (reads like --bg-sunken) instead of the white work surface, so it barely separates from the warm canvas and the direction's 'paper card on paper ground' contrast is lost.",
+      "fix_css": ".card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); box-shadow: var(--shadow-lift); } — keep the canvas at var(--bg-canvas) and reserve var(--bg-sunken) for the textarea well only."
+    },
+    {
+      "severity": "high",
+      "viewport": "mobile",
+      "area": "Compose textarea",
+      "observed": "Mono compose lines break mid-token at 390px ('image:' on one line, 'jellyfin/jellyfin:12.3' on the next) and the final visible row is sliced in half at the field's bottom edge, so the YAML reads as garbled and clipped rather than as filed evidence.",
+      "fix_css": ".compose-input { font-family: var(--font-data); font-size: 13px; line-height: 1.6; white-space: pre; overflow-wrap: normal; overflow-x: auto; padding-bottom: var(--space-3); } plus a scroll cue: mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent);"
+    },
+    {
+      "severity": "medium",
+      "viewport": "desktop",
+      "area": "Primary action pill",
+      "observed": "'Check this stack' is stretched to 100% of the ~780px card width, reading as a stretched mobile control on a 1440 screen instead of a considered ink pill.",
+      "fix_css": ".btn-primary { width: fit-content; min-width: 280px; padding: var(--space-4) var(--space-6); border-radius: 999px; background: var(--accent-primary); color: var(--accent-primary-ink); } — align it to the card's left content edge."
+    },
+    {
+      "severity": "medium",
+      "viewport": "desktop",
+      "area": "Header alignment",
+      "observed": "The 'Stackcheck' wordmark sits at x≈200 while the card's left edge is at x≈280, so the header floats off the content grid and leaves an unbalanced band of empty margin above the card.",
+      "fix_css": ".shell-header, .shell-main { max-width: 1080px; margin-inline: auto; padding-inline: var(--space-5); } so wordmark and card share one left edge."
+    },
+    {
+      "severity": "medium",
+      "viewport": "desktop",
+      "area": "Type hierarchy",
+      "observed": "Display headline measures roughly 40px against a ~15px body (~2.5x) rather than the locked 52px/17px 3x ratio, so the hero loses its authority at 1440.",
+      "fix_css": "h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; letter-spacing: -0.02em; } and body copy { font-size: 17px; line-height: 1.5; }"
+    },
+    {
+      "severity": "medium",
+      "viewport": "desktop",
+      "area": "Helper text measure",
+      "observed": "The helper sentence and footnote run the full ~780px card width at ~110 characters per line, which is well past a readable measure and makes the calm copy feel like fine print.",
+      "fix_css": ".field-hint, .card-footnote { max-width: 62ch; font-size: var(--space-3); color: var(--text-muted); } (or a max-width of 560px on the text block)"
+    },
+    {
+      "severity": "medium",
+      "viewport": "both",
+      "area": "Instruction fine print",
+      "observed": "Three stacked muted paragraphs sit under the textarea (Enter/Shift-Enter hint, 'No account and no token needed', the cached date), reading as redundant legal fine print under one field.",
+      "fix_css": "Collapse to a single 12px label line: .field-hint { font-family: var(--font-body); font-size: 12px; color: var(--text-muted); display: flex; gap: var(--space-2); } and move the date into it via a .meta span using var(--font-data)."
+    },
+    {
+      "severity": "medium",
+      "viewport": "both",
+      "area": "Example control",
+      "observed": "The 'Example' control is a filled grey pill that reads like a status chip next to the field label, with no clear selected/active state — the direction calls for quiet outlined secondary pills only.",
+      "fix_css": ".btn-quiet { background: transparent; border: 1px solid var(--border-subtle); border-radius: 999px; padding: var(--space-1) var(--space-3); font-size: 12px; color: var(--text-primary); } .btn-quiet[aria-pressed='true'] { background: var(--bg-sunken); border-color: var(--border-strong); }"
+    },
+    {
+      "severity": "medium",
+      "viewport": "mobile",
+      "area": "Card top / heading",
+      "observed": "At 390px the 32px headline wraps to four lines inside tight card padding and the 'Docker compose file' + 'Example' row sits close beneath it, making the top of the card feel cramped before the field even starts.",
+      "fix_css": ".card { padding: var(--space-5) var(--space-4); } h1 { font-size: clamp(28px, 7.5vw, 32px); line-height: 1.1; margin-bottom: var(--space-4); } .field-head { margin-top: var(--space-5); gap: var(--space-3); }"
+    }
+  ],
+  "desktop": "evidence/probe/desktop-fold.png",
+  "mobile": "evidence/probe/mobile-fold.png",
+  "references": [
+    "design/references/mobbin-primary.png"
+  ]
+}
