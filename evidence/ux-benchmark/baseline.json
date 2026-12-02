@@ -1,0 +1,98 @@
+{
+  "status": "compared",
+  "task": "Before upgrading a pinned docker compose stack, a homelabber wants to know what users actually reported after upgrading jellyfin/jellyfin from 12.3 to 12.4 and how to recover. Starting input: the 5-service compose stack with image: jellyfin/jellyfin:12.3 (ours: paste the compose file into STACKCHECK; manual ritual: knowing the pin is 12.3 and the newest release is 12.4, open the GitHub releases page and the repo's issue search). Expected useful outcome: learn that 2 users reported hardware acceleration silently resetting after the 12.4 upgrade, with verbatim quotes; see that this is not mentioned in the v12.4 release notes; and get a recovery step (stay on jellyfin/jellyfin:12.3, back up /config/encoding.xml).",
+  "viewport": "1366x625",
+  "model": "vultr/mimo-v2.6-flash",
+  "products": {
+    "ours": {
+      "kind": "ours",
+      "access": "observed",
+      "trace": "ours-before.md",
+      "captures": {
+        "image1": {
+          "state": "first",
+          "file": "ours-first.png",
+          "sha256": "44397d150a25336eac80c839b8f03bc2106daae638b8dfedd936cf915d03c2ec"
+        },
+        "image2": {
+          "state": "outcome",
+          "file": "ours-outcome.png",
+          "sha256": "011c2f785cf246e8317906c2433110c0cddd92a6fa91a4514db8a18b0a814f65"
+        }
+      },
+      "ratings": {
+        "hierarchy": {
+          "score": 5,
+          "observation": "Landing puts the pitch headline, the labeled 'Docker compose file' textarea (preloaded example), helper text and the primary 'Check this stack' button all on the first screen; on results, the jellyfin card leads with a 'confirmed report' chip and the bold headline '2 users reported hardware acceleration silently reset', so the primary task and its outcome are immediately obvious.",
+          "evidence": "image1"
+        },
+        "craft": {
+          "score": 5,
+          "observation": "Consistent card surface with rounded corners, a single left alignment line across title, subtitle, headline and quote blocks, monospace for verbatim quotes, distinct chips ('confirmed report', 'Example') and green checkmark provenance lines; type scale, spacing and density are coherent from landing to the long result card.",
+          "evidence": "image2"
+        },
+        "feedback": {
+          "score": 5,
+          "observation": "State changes are explicit: results rendered 83 ms after the click with 'Checked 5 services — 4 with reports', each quote carries a 'quote checked against the issue body, word for word' stamp, the omission is flagged with a 'Not in the release notes' stamp, and the recovery is a copyable 'stay on jellyfin/jellyfin:12.3 and back up /config/encoding.xml' step with a 'Copy the re-pin step' button; zero console errors or failed requests.",
+          "evidence": "browser trace"
+        },
+        "task friction": {
+          "score": 4,
+          "observation": "The whole expected outcome arrives in 4 actions (open, paste, click, one ~118px scroll) on one card; remaining friction is that at default compose order the jellyfin card sits at y=730 below the first results screen, and the card is 936px tall so the 'Not in the release notes' stamp and re-pin step need one further scroll — 'Sort by risk' exists but is off by default.",
+          "evidence": "browser trace"
+        }
+      }
+    },
+    "manual-ritual": {
+      "kind": "competitor",
+      "access": "observed",
+      "trace": "competitor-1.md",
+      "captures": {
+        "image3": {
+          "state": "first",
+          "file": "github-first.png",
+          "sha256": "2a1424c78d7cfc6ff5730814ec0731d947d1595bf1b7172e7881d38340c1e3cb"
+        },
+        "image4": {
+          "state": "outcome",
+          "file": "github-outcome.png",
+          "sha256": "cd7c1e13268a3c5dc86b35d91d6a6f0690428e9a87229752892dc5d945f36060"
+        }
+      },
+      "ratings": {
+        "hierarchy": {
+          "score": 3,
+          "observation": "GitHub's own page hierarchy is orderly (v12.4 release heading, 'Changelog (1)'), but the task outcome is not visually surfaced anywhere on this first screen — no mention of hardware acceleration, encoding.xml or any reset — so the actual report only becomes visible after an issues search plus opening #18584, and the confirmation ('I can confirm this.' at y=1554) and 'Workaround' heading (y=1299) sit roughly two screens below the fold.",
+          "evidence": "image3"
+        },
+        "craft": {
+          "score": 5,
+          "observation": "Standard GitHub layout is visually coherent: consistent nav bar and breadcrumb, clear issue title hierarchy with the '#18584' identifier, well-spaced body text, and a clean right-hand metadata sidebar (Assignees/Labels/Type), with no misalignment or crowding visible in either captured page.",
+          "evidence": "image4"
+        },
+        "feedback": {
+          "score": 3,
+          "observation": "Controls respond (issues search accepted 'after upgrading 12.4' without a sign-in wall and returned #18584; the issue shows an 'Open' state), but nothing tells the user what the page does not contain: no '2 users reported' count is derivable without reading the whole thread, the release-notes omission must be remembered and cross-referenced by hand, and the only recovery shown is a fix-forward workaround two screens down with no 'stay on 12.3 / back up /config/encoding.xml' pre-upgrade step; one console 404 (`/issues/18584/agent_tasks`) also appears from GitHub's own page internals.",
+          "evidence": "browser trace"
+        },
+        "task friction": {
+          "score": 2,
+          "observation": "Reaching even a partial outcome took 8 actions across 3 pages (release page → issues index → search → issue) plus ~2 screens of scrolling to find the confirmation and workaround; the reader must infer the 2-reporter count themselves, hold the release notes in working memory to notice the omission, and synthesize the pre-upgrade recovery step that the thread never states — and this covers only 1 of the stack's 5 services.",
+          "evidence": "browser trace"
+        }
+      }
+    },
+    "landmine": {
+      "kind": "competitor",
+      "access": "blocked",
+      "trace": "competitor-2-landmine.md",
+      "reason": "Browser surface is a marketing page for a coding-agent lockfile tool; its only input, the 'Package and exact version' lookup, rejects docker compose image pins (\"jellyfin/jellyfin:12.3 is not an npm package name\", captured in the trace). The actual product paths (npx CLI scan, or the hosted MCP server added to an agent client) require installing a Node CLI or connecting an MCP client, so this task cannot be attempted in a browser session."
+    },
+    "palier": {
+      "kind": "competitor",
+      "access": "blocked",
+      "trace": "competitor-3-palier.md",
+      "reason": "Self-hosted Go binary / container that requires installation and Docker-socket access before it can do anything; the README states 'One Go binary, one container, the Docker socket' and the docs site offers no hosted demo, web app or browser version, so this task cannot be attempted in a browser session."
+    }
+  }
+}

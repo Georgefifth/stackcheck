@@ -1,0 +1,90 @@
+{
+  "product": "github",
+  "url": "https://github.com/jellyfin/jellyfin/releases/tag/v12.4",
+  "access_date": "2026-12-02",
+  "notes_mention_hardware_accel": false,
+  "first_query": "after upgrading 12.4",
+  "first_query_found_issue": true,
+  "issue_18584_found_in_search": true,
+  "confirm_comment_visible_on_issue_page": true,
+  "confirm_comment_y": 1554,
+  "workaround_section_y": 1299,
+  "workaround_present": true,
+  "pre_upgrade_repin_step_present": false,
+  "count_synthesis_present": false,
+  "notes_omission_flag_present": false,
+  "search_results_text": "Skip to content\nNavigation Menu\nProducts\nDevelopers\nBusinesses\nResources\nPricing\nSearch\n/\nSign in\nSign up\njellyfin\njellyfin\nRepository navigation\nCode\nIssues\n540\n (540)\nPull requests\n435\n (435)\nDiscussions\nActions\nProjects\nSecurity and quality\n23\n (23)\nInsights\nIssues\nAssigned to me\nCreated by me\nMentioned\nRecent activity\nViews\nProjects\nMilestones\nLabels\nCollapse sidebar\nIssues\nNew issue\nSearch issues\nafter\n \nupgrading\n \n12.4\n \nIssues\n8 results\nAuthor\nLabels\nProjects\nMilestones\nAssignees\nTypes\nNewest\nBDMV playback selects the wrong audio and PGS tracks when secondary video changes FFmpeg stream order\nUnread\njellyfin/jellyfin#18781\n· \nFilter by author\njjbot-0 opened \nJellyfin 12.04 - Server cannot start - Windows Smart App Control blocks the app\nbug\nUnread\nBug\njellyfin/jellyfin#18661\n· \nFilter by author\nindevd opened \nMigration to 12.4.0 silently resets HardwareAccelerationType to \"none\" (all transcodes fall back to CPU)\nUnread\njellyfin/jellyfin#18584\n· \nFilter by author\nDeathOfBalance opened \n2\nLive TV: missing ffprobe codec_type causes incorrect video selection and unnecessary transcoding\nUnread\njellyfin/jellyfin#18562\n· \nFilter by author\ncheapjourney opened \nTV season folders with shortened or non-verbatim series prefixes create duplicate seasons in v12 (and maybe 10.11).\nbug\nUnread\nBug\njellyfin/jellyfin#18522\n· \nFilter by author\nDataMeister1 opened \n4\nUpgrade Failure from 10.11.11 to 12.1\nbug\nUnread\nBug\njellyfin/jellyfin#18203\n· \nFilter by author\nmohamadlezzeik-bit opened \n2\nDashboard fails to load with \"r.map is not a function\" error\nbug\nUnread\nBug\njellyfin/jellyfin#17989\n· \nFilter by author\nwlygon7 opened \n29\nErrors Playing Matroska Files on version 10.8.9\nbug\nmedia playback\nregression\nUnread\njellyfin/jellyfin#9376\n· by \nFilter by author\ndasgregor was closed \n7\nFooter\n© 2026 GitHub, Inc.\nFooter navigation\nTerms\nPrivacy\nSecurity\nStatus\nCommunity\nDocs\nContact\nManage cookies\nDo not share my personal information",
+  "issue_page_text": "Skip to content\nNavigation Menu\nProducts\nDevelopers\nBusinesses\nResources\nPricing\nSearch\n/\nSign in\nSign up\njellyfin\njellyfin\nRepository navigation\nCode\nIssues\n540\n (540)\nPull requests\n435\n (435)\nDiscussions\nActions\nProjects\nSecurity and quality\n23\n (23)\nInsights\nMigration to 12.4.0 silently resets HardwareAccelerationType to \"none\" (all transcodes fall back to CPU)\n #18584\nNew issue\nOpen\nDescription\nDeathOfBalance\nopened \nDescription of the bug\n\nAfter upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, /config/encoding.xml\nwas rewritten with <HardwareAccelerationType>none</HardwareAccelerationType> although NVIDIA NVENC\nhardware acceleration was configured and working before the upgrade. All transcodes silently fell\nback to libx264 on the CPU (~350% CPU usage, stuttering playback) with no warning in the logs or\nthe dashboard. Users will typically blame GPU drivers instead of the server.\n\nReproduction steps\nRun a previous major version with Dashboard → Playback → Hardware acceleration = NVIDIA NVENC\n(verified working: inside the container,\nffmpeg -f lavfi -i testsrc=duration=1:size=320x240:rate=30 -c:v h264_nvenc -f null - exits 0)\nUpgrade the image to 12.4.0 and recreate the container\nCheck Dashboard → Playback, or read /config/encoding.xml\nCurrent behavior\n\nencoding.xml contains <HardwareAccelerationType>none</HardwareAccelerationType> and\nHardwareDecodingCodecs reset to the pre-12 defaults (h264, vc1 only). ffmpeg transcode logs show\n-codec:v:0 libx264 -preset veryfast where -codec:v:0 h264_nvenc was expected.\n\nExpected behavior\n\nThe hardware acceleration setting is preserved by the migration, or at minimum a startup warning /\ndashboard notice is emitted if it cannot be migrated.\n\nEnvironment\nJellyfin 12.4.0 (linuxserver/jellyfin docker image, bundled jellyfin-ffmpeg 8.1.3)\nNVIDIA GeForce RTX 2070, driver 595.112.07, nvidia-container-toolkit (runtime: nvidia)\nServer: Linux, docker\nAdditional context\n\nNVENC was verified fully functional inside the updated container (test encode succeeds), so this is\npurely a settings-migration reset. Possibly related to #17861 (\"After migrations, my transcoding\nsections were back to default\") — however the reset still occurs on 12.4.0 with a clean encoding.xml\n(no xsi:nil attributes involved).\n\nWorkaround\n\nRe-select NVIDIA NVENC in Dashboard → Playback (or stop the server and edit encoding.xml while\nstopped).\n\nActivity\ngithub-project-automation\nadded this to  Jellyfin - Triage Board\nwarrenvirgilwilson commented \nwarrenvirgilwilson\n\nI can confirm this.\n\nder-eismann commented \nder-eismann\n\nFor me it was different - I was using VA-API with AMD for the past releases and now after upgrading to 12.4 it was suddenly changed to AMF instead, which didn't work in the container (at least that's what the UI said, didn't check the xml).\n\nSign up for free\n to join this conversation on GitHub. Already have an account? Sign in to comment\nMetadata\nAssignees\nNo one assigned\nLabels\nNo labels\nType\nNo type\nProjects\nJellyfin - Triage Board\nStatus\nNo status\nMilestone\nNo milestone\nRelationships\nNone yet\nDevelopment\nNo branches or pull requests\nParticipants\nIssue actions\nOpen in GitHub Copilot app\nFooter\n© 2026 GitHub, Inc.\nFooter navigation\nTerms\nPrivacy\nSecurity\nStatus\nCommunity\nDocs\nContact\nManage cookies\nDo not share my personal information",
+  "actions": [
+    {
+      "n": 1,
+      "t_ms": 754,
+      "action": "open github.com/jellyfin/jellyfin/releases/tag/v12.4",
+      "detail": "the manual ritual: read the release notes before upgrading"
+    },
+    {
+      "n": 2,
+      "t_ms": 2376,
+      "action": "screenshot first screen",
+      "detail": "v12.4 release notes page"
+    },
+    {
+      "n": 3,
+      "t_ms": 2378,
+      "action": "read the v12.4 release notes",
+      "detail": "search notes for hardware/acceleration mentions: no mention in the visible notes text"
+    },
+    {
+      "n": 4,
+      "t_ms": 2712,
+      "action": "open github.com/jellyfin/jellyfin/issues",
+      "detail": "second half of the ritual: search the issue tracker"
+    },
+    {
+      "n": 5,
+      "t_ms": 3976,
+      "action": "click the \"Search issues\" box",
+      "detail": "the issues list page filter input"
+    },
+    {
+      "n": 6,
+      "t_ms": 4014,
+      "action": "type \"after upgrading 12.4\" and press Enter",
+      "detail": "search the jellyfin issue tracker for user reports after the 12.4 upgrade"
+    },
+    {
+      "n": 7,
+      "t_ms": 6032,
+      "action": "issue #18584 appears in the search results",
+      "detail": "link visible at y=502"
+    },
+    {
+      "n": 8,
+      "t_ms": 6066,
+      "action": "click issue #18584 in the results",
+      "detail": "open the report"
+    },
+    {
+      "n": 9,
+      "t_ms": 8100,
+      "action": "screenshot outcome",
+      "detail": "state after the manual ritual attempt"
+    },
+    {
+      "n": 10,
+      "t_ms": 8103,
+      "action": "read the issue page",
+      "detail": "first screen (625px) shows the title and report body; \"I can confirm this.\" at y=1554, \"Workaround\" at y=1299; a pre-upgrade re-pin/back-up step: false; a \"N users reported\" synthesis: false; a release-notes-omission flag: false"
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "failedRequests": [
+    "POST https://collector.github.com/github/collect net::ERR_ABORTED",
+    "POST https://collector.github.com/github/collect net::ERR_ABORTED",
+    "404 https://github.com/jellyfin/jellyfin/issues/18584/agent_tasks",
+    "404 https://github.com/copilot/agent-sessions/jellyfin/jellyfin/agents"
+  ]
+}

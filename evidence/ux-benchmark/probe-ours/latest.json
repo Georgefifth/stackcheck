@@ -1,0 +1,115 @@
+{
+  "url": "http://localhost:5173",
+  "at": "2026-12-02T13:41:55.238Z",
+  "viewports": {
+    "desktop": {
+      "loadMs": 2542,
+      "consoleErrors": [],
+      "badRequests": [],
+      "title": "STACKCHECK — see what actually broke after an upgrade",
+      "lang": "en",
+      "h1": 1,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "totalChars": 563,
+      "small12Share": 0,
+      "small14Share": 0.012433392539964476,
+      "monoShare": 0.30550621669627,
+      "lowContrastShare": 0,
+      "upperShare": 0.02771362586605081,
+      "families": [
+        [
+          "Schibsted Grotesk",
+          391
+        ],
+        [
+          "Geist Mono",
+          172
+        ]
+      ],
+      "jargonCount": 0,
+      "jargonSamples": [],
+      "worstContrast": [],
+      "interactiveCount": 2,
+      "smallTargets": 0,
+      "unnamedInteractive": 0,
+      "imgsNoAlt": 0,
+      "wordsAboveFold": 85,
+      "controlsTotal": 2,
+      "controlsInFold": 2
+    },
+    "laptop": {
+      "loadMs": 2437,
+      "consoleErrors": [],
+      "badRequests": [],
+      "title": "STACKCHECK — see what actually broke after an upgrade",
+      "lang": "en",
+      "h1": 1,
+      "overflowX": false,
+      "scrollWidth": 1366,
+      "totalChars": 563,
+      "small12Share": 0,
+      "small14Share": 0.012433392539964476,
+      "monoShare": 0.30550621669627,
+      "lowContrastShare": 0,
+      "upperShare": 0.02771362586605081,
+      "families": [
+        [
+          "Schibsted Grotesk",
+          391
+        ],
+        [
+          "Geist Mono",
+          172
+        ]
+      ],
+      "jargonCount": 0,
+      "jargonSamples": [],
+      "worstContrast": [],
+      "interactiveCount": 2,
+      "smallTargets": 0,
+      "unnamedInteractive": 0,
+      "imgsNoAlt": 0,
+      "wordsAboveFold": 85,
+      "controlsTotal": 2,
+      "controlsInFold": 2
+    },
+    "mobile": {
+      "loadMs": 2450,
+      "consoleErrors": [],
+      "badRequests": [],
+      "title": "STACKCHECK — see what actually broke after an upgrade",
+      "lang": "en",
+      "h1": 1,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "totalChars": 525,
+      "small12Share": 0,
+      "small14Share": 0.013333333333333334,
+      "monoShare": 0.32761904761904764,
+      "lowContrastShare": 0,
+      "upperShare": 0.022332506203473945,
+      "families": [
+        [
+          "Schibsted Grotesk",
+          353
+        ],
+        [
+          "Geist Mono",
+          172
+        ]
+      ],
+      "jargonCount": 0,
+      "jargonSamples": [],
+      "worstContrast": [],
+      "interactiveCount": 2,
+      "smallTargets": 0,
+      "unnamedInteractive": 0,
+      "imgsNoAlt": 0,
+      "wordsAboveFold": 79,
+      "controlsTotal": 2,
+      "controlsInFold": 2
+    }
+  },
+  "findings": []
+}

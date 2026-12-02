@@ -34,7 +34,7 @@ function ReportScreen({
   onLive: (token: string) => Promise<string>;
   liveBusy: boolean;
 }) {
-  const [sortByRisk, setSortByRisk] = useState(false);
+  const [sortByRisk, setSortByRisk] = useState(true);
   const [copiedId, setCopiedId] = useState("");
   const [token, setToken] = useState("");
   const [tokenMessage, setTokenMessage] = useState("");

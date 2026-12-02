@@ -140,6 +140,18 @@ function ReportBody({
         </div>
       ) : null}
 
+      {report.release_notes?.flag ? (
+        <div className="notes-evidence">
+          <span className="stamp">Not in the release notes</span>
+          <details className="notes-details">
+            <summary>
+              What the {report.release_notes.tag} release notes say ({report.release_notes.word_count} words)
+            </summary>
+            <pre>{report.release_notes.body}</pre>
+          </details>
+        </div>
+      ) : null}
+
       <QuoteBlock quote={report.quote} report={report} />
       {report.supporting_quotes.map((quote) => (
         <QuoteBlock key={`${report.id}-${quote.source}`} quote={quote} report={report} />
@@ -154,18 +166,6 @@ function ReportBody({
           </a>
         </p>
       ))}
-
-      {report.release_notes?.flag ? (
-        <div className="notes-evidence">
-          <span className="stamp">Not in the release notes</span>
-          <details className="notes-details">
-            <summary>
-              What the {report.release_notes.tag} release notes say ({report.release_notes.word_count} words)
-            </summary>
-            <pre>{report.release_notes.body}</pre>
-          </details>
-        </div>
-      ) : null}
 
       <VerdictBlock verdict={report.verdict} />
 
@@ -261,8 +261,12 @@ export function ServiceCard({
 }
 
 export function riskRank(card: Card): number {
-  if (card.status === "dispute") return 40;
+  // Risk model matches the sort toggle's promise: "not in the release notes" services first,
+  // then confirmed breaks (more reports = riskier), then disputed, weak, and silent.
+  const flagged = card.confirmed.some((report) => report.release_notes?.flag);
+  if (card.status === "finding" && flagged) return 50;
   if (card.status === "finding") return 30 + Math.min(card.confirmed_count, 9);
+  if (card.status === "dispute") return 25;
   if (card.status === "weak") return 20;
   if (card.status === "none") return 10;
   return 0;

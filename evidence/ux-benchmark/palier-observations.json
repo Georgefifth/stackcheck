@@ -1,0 +1,40 @@
+{
+  "product": "palier",
+  "url": "https://github.com/kOlapsis/palier",
+  "access_date": "2026-12-02",
+  "readme_needs_install": true,
+  "hosted_browser_version_found": true,
+  "readme_text": "Skip to content\nNavigation Menu\nProducts\nDevelopers\nBusinesses\nResources\nPricing\nSearch\n/\nSign in\nSign up\nkOlapsis\npalier\nRepository navigation\nCode\nIssues\nPull requests\n4\n (4)\nActions\nProjects\nSecurity and quality\nInsights\npalier\nPublic\nNotifications\nFork0\n (0)\nStar18\n (18)\nmain\n5 Branches\n26 Tags\nCode\nLatest commit\nbtouchard\ndocs: describe stack control, service URLs, the history page, and ins…\ne2c6b38\n · \nHistory\n174 Commits\nFolders and files\nName\tLast commit message\tLast commit date\n\n.github\n\t\nci: build and push the main image on demand\n\t\n\n\ncmd/palier\n\t\nfix(web): show the new state of the containers as soon as a control e…\n\t\n\n\ndeploy\n\t\nbuild: build the image with Go 1.26.11, which fixes GO-2026-6859 in n…\n\t\n\n\ndocs\n\t\ndocs: describe stack control, service URLs, the history page, and ins…\n\t\n\n\ninternal\n\t\nfix(web): show the new state of the containers as soon as a control e…\n\t\n\n\n.gitignore\n\t\ndocs: publish the documentation as a site, with a home page\n\t\n\n\nLICENSE\n\t\ndocs: add the Apache 2.0 license\n\t\n\n\nNOTICE\n\t\ndocs: add the NOTICE file with the bundled third-party material\n\t\n\n\nREADME.md\n\t\ndocs: describe stack control, service URLs, the history page, and ins…\n\t\n\n\ngo.mod\n\t\nbuild(deps): bump modernc.org/sqlite from 1.61.1 to 1.62.0\n\t\n\n\ngo.sum\n\t\nbuild(deps): bump modernc.org/sqlite from 1.61.1 to 1.62.0\n\t\n\n\nmkdocs.yml\n\t\ndocs: publish the documentation as a site, with a home page\n\t\nRepository files navigation\nREADME\nApache-2.0 license\n\nDocker Compose updates that read the release notes before touching anything.\n\nQuick start · Documentation\n\nPalier updates the Docker Compose stacks of a machine on its own. It does more than bump a tag: it reads the release notes of every skipped version, has an AI build a plan, checks that plan, then applies it in steps. If a step fails, the whole stack goes back to the last step that worked.\n\nOne Go binary, one container, the Docker socket. No agent, no account, no license key.\n\nThe problem\n\nBumping a tag is easy. What breaks a self-hosted stack is everything else:\n\na required intermediate version that was skipped;\na Compose file that changes: a removed service, a renamed variable, a replaced base image;\na database that changes major version and refuses to start on the old volume;\na dependency upgraded beyond what the application supports;\na failure in the middle, leaving a half-updated stack.\n\nAll of this is written in the release notes. Palier reads them for you.\n\nWhat it did on the bench\n\nEvery Palier feature is proven in a virtual machine with a real Docker, on real applications.\n\nGitLab CE 16.1.6 → 19.5.1, in 13 steps. GitLab forbids skipping its required upgrade stops. Palier followed the path 16.3.9 → 16.7.10 → 16.11.10 → 17.3.7 → … → 19.5.1, waiting for the background migrations to finish at each stop (up to 14 minutes for 18.8.11). Duration: 3 h 43, unattended. At the end, GitLab is healthy with its project, its issue and its accounts, and compose.yaml kept its owner and mode.\n\nImmich v1.105.1 → v3.3.5, with two Compose breaking changes. Palier removed the immich-microservices service, dropped a command, set the port variable the notes ask for, and replaced the database image (pgvecto-rs → VectorChord) at the step where Immich requires it. Eight steps, all verified. Photos downloaded afterwards have the same SHA-1 as before.\n\nImmich again, v1.105.1 → v3.4.1, far behind. Its 128 release notes are read one by one into quoted facts, 61,000 characters instead of 835,000, and the plan is computed from those facts: twelve steps, all verified, same photos.\n\nn8n and its task runners, 2.45.7 → 3.2.2, together. The two images come from the same source and run the same version, so Palier moves them in the same step, whether their tags are written in the Compose file or come from one variable.\n\nPostgreSQL 14 → 17 under a pgvecto-rs image. The tag pg14-v0.2.0 names its PostgreSQL. Palier reaches pg17-v0.4.0 by export and reimport, and the vectors read the same afterwards.\n\nA failure forced at the second step. The docker-compose.yml file, the .env and the four volumes come back identical, the removed service reappears, and the data is intact.\n\nHow it works\n inventory ──► versions ──► release notes ──► plan (AI) ──► validation ──► step-by-step apply\n                              + security advisories           (code)         │\n                                                                             ├─ restore point\n                                                                             ├─ step\n                                                                             ├─ Docker verification\n                                                                             └─ failure? back to the last verified step\n\nInventory. Palier reads the containers of the Docker engine, groups the Compose ones into stacks, and records images, digests, HEALTHCHECK, volumes and depends_on.\nVersions. It finds newer versions in the registry (Docker Hub, GHCR, any OCI registry). Prereleases are excl",
+  "actions": [
+    {
+      "n": 1,
+      "t_ms": 1578,
+      "action": "open https://github.com/kOlapsis/palier",
+      "detail": "look for a browser-usable or hosted version of palier"
+    },
+    {
+      "n": 2,
+      "t_ms": 3429,
+      "action": "screenshot first screen",
+      "detail": "palier repository README"
+    },
+    {
+      "n": 3,
+      "t_ms": 3434,
+      "action": "scan the README for a hosted/browser version",
+      "detail": "needs install: true; hosted/web mention: true"
+    },
+    {
+      "n": 4,
+      "t_ms": 4125,
+      "action": "screenshot outcome",
+      "detail": "what the browser session can reach: docs and install instructions, not the product"
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "failedRequests": [
+    "404 https://api.github.com/_private/browser/stats"
+  ]
+}
