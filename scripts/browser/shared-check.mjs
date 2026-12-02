@@ -37,8 +37,10 @@ try {
   const desk = await browser.newContext({ viewport: { width: 1366, height: 625 } });
   const page = await desk.newPage();
   await page.goto(url, { waitUntil: "networkidle" });
-  ok(await page.getByRole("button", { name: /check this stack/i }).isVisible().catch(() => false),
-    "primary pill 'Check this stack' visible without scrolling (1366x625)");
+  const deskPill = await page.getByRole("button", { name: /check this stack/i }).boundingBox().catch(() => null);
+  ok(!!deskPill && deskPill.y >= 0 && deskPill.y + deskPill.height <= 625,
+    "primary pill 'Check this stack' FULLY visible without scrolling (1366x625)",
+    deskPill ? `pill spans y=${Math.round(deskPill.y)}..${Math.round(deskPill.y + deskPill.height)} of 625` : "pill not found");
   ok((await page.locator("body").innerText()).includes("Example"), "example stack labelled 'Example'");
   await page.screenshot({ path: `${outDir}/desktop.png` });
 
