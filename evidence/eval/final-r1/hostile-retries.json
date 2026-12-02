@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "name": "offline-check-fails-plainly",
+      "ok": true,
+      "ms": 175,
+      "detail": {
+        "recovered": true
+      }
+    },
+    {
+      "name": "s4-seeded-corrupted-paste",
+      "ok": true,
+      "ms": 93,
+      "detail": {
+        "drop": 1,
+        "realRenders": true
+      }
+    }
+  ],
+  "errors": [
+    "Failed to load resource: net::ERR_FAILED"
+  ]
+}

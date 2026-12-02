@@ -2,7 +2,7 @@
 
 Every case from `evaluation/fixtures.md` was pasted into the real product at http://localhost:5173 in a real browser (production build, fresh localStorage per case) and read against the case's stated expectation. Raw facts per case: `evidence/fixtures-run.json`; screenshots: `evidence/fixture-case-5.png`, `evidence/fixture-case-10.png`. Run 2026-12-02 after the last code change (`node scripts/browser/fixtures-run.mjs`).
 
-| case | result | what happened |
+| fixture | result | what happened |
 | --- | --- | --- |
 | case 1 | pass | Immich's official release compose ran 4 cards: both `${IMMICH_VERSION:-release}` images rendered "No exact version pinned — use an exact tag like 1.2.3 after the image name to check reports" (no finding claimed against a version the input does not name), the two digest-pinned images honestly reported "No saved reports for this service yet", summary "Checked 4 services — 0 with reports", drop counter 0. First run of this case exposed a real parse bug — the `:-` inside `${VAR:-default}` was read as the tag separator — which is now fixed and covered by a unit test ("treats compose variables, rolling aliases and digests as not exact pins"). |
 | case 2 | pass | Paperless-ngx's official postgres compose ran 3 cards: `:latest` said the pin is not an exact version (no finding claimed), valkey and postgres reported no saved data, summary "Checked 3 services — 0 with reports". |

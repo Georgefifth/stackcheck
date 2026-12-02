@@ -1,0 +1,44 @@
+{
+  "tested_at": "2026-12-02T15:20:17.312Z",
+  "url": "http://localhost:5173",
+  "results": {
+    "cold-load-and-check-under-10s": {
+      "ok": true,
+      "detail": {
+        "loadMs": 991,
+        "checkMs": 64
+      }
+    },
+    "judged-path-makes-no-third-party-requests": {
+      "ok": true,
+      "detail": {
+        "external": [
+          "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap",
+          "https://fonts.gstatic.com/s/schibstedgrotesk/v7/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9Gayo.woff2",
+          "https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmg.woff2"
+        ]
+      }
+    },
+    "firefox-instant-demo": {
+      "ok": true,
+      "detail": {
+        "rendered": true,
+        "errors": []
+      }
+    },
+    "touch-tap-targets-and-tap-flow": {
+      "ok": true,
+      "detail": {
+        "tapped": true,
+        "small": []
+      }
+    },
+    "pristine-load-shows-labelled-example": {
+      "ok": true,
+      "detail": {
+        "badge": true,
+        "matches": true
+      }
+    }
+  }
+}

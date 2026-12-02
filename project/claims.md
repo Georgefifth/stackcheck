@@ -8,6 +8,7 @@ Every public claim (README, Devpost, video, UI) must trace to evidence here. `py
 | The Jellyfin v12.4 card reads "2 users reported hardware acceleration silently reset", counted per the rule below | evidence/fixtures-raw/jellyfin-18584-comments.json | file |
 | Every rendered quote appears word for word in its linked source under the matching rule below | evidence/recall-check.md | file |
 | The quote-or-drop gate rejects a seeded corrupted quote | cd app && npm run test -- --run gate | cmd |
+| The example report appears 99 ms after the click (measured at slice evaluation; the sprint-01 re-check still completes in well under a second) | evaluation/slice-round-1.md | file |
 | Uncurated recall: 24 of 50 issue candidates tied breakage to an upgrade on the initial read (48%), 3 maintainer-rejected, 21 survived maintainer scrutiny (42%) across 5 uncurated services (one broad query) | evidence/recall-check.md | file |
 | Maintainer disputes and rejections are shown, never hidden (Gitea #37390 dispute, paperless-ngx #14795 maintainer rejection) | evidence/fixtures-raw/gitea-37390-comments.json | file |
 | The instant demo works with no account, no token and no key, on the labelled example stack | evidence/example-stack.yml | file |

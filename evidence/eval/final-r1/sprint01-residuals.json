@@ -1,0 +1,43 @@
+{
+  "results": [
+    {
+      "name": "check5-fold-and-example-fits",
+      "ok": true,
+      "detail": {
+        "pillBottom": 617.56,
+        "pillInFold": true,
+        "taScrollFits": true,
+        "taRows": 12.8,
+        "postgresVisible": true,
+        "filledPills": [
+          "Check this stack"
+        ]
+      }
+    },
+    {
+      "name": "check6-long-paste-cue",
+      "ok": true,
+      "detail": {
+        "scrollNeeded": true,
+        "cue": true
+      }
+    },
+    {
+      "name": "check2-ttl-expiry",
+      "ok": true,
+      "detail": {
+        "reportGone": true,
+        "composeKept": true,
+        "recordRemoved": true
+      }
+    },
+    {
+      "name": "edge2-storage-blocked",
+      "ok": true,
+      "detail": {
+        "completedInSession": true,
+        "pageErrors": 0
+      }
+    }
+  ]
+}

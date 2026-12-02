@@ -1,0 +1,29 @@
+Check another stack
+
+Stackcheck
+
+Checked 5 services — 2 with reports
+Sort by risk
+jellyfin
+
+jellyfin/jellyfin:12.3
+
+confirmed report
+
+2 users reported hardware acceleration silently reset · how to recover
+
+Not in the release notes
+What the v12.4 release notes say (63 words)
+
+After upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, `/config/encoding.xml` was rewritten with `<HardwareAccelerationType>none</HardwareAccelerationType>` although NVIDIA NVENC hardware acceleration was configured and working before the upgrade. All transcodes silently fell back to `libx264` on the CPU (~350% CPU usage, stuttering playback) with no warning in the logs or the dashboard.
+
+@DeathOfBalance · issue #18584 on GitHub
+
+quote checked against the issue body, word for word
+
+I can confirm this.
+
+@warrenvirgilwilson · issue #18584 on GitHub
+
+quote checked against the issue body, word for word
+(issue comment)

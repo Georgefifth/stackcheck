@@ -1,0 +1,186 @@
+{
+  "results": [
+    {
+      "name": "s1-instant-demo",
+      "ok": true,
+      "ms": 89,
+      "detail": {
+        "ms": 82,
+        "cards": 10,
+        "asksAccountOrToken": false
+      }
+    },
+    {
+      "name": "s2-jellyfin-card",
+      "ok": true,
+      "ms": 4,
+      "detail": {
+        "gateLines": 3,
+        "related": true,
+        "repinInDom": true,
+        "repinY": 978,
+        "insideClosedDetails": false
+      }
+    },
+    {
+      "name": "recovery-affordance",
+      "ok": true,
+      "ms": 541,
+      "detail": {
+        "affordanceY": 251,
+        "repinYAfterClick": 283
+      }
+    },
+    {
+      "name": "e10-copy-repin",
+      "ok": true,
+      "ms": 348,
+      "detail": {
+        "clip": "stay on jellyfin/jellyfin:12.3 and back up /config/encoding.xml before upgrading to 12.4",
+        "buttonFlipped": true
+      }
+    },
+    {
+      "name": "s6-every-card-verdict",
+      "ok": true,
+      "ms": 2,
+      "detail": {
+        "heads": [
+          "jellyfin",
+          "gitea",
+          "nginx",
+          "redis",
+          "postgres"
+        ],
+        "noVerdictYet": 4,
+        "verdictLines": 5
+      }
+    },
+    {
+      "name": "sp1-check1-f5",
+      "ok": true,
+      "ms": 609,
+      "detail": {
+        "sameFirstLines": true
+      }
+    },
+    {
+      "name": "sp1-check3-reset",
+      "ok": true,
+      "ms": 1075,
+      "detail": {
+        "pillStyle": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(207, 202, 190) 1px"
+        },
+        "exampleBadgeBack": true
+      }
+    },
+    {
+      "name": "newfix2-repin-pasted-tag",
+      "ok": true,
+      "ms": 96,
+      "detail": {
+        "repinNamed": [
+          "ghcr.io/immich-app/immich-server:v3.2.0",
+          "set the version back to ghcr.io/immich-app/immich-server:v3.2.0 before upgrading to v3.4.0."
+        ]
+      }
+    },
+    {
+      "name": "e3-representative",
+      "ok": true,
+      "ms": 106,
+      "detail": {
+        "weakSignalsRendered": true,
+        "allServicesPresent": true,
+        "gateLines": 7
+      }
+    },
+    {
+      "name": "e4-jellyfin-125",
+      "ok": true,
+      "ms": 120,
+      "detail": {
+        "ok": true
+      }
+    },
+    {
+      "name": "e1-empty-and-prose",
+      "ok": true,
+      "ms": 1961,
+      "detail": {
+        "typedKept": true
+      }
+    },
+    {
+      "name": "e2-mixed-uncached",
+      "ok": true,
+      "ms": 83,
+      "detail": {
+        "ok": true
+      }
+    },
+    {
+      "name": "e7-all-uncached",
+      "ok": true,
+      "ms": 117,
+      "detail": {
+        "ok": true
+      }
+    },
+    {
+      "name": "newfix1-not-exact-version",
+      "ok": true,
+      "ms": 115,
+      "detail": {
+        "honestNotes": 4,
+        "cards": 8
+      }
+    },
+    {
+      "name": "sort-toggle",
+      "ok": true,
+      "ms": 101,
+      "detail": {
+        "firstCard": "jellyfin",
+        "ariaPressed": "true",
+        "order": [
+          "jellyfin",
+          "grafana",
+          "nginx"
+        ]
+      }
+    },
+    {
+      "name": "p3retest-mobile-h1-32px",
+      "ok": true,
+      "ms": 6,
+      "detail": {
+        "h1": {
+          "fontSize": "32px",
+          "width": 324,
+          "text": "See what actually broke when people upgraded each pinned ima"
+        },
+        "geo": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "pillH": 48,
+          "pillW": 324
+        }
+      }
+    },
+    {
+      "name": "p3retest-mobile-report",
+      "ok": true,
+      "ms": 95,
+      "detail": {
+        "minFont": 12,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "hasReport": true
+      }
+    }
+  ],
+  "errors": []
+}

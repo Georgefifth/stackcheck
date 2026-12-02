@@ -1,0 +1,9 @@
+{
+  "h1": "See what actually broke when people upgraded each pinned image",
+  "buttons": [
+    "Check this stack"
+  ],
+  "labels": [
+    "Docker compose file"
+  ]
+}

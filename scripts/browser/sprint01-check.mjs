@@ -282,7 +282,7 @@ async function newContext(initScript) {
 
 // ---------------------------------------------------------------- 390px
 {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const context = await browser.newContext({ viewport: { width: 390, height: 760 } });
   const page = await context.newPage();
   await page.goto(URL_BASE, { waitUntil: "networkidle" });
   const mobile = await page.evaluate(() => {
@@ -292,6 +292,7 @@ async function newContext(initScript) {
       bodyFont: getComputedStyle(document.body).fontSize,
       pillWidth: Math.round(pill.width),
       pillHeight: Math.round(pill.height),
+      pillBottom: Math.round(pill.y + pill.height),
     };
   });
   record(
@@ -299,7 +300,8 @@ async function newContext(initScript) {
     mobile.scrollW <= 390 && parseFloat(mobile.bodyFont) >= 16 && mobile.pillWidth >= 300 && mobile.pillHeight >= 44,
     mobile,
   );
-  await page.screenshot({ path: path.join(OUT, "landing-390px.png"), fullPage: false });
+  record("check5-pill-above-fold-390x760", mobile.pillBottom <= 760, { pillBottom: mobile.pillBottom });
+  await page.screenshot({ path: path.join(OUT, "landing-390x760.png"), fullPage: false });
   await context.close();
 }
 

@@ -1,5 +1,5 @@
 {
-  "tested_at": "2026-12-02T15:18:19.226Z",
+  "tested_at": "2026-12-02T15:40:26.591Z",
   "url": "http://localhost:5173",
   "ttl_ms": 1800000,
   "session_key": "stackcheck.session",
@@ -132,7 +132,7 @@
       "ok": true,
       "detail": {
         "report": false,
-        "value": "# mid-action 1796224696847\nservices:\n  grafana:\n    image: grafana/grafana:13.1.4\n",
+        "value": "# mid-action 1796226024319\nservices:\n  grafana:\n    image: grafana/grafana:13.1.4\n",
         "session": null
       }
     },
@@ -150,7 +150,14 @@
         "scrollW": 390,
         "bodyFont": "16px",
         "pillWidth": 324,
-        "pillHeight": 48
+        "pillHeight": 48,
+        "pillBottom": 756
+      }
+    },
+    "check5-pill-above-fold-390x760": {
+      "ok": true,
+      "detail": {
+        "pillBottom": 756
       }
     }
   }

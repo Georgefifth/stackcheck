@@ -1,0 +1,111 @@
+{
+  "total": 15,
+  "failures": [],
+  "verdicts": [
+    {
+      "stack": "example",
+      "kind": "main",
+      "text": "After upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, `/config/encoding.xml` was rewritten with `<HardwareAccelerationType>none</HardwareAccelerationType>` although NVIDIA NVENC hardware acceleration was configured and working before the upgrade. All transcodes silently fell back to `libx264` on the CPU (~350% CPU usage, stuttering playback) with no warning in the logs or the dashboard.",
+      "verbatim": true,
+      "source": "jellyfin-search.json"
+    },
+    {
+      "stack": "example",
+      "kind": "main",
+      "text": "I can confirm this.",
+      "verbatim": true,
+      "source": "jellyfin-18584-comments.json"
+    },
+    {
+      "stack": "example",
+      "kind": "main",
+      "text": "Missing documentation of breaking change in release notes v1.26.0",
+      "verbatim": true,
+      "source": "gitea-37390-issue.json"
+    },
+    {
+      "stack": "example",
+      "kind": "verdict",
+      "text": "From our perspective, both of these changes introduce breaking behavior.",
+      "verbatim": true,
+      "source": "gitea-37390-comments.json"
+    },
+    {
+      "stack": "example",
+      "kind": "verdict",
+      "text": "have a migration for the change, so that it will not be considered as a break change.",
+      "verbatim": true,
+      "source": "gitea-37390-comments.json"
+    },
+    {
+      "stack": "example",
+      "kind": "related",
+      "text": "For me it was different - I was using VA-API with AMD for the past releases and now after upgrading to 12.4 it was suddenly changed to AMF instead, which didn't work in the container (at least that's what the UI said, didn't check the xml).",
+      "verbatim": true,
+      "source": "jellyfin-18584-comments.json"
+    },
+    {
+      "stack": "representative",
+      "kind": "main",
+      "text": "After upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, `/config/encoding.xml` was rewritten with `<HardwareAccelerationType>none</HardwareAccelerationType>` although NVIDIA NVENC hardware acceleration was configured and working before the upgrade. All transcodes silently fell back to `libx264` on the CPU (~350% CPU usage, stuttering playback) with no warning in the logs or the dashboard.",
+      "verbatim": true,
+      "source": "jellyfin-search.json"
+    },
+    {
+      "stack": "representative",
+      "kind": "main",
+      "text": "I can confirm this.",
+      "verbatim": true,
+      "source": "jellyfin-18584-comments.json"
+    },
+    {
+      "stack": "representative",
+      "kind": "main",
+      "text": "After upgrading from 13.1.4 to 13.3.1, every public (shared) dashboard page GET /public-dashboards/:accessToken returns HTTP 500 with the error page \"Failed to get settings\".",
+      "verbatim": true,
+      "source": "grafana-search.json"
+    },
+    {
+      "stack": "representative",
+      "kind": "main",
+      "text": "After updating to Immich v3.4.0, the telemetry endpoints (`IMMICH_API_METRICS_PORT` default 8081, `IMMICH_MICROSERVICES_METRICS_PORT` default 8082) are only bound to loopback inside the `immich-server` container. Prometheus running in another container on the same Docker network gets \"connection refused\".",
+      "verbatim": true,
+      "source": "immich-search.json"
+    },
+    {
+      "stack": "representative",
+      "kind": "main",
+      "text": "After upgrading from 1.36.0 to 1.37.0 (and confirmed still present on 1.37.1), login via the web vault (browser) hangs indefinitely on the \"unlocking\" spinner and never completes.",
+      "verbatim": true,
+      "source": "vaultwarden-search.json"
+    },
+    {
+      "stack": "representative",
+      "kind": "main",
+      "text": "After the update to 3.4.2 my custom fields are missing.",
+      "verbatim": true,
+      "source": "paperless-ngx-search.json"
+    },
+    {
+      "stack": "representative",
+      "kind": "main",
+      "text": "After upgrading the Docker image to `ghcr.io/paperless-ngx/paperless-ngx:3.5.0`, the container fails during startup inside the `init-migrations` s6 service and exits immediately.",
+      "verbatim": true,
+      "source": "paperless-ngx-search.json"
+    },
+    {
+      "stack": "representative",
+      "kind": "verdict",
+      "text": "The steps described do not reproduce anything",
+      "verbatim": true,
+      "source": "paperless-14747-comments.json"
+    },
+    {
+      "stack": "representative",
+      "kind": "related",
+      "text": "For me it was different - I was using VA-API with AMD for the past releases and now after upgrading to 12.4 it was suddenly changed to AMF instead, which didn't work in the container (at least that's what the UI said, didn't check the xml).",
+      "verbatim": true,
+      "source": "jellyfin-18584-comments.json"
+    }
+  ]
+}

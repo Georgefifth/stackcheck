@@ -1,0 +1,49 @@
+{
+  "log": [
+    {
+      "t": 1,
+      "step": "landed (networkidle)"
+    },
+    {
+      "t": 1,
+      "step": "captured first-screen text (5s stare)"
+    },
+    {
+      "t": 1,
+      "step": "h1: See what actually broke when people upgraded each pinned image"
+    },
+    {
+      "t": 1,
+      "step": "primary action visible without scroll: true"
+    },
+    {
+      "t": 1,
+      "step": "primary action bbox: {\"x\":292,\"y\":569.5625,\"w\":280,\"h\":48}"
+    },
+    {
+      "t": 1.1,
+      "step": "clicked 'Check this stack'"
+    },
+    {
+      "t": 1.1,
+      "step": "report rendered (+50ms after click)"
+    },
+    {
+      "t": 1.1,
+      "step": "read the summary and the first card"
+    },
+    {
+      "t": 1.1,
+      "step": "answer shape: {\"hasRedFlag\":true,\"hasQuotes\":true,\"hasRepin\":true,\"hasHowToRecover\":true}"
+    },
+    {
+      "t": 1.1,
+      "step": "no in-fold 'how to recover' affordance visible (hesitation risk)"
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "W": 1366,
+    "H": 625
+  }
+}

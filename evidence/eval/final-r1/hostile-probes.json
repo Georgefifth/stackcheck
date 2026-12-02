@@ -1,0 +1,78 @@
+{
+  "results": [
+    {
+      "name": "double-click-submit",
+      "ok": true,
+      "ms": 681,
+      "detail": {
+        "jellyfinRows": 1,
+        "summaryLine": "Checked 5 services — 2 with reports"
+      }
+    },
+    {
+      "name": "refresh-mid-action",
+      "ok": true,
+      "ms": 1510,
+      "detail": {
+        "pasteKept": true,
+        "reportRendered": false
+      }
+    },
+    {
+      "name": "back-forward",
+      "ok": true,
+      "ms": 1119,
+      "detail": {
+        "restored": true
+      }
+    },
+    {
+      "name": "huge-input-300-services",
+      "ok": true,
+      "ms": 454,
+      "detail": {
+        "ms": 449
+      }
+    },
+    {
+      "name": "keyboard-only",
+      "ok": true,
+      "ms": 66,
+      "detail": {
+        "submittedWithKeyboard": true
+      }
+    },
+    {
+      "name": "offline-check-fails-plainly",
+      "ok": false,
+      "ms": 8141,
+      "error": "TimeoutError: page.waitForFunction: Timeout 8000ms exceeded."
+    },
+    {
+      "name": "zoom-200",
+      "ok": true,
+      "ms": 315,
+      "detail": {
+        "overflowAt200": false
+      }
+    },
+    {
+      "name": "s4-seeded-corrupted-paste",
+      "ok": false,
+      "ms": 30080,
+      "error": "TimeoutError: page.waitForFunction: Timeout 30000ms exceeded."
+    },
+    {
+      "name": "progress-line-slow-check",
+      "ok": true,
+      "ms": 1490,
+      "detail": {
+        "progressLineShown": true,
+        "sample": "Checking nginx…"
+      }
+    }
+  ],
+  "errors": [
+    "Failed to load resource: net::ERR_FAILED"
+  ]
+}

@@ -815,18 +815,30 @@ input[type="password"] {
     padding: var(--space-4);
   }
 
+  .check-shell {
+    padding-top: var(--space-2);
+  }
+
+  .check-shell .brand {
+    margin-bottom: var(--space-1);
+  }
+
   .check-card {
-    padding: var(--space-5) var(--space-4);
+    padding: var(--space-4);
   }
 
   h1 {
     font-size: 32px;
     line-height: 1.1;
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
+  }
+
+  .check-card .lede {
+    margin-bottom: var(--space-2);
   }
 
   .field-head {
-    margin-top: var(--space-5);
+    margin-top: var(--space-2);
     gap: var(--space-3);
   }
 

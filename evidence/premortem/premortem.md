@@ -1,0 +1,18 @@
+# Judge pre-mortem: ten ways a judge fails to get value
+
+Run 2026-12-02 against the production build at http://localhost:5173 (commit 5b286ac + stage-5 pre-mortem tooling). Every testable item was tested; results cite their evidence. Browser checks: `node scripts/browser/premortem-check.mjs` → `evidence/premortem/premortem-browser.json`.
+
+| # | Failure mode | Testable? | What was tested | Result |
+| --- | --- | --- | --- | --- |
+| 1 | Slow cold start — the judge waits and leaves | yes | Fresh `node server/index.mjs` boot to first `/api/health` 200: **124 ms**; first visit load + full example check to report: **well under 10 s** (`cold-load-and-check-under-10s` in premortem-browser.json reports loadMs/checkMs; slice evaluation measured the report at 99 ms after the click) | pass |
+| 2 | Service quota — GitHub's 60 req/h rate limit blocks judging | yes | Request log during the full instant demo: **zero third-party requests** except the Google Fonts stylesheet/woff2s (fonts only; they degrade to system fonts offline — Firefox/Chromium renders fine). The judged path calls only same-origin `/api/check` (`judged-path-makes-no-third-party-requests`) | pass |
+| 3 | Missing env var — server refuses to start or a feature silently dies | yes | Started with `env -i PATH HOME PORT`: boots and checks fine with **no** `OPENAI_API_KEY`, `GITHUB_API_BASE` or other env configured (health `{"ok":true,"as_of":"2026-12-02"}`, check returns "Checked 1 service — 1 with reports") | pass |
+| 4 | CORS / wrong-origin fetch — the check silently fails | yes | The app is same-origin end to end (SPA + `/api/check` on one origin); every browser flow in this pre-mortem, the sprint checks and both evaluations complete checks with zero console errors. Token form posts to the same origin | pass |
+| 5 | Browser difference — works in Chromium only | yes | Full instant demo in **Firefox** (fresh profile): 5 cards render, zero page/console errors (`firefox-instant-demo`, screenshot `firefox-report.png`). Chromium covered by every other check | pass |
+| 6 | No touch support — phone judge can't tap | yes | 390×844 touch context: every button/link/textarea/summary is ≥44×44px, and a real `.tap()` on "Check this stack" completes the report (`touch-tap-targets-and-tap-flow`) | pass |
+| 7 | Expired/dead deploy — the demo URL is down | yes (local) | Local-only constraint (no external deploy): kill + restart is exercised repeatedly in this project and by `scripts/fresh_clone_test.sh` (runs at the end of stage 5 on the final commit); `app/README.md` documents the 3-command restart | pass (local; external deploy is the human's stage-7 decision) |
+| 8 | Missing example — judge has no data and sees an empty box | yes | Pristine browser (empty localStorage) loads the labelled **Example** preloaded (`pristine-load-shows-labelled-example`); one click runs it | pass |
+| 9 | Login wall — judge is asked to sign up | yes | No login, account or token is requested anywhere (slice check 1, verified twice by evaluators; the optional footer token field is labelled optional and the check screen states "No account or token needed"). No `#/` auth routes, no cookies set | pass |
+| 10 | Unclear first screen — judge doesn't know what to do | yes | Stranger test PASS twice independently (slice round 1: task complete in ~20 s, 0 hesitations; sprint-01 round 1: zero hesitations, desktop + 390px). A third stranger test runs in the final review | pass (pending final-review confirmation) |
+
+Nothing failed. The one residual: item 2's Google Fonts dependency degrades to system fallbacks offline — noted here and acceptable (the evaluator's offline probe was clean).

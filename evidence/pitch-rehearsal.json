@@ -1,0 +1,57 @@
+{
+  "rehearsed_at": "2026-12-02T15:20:54.177Z",
+  "url": "http://localhost:5173",
+  "steps": [
+    {
+      "at_ms": 1007,
+      "name": "landing (heading, lede, labelled example, ink pill)"
+    },
+    {
+      "at_ms": 1099,
+      "name": "report (5 cards)",
+      "summary": "Checked 5 services — 2 with reports"
+    },
+    {
+      "at_ms": 1102,
+      "name": "jellyfin card first (risk order)",
+      "firstCard": "jellyfin"
+    },
+    {
+      "at_ms": 1103,
+      "name": "not-in-the-release-notes stamp",
+      "stamp": "Not in the release notes"
+    },
+    {
+      "at_ms": 1123,
+      "name": "63-word release notes opened"
+    },
+    {
+      "at_ms": 1152,
+      "name": "how to recover -> re-pin step in view"
+    },
+    {
+      "at_ms": 1186,
+      "name": "copy the re-pin step",
+      "repin": "stay on jellyfin/jellyfin:12.3 and back up /config/encoding.xml before upgrading to 12.4"
+    },
+    {
+      "at_ms": 1220,
+      "name": "check another stack"
+    },
+    {
+      "at_ms": 1298,
+      "name": "seeded self-test stack (drop counter)",
+      "drop": "Claims dropped by the quote check: 1"
+    },
+    {
+      "at_ms": 1415,
+      "name": "representative stack",
+      "summary": "Checked 5 services — 4 with reports"
+    },
+    {
+      "at_ms": 1417,
+      "name": "paperless-ngx weak signals (maintainer rejections shown)",
+      "verdictShown": true
+    }
+  ]
+}

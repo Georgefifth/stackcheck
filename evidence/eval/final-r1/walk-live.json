@@ -1,0 +1,47 @@
+{
+  "results": [
+    {
+      "name": "check7-live-relabel",
+      "ok": true,
+      "ms": 1256,
+      "detail": {
+        "gateLines": 3,
+        "dropLine": "Claims dropped by the quote check: 0"
+      }
+    },
+    {
+      "name": "check7b-empty-state-live",
+      "ok": true,
+      "ms": 1376,
+      "detail": {
+        "ok": true
+      }
+    },
+    {
+      "name": "edge3-altered-drop",
+      "ok": true,
+      "ms": 1243,
+      "detail": {
+        "drop": 1
+      }
+    },
+    {
+      "name": "p3retest1-dropped-row-note",
+      "ok": true,
+      "ms": 1,
+      "detail": {
+        "present": true,
+        "context": " version back to gitea/gitea:1.25.4 before upgrading to 1.26.0.\n\nCopy the re-pin step\njellyfin\n\njellyfin/jellyfin:12.3\n\nDropped by the live quote check — the issue text changed since the saved data.\n\nwhat the project maintainers concluded\n\n"
+      }
+    },
+    {
+      "name": "check8-real-github-401",
+      "ok": true,
+      "ms": 1243,
+      "detail": {
+        "ok": true
+      }
+    }
+  ],
+  "errors": []
+}
