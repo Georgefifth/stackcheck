@@ -69,7 +69,7 @@ try {
   ok(rep2.includes("hangs indefinitely"), "representative: vaultwarden #7530 quote rendered");
   ok(rep2.includes("maintainers could not reproduce this and closed it as not a bug"), "representative: #14747 rejection verdict rendered");
   ok(rep2.includes("maintainers classified this as a user configuration error"), "representative: #14795 rejection verdict rendered");
-  ok(rep2.includes("weak signal"), "representative: weak-signal chips rendered");
+  ok(rep2.includes("reported once, not confirmed"), "representative: weak-signal chips rendered (glossary chip text)");
   ok((rep2.match(/users? reported/g) || []).length >= 4, "representative: per-card report counts rendered");
 
   // ---------- error path (bad input preserved) — fresh load back to the Check screen

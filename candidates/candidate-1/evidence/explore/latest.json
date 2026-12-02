@@ -1,0 +1,277 @@
+{
+  "url": "http://127.0.0.1:4183",
+  "seed": 42,
+  "steps_per_viewport": 20,
+  "checked_at": "2026-12-02T13:03:55.776Z",
+  "viewports": [
+    {
+      "viewport": "desktop",
+      "steps_executed": 20,
+      "violation": null,
+      "trace": [
+        {
+          "step": 1,
+          "action": "click",
+          "targetIdx": 1,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 2,
+          "action": "click",
+          "targetIdx": 5,
+          "label": "button:Check GitHub now"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "targetIdx": 1,
+          "label": "button:Sort by risk"
+        },
+        {
+          "step": 4,
+          "action": "click",
+          "targetIdx": 1,
+          "label": "button:Sort by risk"
+        },
+        {
+          "step": 5,
+          "action": "click",
+          "targetIdx": 5,
+          "label": "button:Check GitHub now"
+        },
+        {
+          "step": 6,
+          "action": "click",
+          "targetIdx": 1,
+          "label": "button:Sort by risk"
+        },
+        {
+          "step": 7,
+          "action": "fill",
+          "targetIdx": 4,
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "label": "input:Read-only token"
+        },
+        {
+          "step": 8,
+          "action": "click",
+          "targetIdx": 1,
+          "label": "button:Sort by risk"
+        },
+        {
+          "step": 9,
+          "action": "fill",
+          "targetIdx": 4,
+          "value": "Test <>&\"' 日本語 🚀",
+          "label": "input:Read-only token"
+        },
+        {
+          "step": 10,
+          "action": "reload",
+          "label": "page.reload()"
+        },
+        {
+          "step": 11,
+          "action": "fill",
+          "targetIdx": 0,
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "label": "textarea:compose"
+        },
+        {
+          "step": 12,
+          "action": "dblclick",
+          "targetIdx": 1,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 13,
+          "action": "dblclick",
+          "targetIdx": 1,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 14,
+          "action": "fill",
+          "targetIdx": 0,
+          "value": "",
+          "label": "textarea:compose"
+        },
+        {
+          "step": 15,
+          "action": "fill",
+          "targetIdx": 0,
+          "value": "-999999",
+          "label": "textarea:compose"
+        },
+        {
+          "step": 16,
+          "action": "dblclick",
+          "targetIdx": 1,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 17,
+          "action": "fill",
+          "targetIdx": 0,
+          "value": "-999999",
+          "label": "textarea:compose"
+        },
+        {
+          "step": 18,
+          "action": "fill",
+          "targetIdx": 0,
+          "value": "-999999",
+          "label": "textarea:compose"
+        },
+        {
+          "step": 19,
+          "action": "fill",
+          "targetIdx": 0,
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "label": "textarea:compose"
+        },
+        {
+          "step": 20,
+          "action": "fill",
+          "targetIdx": 0,
+          "value": "",
+          "label": "textarea:compose"
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "steps_executed": 20,
+      "violation": null,
+      "trace": [
+        {
+          "step": 1,
+          "action": "click",
+          "targetIdx": 1,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 2,
+          "action": "click",
+          "targetIdx": 1,
+          "label": "button:Sort by risk"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "targetIdx": 1,
+          "label": "button:Sort by risk"
+        },
+        {
+          "step": 4,
+          "action": "fill",
+          "targetIdx": 4,
+          "value": "-999999",
+          "label": "input:Read-only token"
+        },
+        {
+          "step": 5,
+          "action": "dblclick",
+          "targetIdx": 3,
+          "label": "button:Copy the re-pin step"
+        },
+        {
+          "step": 6,
+          "action": "dblclick",
+          "targetIdx": 1,
+          "label": "button:Sort by risk"
+        },
+        {
+          "step": 7,
+          "action": "click",
+          "targetIdx": 0,
+          "label": "button:Check another stack"
+        },
+        {
+          "step": 8,
+          "action": "click",
+          "targetIdx": 1,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 9,
+          "action": "dblclick",
+          "targetIdx": 5,
+          "label": "button:Check GitHub now"
+        },
+        {
+          "step": 10,
+          "action": "reload",
+          "label": "page.reload()"
+        },
+        {
+          "step": 11,
+          "action": "click",
+          "targetIdx": 1,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 12,
+          "action": "dblclick",
+          "targetIdx": 5,
+          "label": "button:Check GitHub now"
+        },
+        {
+          "step": 13,
+          "action": "dblclick",
+          "targetIdx": 0,
+          "label": "button:Check another stack"
+        },
+        {
+          "step": 14,
+          "action": "fill",
+          "targetIdx": 0,
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "label": "textarea:compose"
+        },
+        {
+          "step": 15,
+          "action": "click",
+          "targetIdx": 1,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 16,
+          "action": "fill",
+          "targetIdx": 0,
+          "value": "Test <>&\"' 日本語 🚀",
+          "label": "textarea:compose"
+        },
+        {
+          "step": 17,
+          "action": "dblclick",
+          "targetIdx": 1,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 18,
+          "action": "dblclick",
+          "targetIdx": 1,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 19,
+          "action": "click",
+          "targetIdx": 1,
+          "label": "button:Check this stack"
+        },
+        {
+          "step": 20,
+          "action": "fill",
+          "targetIdx": 0,
+          "value": "-999999",
+          "label": "textarea:compose"
+        }
+      ]
+    }
+  ],
+  "status": "ok",
+  "reproduced": null,
+  "flaky_warning": false,
+  "replay_command": "node scripts/browser/explore.mjs \"http://127.0.0.1:4183\" --seed 42 --steps 20 --out \"/home/yap/Test/Zyrelyx/candidates/candidate-1/evidence/explore\""
+}
