@@ -1,0 +1,80 @@
+{
+  "errors": [],
+  "report-before-f5": {
+    "text": "Check another stack\n\nStackcheck\n\nChecked 5 services — 2 with reports\nSort by risk\njellyfin\n\njellyfin/jellyfin:12.3\n\nconfirmed report\n\n2 users reported hardware acceleration silently reset · how to recover\n\nNot in the release notes\nWhat the v12.4 release notes say (63 words)\n\nAfter upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, `/config/encoding.xml` was rewritten with `<HardwareAccelerationType>none</HardwareAccelerationType>` although NVIDIA NVENC hardware acceleration was configured and working before the upgrade. All transcodes silently fell back to `libx264` on the CPU (~350% CPU usage, stuttering playback) with no warning in the logs or the dashboard.\n\n@DeathOfBalance · issue #18584 on GitHub\n\nquote checked against the issue body, word for word\n\nI can confirm this.\n\n@warrenvirgilwilson · issue #18584 on GitHub\n\nquote checked against the issue body, word for word\n(issue comment)\n\nRelated report, not counted: “For me it was different - I was using VA-API with AMD for the past releases and now after upgrading to 12.4 it was suddenly changed to AMF instead, which didn't work in the container (at least that's what the UI said, didn't check the xml).” comment by @der-eismann\n\nwhat the project maintainers concluded\n\nno maintainer verdict yet\n\nset the version back\n\nstay on jellyfin/jellyfin:12.3 and back up /config/encoding.xml before upgrading to 12.4\n\nCopy the re-pin step\ngitea\n\ngitea/gitea:1.25.4\n\ndisputed report\n\n1 user reported a breaking change missing from the release notes · how to recover\n\nMissing documentation of breaking change in release notes v1.26.0\n\n@thbeu · issue title on GitHub\n\nquote checked against the issue body, word for word\n(issue title)\n\nwhat the project maintainers concluded\n\nmaintainers and reporters disagree here\n\nReporters said\n\nFrom our perspective, both of these changes introduce breaking behavior.\n\n@thbeu · reporter comment\n\nMaintainers said\n\nhave a migration for the change, so that it will not be considered as a break change.\n\n@lunny · maintainer comment\n\nset the version back\n\nset the version back to gitea/gitea:1.25.4 before upgrading to 1.26.0.\n\nCopy the re-pin step\nnginx\n\nnginx:1.27\n\nNo saved reports for this service yet\n\nwhat the project maintainers concluded\n\nno maintainer verdict yet\n\nredis\n\nredis:7.2\n\nNo saved reports for this service yet\n\nwhat the project maintainers concluded\n\nno maintainer verdict yet\n\npostgres\n\npostgres:16.4\n\nNo saved reports for this service yet\n\nwhat the project maintainers concluded\n\nno maintainer verdict yet\n\nClaims dropped by the quote check: 0\n\nCheck GitHub now with a read-only token\n\ncached as of 2026-12-02\n\nCheck GitHub now\n\nUsed for this check only. Never saved.\n\nEvery claim shown here matches a real issue word for word: a quote is kept only if it is a contiguous substring of the stored raw source text after whitespace runs are collapsed to single spaces.",
+    "apiChecksDuringRun": 1
+  },
+  "check1-f5": {
+    "labelsIdenticalAfterF5": true,
+    "apiChecksDuringReload": 0,
+    "flashLog": [
+      {
+        "key": "H1|Checked 5 services — 2 with reports",
+        "t": 17,
+        "text": "Checked 5 services — 2 with reports"
+      },
+      {
+        "key": "P|cached as of 2026-12-02",
+        "t": 17,
+        "text": "cached as of 2026-12-02"
+      }
+    ],
+    "checkScreenHeadingFlashed": false,
+    "reportHeading": {
+      "key": "H1|Checked 5 services — 2 with reports",
+      "t": 17,
+      "text": "Checked 5 services — 2 with reports"
+    },
+    "cachedLabelPresent": true,
+    "liveLabelAbsent": true,
+    "sessionRecordStillThere": true,
+    "composeRestoredInBoxAfterBack": "services:\n  jellyfin:\n    image: jellyfin/jellyfin:12.3\n  gitea:\n    image: gitea/gitea:1.25.4\n  nginx:\n    image: nginx:1.27\n  redis:\n    image: redis:7.2\n  postgres:\n    image: postgres:16.4\n",
+    "composeRestoredIsExample": true
+  },
+  "check2-ttl": {
+    "sessionExistedBefore": true,
+    "landedOnCheckScreen": true,
+    "noReportRendered": true,
+    "expiredRecordRemoved": true,
+    "composeBoxStillHoldsUserText": true,
+    "composeAfterTTL": "services:\n  jellyfin:\n    image: jellyfin/jellyfin:12.3\n  gitea:\n    image: gitea/gitea:1.25.4\n  nginx:\n    image: nginx:1.27"
+  },
+  "check3-reset": {
+    "resetControlVisibleWhenNonExample": true,
+    "resetStyles": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "1px solid rgb(207, 202, 190)",
+      "color": "rgb(28, 26, 21)",
+      "h": 36
+    },
+    "resetIsQuietOutlinedPill": true,
+    "boxShowsExampleAfterReset": true,
+    "exampleBadgeBack": true,
+    "f5AfterResetLandsOnCheckScreen": true,
+    "f5AfterResetNoReport": true,
+    "sessionClearedByReset": true,
+    "composeAfterResetF5": "services:\n  jellyfin:\n    image: jellyfin/jellyfin:12.3\n  gitea:\n    image: gitea/gitea:1.25.4\n  nginx:\n    image: nginx:1.27\n  redis:\n    image: redis:7.2\n  postgres:\n    image: postgres:16.4\n"
+  },
+  "check6-long-paste": {
+    "scrollHeight": 751,
+    "clientHeight": 268,
+    "overflows": true,
+    "cueText": "More lines below — scroll inside the box.",
+    "anyHint": [
+      "More lines below — scroll inside the box."
+    ]
+  },
+  "edge5a-draft-f5": {
+    "pasteSurvivedF5": true,
+    "noReportRendered": true,
+    "landedOnCheckScreen": true,
+    "draftAfterF5": "services:\n  jellyfin:\n    image: jellyfin/jellyfin:12.3\n  gitea:\n    image: gitea/gitea:1.25.4\n  nginx:\n    image: nginx:1.27"
+  },
+  "edge5b-midcheck-f5": {
+    "reloadHappenedWhileCheckInFlight": true,
+    "pasteSurvivedMidCheckF5": true,
+    "noReportRendered": true,
+    "landedOnCheckScreen": true
+  },
+  "console-errors": []
+}

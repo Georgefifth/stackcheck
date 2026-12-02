@@ -1,0 +1,157 @@
+{
+  "tested_at": "2026-12-02T15:18:19.226Z",
+  "url": "http://localhost:5173",
+  "ttl_ms": 1800000,
+  "session_key": "stackcheck.session",
+  "draft_key": "stackcheck.compose",
+  "results": {
+    "check5-pill-above-fold": {
+      "ok": true,
+      "detail": {
+        "bottom": 618
+      }
+    },
+    "check5-example-fits-box": {
+      "ok": true,
+      "detail": {
+        "scrollH": 268,
+        "clientH": 268,
+        "lines": 12
+      }
+    },
+    "check6-example-needs-no-cue": {
+      "ok": true
+    },
+    "check5-one-filled-pill": {
+      "ok": true,
+      "detail": {
+        "filled": [
+          {
+            "cls": "primary-button",
+            "label": "Check this stack",
+            "bg": "rgb(25, 23, 19)"
+          }
+        ]
+      }
+    },
+    "check4-brand-mark-check-screen": {
+      "ok": true,
+      "detail": {
+        "width": 24,
+        "height": 24,
+        "shapes": 2,
+        "gradient": false
+      }
+    },
+    "check6-long-paste-shows-cue": {
+      "ok": true
+    },
+    "check3-reset-quiet-secondary": {
+      "ok": true,
+      "detail": {
+        "resetVisible": 1,
+        "resetShown": true,
+        "badgeHidden": true
+      }
+    },
+    "check3-reset-restores-example-and-clears-report": {
+      "ok": true,
+      "detail": {
+        "afterReset": {
+          "value": "services:\n  jellyfin:\n    image: jellyfin/jellyfin:12.3\n  gitea:\n    image: gitea/gitea:1.25.4\n  nginx:\n    image: nginx:1.27\n  redis:\n    image: redis:7.2\n  postgres:\n    image: postgres:16.4\n",
+          "badge": true
+        },
+        "sessionAfterReset": null,
+        "afterResetReload": {
+          "report": false,
+          "value": "services:\n  jellyfin:\n    image: jellyfin/jellyfin:12.3\n  gitea:\n    image: gitea/gitea:1.25.4\n  nginx:\n    image: nginx:1.27\n  redis:\n    image: redis:7.2\n  postgres:\n    image: postgres:16.4\n"
+        }
+      }
+    },
+    "check4-brand-mark-report-screen": {
+      "ok": true,
+      "detail": {
+        "shapes": 2
+      }
+    },
+    "check1-f5-restores-report-and-compose": {
+      "ok": true,
+      "detail": {
+        "before": {
+          "summary": "Checked 1 service — 1 with reports",
+          "label": "cached as of 2026-12-02"
+        },
+        "after": {
+          "summary": "Checked 1 service — 1 with reports",
+          "label": "cached as of 2026-12-02",
+          "sawCheckScreen": false
+        },
+        "restoredCompose": "services:\n  grafana:\n    image: grafana/",
+        "reloadCheckPosts": 0
+      }
+    },
+    "check1-labels-stable-after-reload": {
+      "ok": true,
+      "detail": {
+        "before": "cached as of 2026-12-02",
+        "after": "cached as of 2026-12-02"
+      }
+    },
+    "edge1-token-from-restored-report": {
+      "ok": true,
+      "detail": {
+        "message": "GitHub did not accept that token. Showing saved results instead.",
+        "cards": 1,
+        "label": "cached as of 2026-12-02"
+      }
+    },
+    "check2-ttl-expiry-via-expiresAt": {
+      "ok": true,
+      "detail": {
+        "report": false,
+        "value": "services:\n  grafana:\n    image: grafana/grafana:13.1.4\n",
+        "session": null
+      }
+    },
+    "check2-ttl-expiry-via-savedAt": {
+      "ok": true,
+      "detail": {
+        "report": false,
+        "value": "services:\n  grafana:\n    image: grafana/grafana:13.1.4\n",
+        "session": null
+      }
+    },
+    "edge5-draft-paste-survives-f5": {
+      "ok": true,
+      "detail": {
+        "report": false,
+        "value": "services:\n  grafana:\n    image: grafana/grafana:13.1.4\n"
+      }
+    },
+    "edge5-f5-mid-check": {
+      "ok": true,
+      "detail": {
+        "report": false,
+        "value": "# mid-action 1796224696847\nservices:\n  grafana:\n    image: grafana/grafana:13.1.4\n",
+        "session": null
+      }
+    },
+    "edge2-no-storage-check-completes": {
+      "ok": true,
+      "detail": {
+        "completed": true,
+        "errors": [],
+        "resetOk": "services:\n  jellyfin:\n    image: jellyfin/jellyfin:12.3\n  gitea:\n    image: gitea/gitea:1.25.4\n  nginx:\n    image: nginx:1.27\n  redis:\n    image: redis:7.2\n  postgres:\n    image: postgres:16.4\n"
+      }
+    },
+    "edge4-390px-layout": {
+      "ok": true,
+      "detail": {
+        "scrollW": 390,
+        "bodyFont": "16px",
+        "pillWidth": 324,
+        "pillHeight": 48
+      }
+    }
+  }
+}

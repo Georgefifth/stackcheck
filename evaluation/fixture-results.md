@@ -1,0 +1,18 @@
+# Fixture results: Stackcheck
+
+Every case from `evaluation/fixtures.md` was pasted into the real product at http://localhost:5173 in a real browser (production build, fresh localStorage per case) and read against the case's stated expectation. Raw facts per case: `evidence/fixtures-run.json`; screenshots: `evidence/fixture-case-5.png`, `evidence/fixture-case-10.png`. Run 2026-12-02 after the last code change (`node scripts/browser/fixtures-run.mjs`).
+
+| case | result | what happened |
+| --- | --- | --- |
+| case 1 | pass | Immich's official release compose ran 4 cards: both `${IMMICH_VERSION:-release}` images rendered "No exact version pinned — use an exact tag like 1.2.3 after the image name to check reports" (no finding claimed against a version the input does not name), the two digest-pinned images honestly reported "No saved reports for this service yet", summary "Checked 4 services — 0 with reports", drop counter 0. First run of this case exposed a real parse bug — the `:-` inside `${VAR:-default}` was read as the tag separator — which is now fixed and covered by a unit test ("treats compose variables, rolling aliases and digests as not exact pins"). |
+| case 2 | pass | Paperless-ngx's official postgres compose ran 3 cards: `:latest` said the pin is not an exact version (no finding claimed), valkey and postgres reported no saved data, summary "Checked 3 services — 0 with reports". |
+| case 3 | pass | Open WebUI's official compose ran 2 cards, both env-template tags honestly "not an exact version", nothing invented, summary "Checked 2 services — 0 with reports". |
+| case 4 | pass | Grafana's official docs compose ran exactly 1 card (the named volumes block produced no card); the untagged `grafana/grafana-enterprise` said the pin is not an exact version, summary "Checked 1 service — 0 with reports". |
+| case 5 | pass | Immich's compose with its documented release pin (v3.2.0): immich-server rendered the version-matched report ("1 user reported", the verbatim quote with its issue link and the "quote checked against the issue body, word for word" line, its maintainer verdict line) and the re-pin step named the pasted pin "ghcr.io/immich-app/immich-server:v3.2.0" — not the fixture store's example pin v3.1.0 (the store's anchor is rewritten to the user's tag at check time); the other 3 cards honestly reported no saved data; summary "Checked 4 services — 1 with reports". |
+| case 6 | pass | Empty input showed "Paste a docker compose file — the part with image: lines" and rendered no report. |
+| case 7 | pass | Prose input showed the same plain message and the typed text stayed in the box. |
+| case 8 | pass | YAML with `build:` but no `image:` lines showed the same plain message and the input stayed in the box. |
+| case 9 | pass | nginx:1.27 + redis:7.2 rendered 2 cards with "No saved reports for this service yet", the report showed "Nothing reported for these versions" with the "saved data fetched 2026-12-02" note, zero quotes and zero findings. |
+| case 10 | pass | The messy real-world YAML ran 5 cards: the quoted/commented `jellyfin/jellyfin:12.3` pin rendered the full report (2 users reported, verbatim quotes, the "Not in the release notes" stamp, re-pin naming jellyfin/jellyfin:12.3); the digest-after-tag `vaultwarden/server:1.36.0@sha256:…` still checked 1.36.0 and rendered its report with a re-pin naming vaultwarden/server:1.36.0; the env-tagged probe said not an exact version; redis and postgres reported no saved data; summary "Checked 5 services — 2 with reports", drop counter 0. |
+
+All 10 expectations met in the final run. Failures from earlier runs (case 1, before the parse fix) are recorded in the table's first row rather than hidden; the fix and its unit test are the outcome.

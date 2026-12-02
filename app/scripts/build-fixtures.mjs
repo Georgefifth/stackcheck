@@ -591,6 +591,18 @@ for (const service of Object.values(store.services)) {
     }));
 }
 
+/* ---------- Re-pin anchor: the store's own pin per report ----------
+   The re-pin prose names `${repository}:${pinned}` as it appears in the
+   committed manifests. At check time the app rewrites that anchor to the tag
+   the user actually pinned, so the step always names the user's compose. */
+for (const [repository, service] of Object.entries(store.services)) {
+  const meta = serviceMeta.get(repository);
+  const pinImage = meta ? `${meta.repository}:${meta.pinned}` : null;
+  for (const report of service.reports) {
+    report.pin_image = pinImage;
+  }
+}
+
 /* ---------- Final assertions ---------- */
 const jellyfin = store.services["jellyfin/jellyfin"].reports[0];
 if (jellyfin.count !== 2 || jellyfin.count_label !== "2 users reported") {

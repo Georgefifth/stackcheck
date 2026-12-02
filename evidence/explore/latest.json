@@ -2,7 +2,7 @@
   "url": "http://localhost:5173",
   "seed": 42,
   "steps_per_viewport": 20,
-  "checked_at": "2026-12-02T14:23:47.641Z",
+  "checked_at": "2026-12-02T15:19:14.279Z",
   "viewports": [
     {
       "viewport": "desktop",
@@ -72,10 +72,9 @@
         },
         {
           "step": 11,
-          "action": "fill",
+          "action": "click",
           "targetIdx": 0,
-          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-          "label": "textarea:compose"
+          "label": "button:Check another stack"
         },
         {
           "step": 12,
@@ -86,56 +85,50 @@
         {
           "step": 13,
           "action": "dblclick",
-          "targetIdx": 1,
-          "label": "button:Check this stack"
+          "targetIdx": 4,
+          "label": "a:how to recover"
         },
         {
           "step": 14,
-          "action": "fill",
-          "targetIdx": 0,
-          "value": "",
-          "label": "textarea:compose"
+          "action": "dblclick",
+          "targetIdx": 2,
+          "label": "a:how to recover"
         },
         {
           "step": 15,
-          "action": "fill",
-          "targetIdx": 0,
-          "value": "-999999",
-          "label": "textarea:compose"
+          "action": "click",
+          "targetIdx": 1,
+          "label": "button:Sort by risk"
         },
         {
           "step": 16,
           "action": "dblclick",
-          "targetIdx": 1,
-          "label": "button:Check this stack"
+          "targetIdx": 4,
+          "label": "a:how to recover"
         },
         {
           "step": 17,
-          "action": "fill",
-          "targetIdx": 0,
-          "value": "-999999",
-          "label": "textarea:compose"
+          "action": "click",
+          "targetIdx": 1,
+          "label": "button:Sort by risk"
         },
         {
           "step": 18,
-          "action": "fill",
-          "targetIdx": 0,
-          "value": "-999999",
-          "label": "textarea:compose"
+          "action": "click",
+          "targetIdx": 3,
+          "label": "button:Copy the re-pin step"
         },
         {
           "step": 19,
-          "action": "fill",
-          "targetIdx": 0,
-          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-          "label": "textarea:compose"
+          "action": "click",
+          "targetIdx": 2,
+          "label": "a:how to recover"
         },
         {
           "step": 20,
-          "action": "fill",
+          "action": "dblclick",
           "targetIdx": 0,
-          "value": "",
-          "label": "textarea:compose"
+          "label": "button:Check another stack"
         }
       ]
     },
@@ -206,8 +199,8 @@
         {
           "step": 11,
           "action": "click",
-          "targetIdx": 1,
-          "label": "button:Check this stack"
+          "targetIdx": 7,
+          "label": "button:Check GitHub now"
         },
         {
           "step": 12,
@@ -230,16 +223,16 @@
         },
         {
           "step": 15,
-          "action": "click",
+          "action": "fill",
           "targetIdx": 1,
-          "label": "button:Check this stack"
+          "value": "-999999",
+          "label": "textarea:compose"
         },
         {
           "step": 16,
-          "action": "fill",
+          "action": "click",
           "targetIdx": 0,
-          "value": "Test <>&\"' 日本語 🚀",
-          "label": "textarea:compose"
+          "label": "button:Reset to Example"
         },
         {
           "step": 17,
@@ -250,21 +243,20 @@
         {
           "step": 18,
           "action": "dblclick",
-          "targetIdx": 1,
-          "label": "button:Check this stack"
+          "targetIdx": 5,
+          "label": "button:Copy the re-pin step"
         },
         {
           "step": 19,
           "action": "click",
-          "targetIdx": 1,
-          "label": "button:Check this stack"
+          "targetIdx": 4,
+          "label": "a:how to recover"
         },
         {
           "step": 20,
-          "action": "fill",
+          "action": "click",
           "targetIdx": 0,
-          "value": "-999999",
-          "label": "textarea:compose"
+          "label": "button:Check another stack"
         }
       ]
     }

@@ -5,7 +5,10 @@
  */
 import { quoteMatches, summarizeCards } from "./pipeline.mjs";
 
-const API = "https://api.github.com";
+// GITHUB_API_BASE exists so the live path can be verified end to end against a
+// loopback GitHub-compatible mock (app/scripts/mock-github.mjs). It defaults to
+// real GitHub. Nothing but this base URL changes between the two.
+const API = process.env.GITHUB_API_BASE || "https://api.github.com";
 
 class TokenError extends Error {}
 
@@ -64,22 +67,25 @@ export async function enrichLive(result, token) {
       cards.push(card);
       continue;
     }
+    let cardDrops = 0;
     const confirmed = [];
     const weak = [];
     for (const report of card.confirmed) {
       const live = await liveIssue(card, report, token);
       if (live?.ok) confirmed.push({ ...report, live_verified: true });
-      else liveDrops += 1;
+      else cardDrops += 1;
     }
     for (const report of card.weak) {
       const live = await liveIssue(card, report, token);
       if (live?.ok) weak.push({ ...report, live_verified: true });
-      else liveDrops += 1;
+      else cardDrops += 1;
     }
+    liveDrops += cardDrops;
     const confirmedCount = confirmed.reduce((sum, report) => sum + report.count, 0);
     const weakCount = weak.reduce((sum, report) => sum + report.count, 0);
     let status = card.status;
     let countLabel = card.count_label;
+    let message = card.message;
     if (confirmed.length) {
       status = confirmed.some((report) => report.classification === "dispute") ? "dispute" : "finding";
       countLabel = `${confirmedCount} user${confirmedCount === 1 ? "" : "s"} reported`;
@@ -90,7 +96,12 @@ export async function enrichLive(result, token) {
       status = "none";
       countLabel = null;
     }
-    cards.push({ ...card, confirmed, weak, confirmed_count: confirmedCount, weak_count: weakCount, status, count_label: countLabel });
+    if (cardDrops > 0 && !confirmed.length && !weak.length) {
+      // The saved report existed but no longer matches its source. Say so on the
+      // row itself — the footer counter alone reads as a bare, unexplained row.
+      message = "Dropped by the live quote check — the issue text changed since the saved data.";
+    }
+    cards.push({ ...card, confirmed, weak, confirmed_count: confirmedCount, weak_count: weakCount, status, count_label: countLabel, message });
   }
   const summarized = summarizeCards(cards, result.as_of);
   return {

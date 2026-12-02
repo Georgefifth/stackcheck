@@ -2,11 +2,11 @@
 
 - hackathon: Zyrelyx
 - url: https://zyrelyx-global-ai-hackathon.devpost.com/
-- stage: 3
+- stage: 5
 - status: in_progress
 - human_confirmed_eligible: yes
 - human_approved_idea: yes
-- human_approved_slice: no
+- human_approved_slice: yes
 - human_approved_demo: no
 - human_submitted: no
 - updated: 2026-12-02
@@ -32,6 +32,8 @@ Which command to run first next session: `python3 scripts/gate.py 2` after the s
 Key files: project/brief.md, project/ideas.md (Recommendation), evaluation/idea-cross-check.md, evidence/recall-check.md, evidence/postmortems/01-idea-differentiation-collapse.md (resolved), project/memory.md.
 
 ## Log
+
+- 2026-12-02 stage 4 COMPLETE: `python3 scripts/gate.py 4` exit 0. Sprint-01 contract reviewed pre-build (PASS + 3 P2 rewrites applied), built in one sprint: F5 session persistence (30-min TTL, Reset to Example), design lift (geometric SVG mark, outlined secondaries vs one ink pill, 5-service example fits the box at 12 rows with the pill bottom y=618 at 1366x625, scroll cue for long pastes), `GITHUB_API_BASE` + loopback mock closing slice check 7 (live relabel verified end to end in a real browser, 55 mock payloads byte-identical to evidence/fixtures-raw/, real GitHub 401 kept intact), repo-root + app READMEs with prior-art credit. Evaluator sprint-01 round 1: PASS (function=5 clarity=5 design=4 originality=4 craft=4 truth=5, p0=0 p1=0) — 3 previously-awaiting bugs confirmed fixed and ticked. Post-round fix batch (self-verified, re-tested in stage 5's final review): live-dropped card now carries its own row note, mobile h1 pinned to 32px, env/rolling/digest tags honestly "not an exact version" (a real parse bug found by real-input fixtures: the `:-` inside `${VAR:-default}` was read as the tag separator), re-pin steps name the user's pasted tag. Stage 5 fixtures already run: 10/10 cases pass (evaluation/fixtures.md + fixture-results.md). contracts/sprint-01.md 16/16 ticked, contracts/slice.md 18/18 ticked, slice digest unchanged afc59bb6….
 
 - 2026-12-02 stage 3 COMPLETE (automated): `python3 scripts/gate.py 3` exit 10 — 25/25 checks. Two-candidate slice comparison (winner candidate-1, 3 review attempts), 3 visual-refine rounds dispositioned, competitor-ux baseline+retest (task friction 4→5), independent slice evaluation PASS (function=5 clarity=5 design=4 originality=4 craft=4 truth=5; product use + stranger test PASS; 15/15 quotes verified). Post-eval fixes: token feedback precedence, F5 paste persistence, whole-row compose box. contracts/slice.md 17/18 ticked (check 7's valid-token clause honestly untested). WAITING ON HUMAN: human_approved_slice at http://localhost:5173.
 

@@ -1,0 +1,31 @@
+{
+  "bad-input-empty": {
+    "errText": "Paste a docker compose file — the part with image: lines",
+    "ariaInvalid": "true",
+    "helpVisible": true,
+    "consoleErrors": []
+  },
+  "bad-input-garbage": {
+    "errText": "Paste a docker compose file — the part with image: lines",
+    "ariaInvalid": "true",
+    "helpVisible": true,
+    "consoleErrors": []
+  },
+  "enter-submit-and-single-service": {
+    "summary": "Checked 1 service — 1 with reports",
+    "consoleErrors": []
+  },
+  "focus-visible": {
+    "tag": "BODY",
+    "id": "",
+    "text": "Stackcheck\n\nSee what actually ",
+    "outline": null,
+    "boxShadow": null,
+    "borderColor": "rgb(28, 26, 21)"
+  },
+  "back-button-state": {
+    "url": "about:blank",
+    "bodyTextLen": 0,
+    "bodyTextStart": ""
+  }
+}

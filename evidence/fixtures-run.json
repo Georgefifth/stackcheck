@@ -1,0 +1,413 @@
+{
+  "tested_at": "2026-12-02T15:17:59.494Z",
+  "url": "http://localhost:5173",
+  "records": [
+    {
+      "case": 1,
+      "title": "Immich official release compose (env-template and digest tags)",
+      "checks": [
+        {
+          "name": "summary reads Checked 4 services — 0 with reports",
+          "ok": true
+        },
+        {
+          "name": "immich-server: env-template tag is not an exact version, nothing claimed",
+          "ok": true
+        },
+        {
+          "name": "immich-machine-learning: same honest message",
+          "ok": true
+        },
+        {
+          "name": "redis (digest pin): no saved data, nothing invented",
+          "ok": true
+        },
+        {
+          "name": "database (digest pin): no saved data, nothing invented",
+          "ok": true
+        },
+        {
+          "name": "no quotes, no findings rendered",
+          "ok": true
+        },
+        {
+          "name": "drop counter 0",
+          "ok": true
+        }
+      ],
+      "facts": {
+        "isReport": true,
+        "summary": "Checked 4 services — 0 with reports",
+        "error": "",
+        "drop": "Claims dropped by the quote check: 0",
+        "emptyNote": "Nothing reported for these versionsResults come from saved data fetched 2026-12-02.",
+        "boxValue": "",
+        "cards": 4,
+        "cardMessages": {
+          "immich-server": "No exact version pinned — use an exact tag like 1.2.3 after the image name to check reports",
+          "immich-machine-learning": "No exact version pinned — use an exact tag like 1.2.3 after the image name to check reports",
+          "redis": "No saved reports for this service yet",
+          "database": "No saved reports for this service yet"
+        },
+        "findingCards": 0,
+        "quotes": 0,
+        "immichCount": "",
+        "immichQuotes": 0,
+        "immichVerified": 0,
+        "immichRepin": ""
+      },
+      "pass": true
+    },
+    {
+      "case": 2,
+      "title": "Paperless-ngx official postgres compose (rolling :latest tag)",
+      "checks": [
+        {
+          "name": "summary reads Checked 3 services — 0 with reports",
+          "ok": true
+        },
+        {
+          "name": "webserver :latest is not an exact version, no finding claimed",
+          "ok": true
+        },
+        {
+          "name": "broker: no saved data",
+          "ok": true
+        },
+        {
+          "name": "db: no saved data",
+          "ok": true
+        },
+        {
+          "name": "no quotes rendered",
+          "ok": true
+        }
+      ],
+      "facts": {
+        "isReport": true,
+        "summary": "Checked 3 services — 0 with reports",
+        "error": "",
+        "drop": "Claims dropped by the quote check: 0",
+        "emptyNote": "Nothing reported for these versionsResults come from saved data fetched 2026-12-02.",
+        "boxValue": "",
+        "cards": 3,
+        "cardMessages": {
+          "broker": "No saved reports for this service yet",
+          "db": "No saved reports for this service yet",
+          "webserver": "No exact version pinned — use an exact tag like 1.2.3 after the image name to check reports"
+        },
+        "findingCards": 0,
+        "quotes": 0
+      },
+      "pass": true
+    },
+    {
+      "case": 3,
+      "title": "Open WebUI official compose (env-template tags)",
+      "checks": [
+        {
+          "name": "summary reads Checked 2 services — 0 with reports",
+          "ok": true
+        },
+        {
+          "name": "ollama env-template tag: not an exact version",
+          "ok": true
+        },
+        {
+          "name": "open-webui env-template tag: not an exact version",
+          "ok": true
+        },
+        {
+          "name": "no quotes rendered",
+          "ok": true
+        }
+      ],
+      "facts": {
+        "isReport": true,
+        "summary": "Checked 2 services — 0 with reports",
+        "error": "",
+        "drop": "Claims dropped by the quote check: 0",
+        "emptyNote": "Nothing reported for these versionsResults come from saved data fetched 2026-12-02.",
+        "boxValue": "",
+        "cards": 2,
+        "cardMessages": {
+          "ollama": "No exact version pinned — use an exact tag like 1.2.3 after the image name to check reports",
+          "open-webui": "No exact version pinned — use an exact tag like 1.2.3 after the image name to check reports"
+        },
+        "findingCards": 0,
+        "quotes": 0
+      },
+      "pass": true
+    },
+    {
+      "case": 4,
+      "title": "Grafana official docs compose (untagged image)",
+      "checks": [
+        {
+          "name": "one card only (the volumes block is not a service)",
+          "ok": true
+        },
+        {
+          "name": "summary reads Checked 1 service — 0 with reports",
+          "ok": true
+        },
+        {
+          "name": "untagged grafana: not an exact version",
+          "ok": true
+        }
+      ],
+      "facts": {
+        "isReport": true,
+        "summary": "Checked 1 service — 0 with reports",
+        "error": "",
+        "drop": "Claims dropped by the quote check: 0",
+        "emptyNote": "Nothing reported for these versionsResults come from saved data fetched 2026-12-02.",
+        "boxValue": "",
+        "cards": 1,
+        "cardMessages": {
+          "grafana": "No exact version pinned — use an exact tag like 1.2.3 after the image name to check reports"
+        },
+        "findingCards": 0,
+        "quotes": 0
+      },
+      "pass": true
+    },
+    {
+      "case": 5,
+      "title": "Immich official compose with its documented release pin (v3.2.0)",
+      "checks": [
+        {
+          "name": "summary reads Checked 4 services — 1 with reports",
+          "ok": true
+        },
+        {
+          "name": "immich-server shows the version-matched report (1 user reported)",
+          "ok": true
+        },
+        {
+          "name": "the verbatim quote renders with its word-for-word line",
+          "ok": true
+        },
+        {
+          "name": "re-pin names the pasted tag v3.2.0",
+          "ok": true
+        },
+        {
+          "name": "re-pin never names the fixture store's example pin v3.1.0",
+          "ok": true
+        },
+        {
+          "name": "other three cards honestly report no saved data",
+          "ok": true
+        }
+      ],
+      "facts": {
+        "isReport": true,
+        "summary": "Checked 4 services — 1 with reports",
+        "error": "",
+        "drop": "Claims dropped by the quote check: 0",
+        "emptyNote": "",
+        "boxValue": "",
+        "cards": 4,
+        "cardMessages": {
+          "immich-server": "",
+          "immich-machine-learning": "No saved reports for this service yet",
+          "redis": "No saved reports for this service yet",
+          "database": "No saved reports for this service yet"
+        },
+        "findingCards": 1,
+        "quotes": 1,
+        "immichCount": "1 user reported",
+        "immichQuotes": 1,
+        "immichVerified": 1,
+        "immichRepin": "set the version back to ghcr.io/immich-app/immich-server:v3.2.0 before upgrading to v3.4.0."
+      },
+      "pass": true
+    },
+    {
+      "case": 6,
+      "title": "empty input (negative)",
+      "checks": [
+        {
+          "name": "plain message shown",
+          "ok": true
+        },
+        {
+          "name": "no report rendered",
+          "ok": true
+        }
+      ],
+      "facts": {
+        "isReport": false,
+        "summary": "",
+        "error": "Paste a docker compose file — the part with image: lines",
+        "drop": "",
+        "emptyNote": "",
+        "boxValue": "",
+        "cards": 0,
+        "cardMessages": {},
+        "findingCards": 0,
+        "quotes": 0
+      },
+      "pass": true
+    },
+    {
+      "case": 7,
+      "title": "prose, not a compose file (negative)",
+      "checks": [
+        {
+          "name": "plain message shown",
+          "ok": true
+        },
+        {
+          "name": "typed text stays in the box",
+          "ok": true
+        }
+      ],
+      "facts": {
+        "isReport": false,
+        "summary": "",
+        "error": "Paste a docker compose file — the part with image: lines",
+        "drop": "",
+        "emptyNote": "",
+        "boxValue": "just some notes about my rack, no services here at all",
+        "cards": 0,
+        "cardMessages": {},
+        "findingCards": 0,
+        "quotes": 0
+      },
+      "pass": true
+    },
+    {
+      "case": 8,
+      "title": "YAML with services but no image lines (negative)",
+      "checks": [
+        {
+          "name": "plain message shown",
+          "ok": true
+        },
+        {
+          "name": "typed text stays in the box",
+          "ok": true
+        }
+      ],
+      "facts": {
+        "isReport": false,
+        "summary": "",
+        "error": "Paste a docker compose file — the part with image: lines",
+        "drop": "",
+        "emptyNote": "",
+        "boxValue": "services:\n  web:\n    build: .\n",
+        "cards": 0,
+        "cardMessages": {},
+        "findingCards": 0,
+        "quotes": 0
+      },
+      "pass": true
+    },
+    {
+      "case": 9,
+      "title": "exact pins with no saved data (edge)",
+      "checks": [
+        {
+          "name": "summary reads Checked 2 services — 0 with reports",
+          "ok": true
+        },
+        {
+          "name": "both cards say no saved reports",
+          "ok": true
+        },
+        {
+          "name": "Nothing reported for these versions with the saved-data note",
+          "ok": true
+        },
+        {
+          "name": "no invented findings",
+          "ok": true
+        }
+      ],
+      "facts": {
+        "isReport": true,
+        "summary": "Checked 2 services — 0 with reports",
+        "error": "",
+        "drop": "Claims dropped by the quote check: 0",
+        "emptyNote": "Nothing reported for these versionsResults come from saved data fetched 2026-12-02.",
+        "boxValue": "",
+        "cards": 2,
+        "cardMessages": {
+          "nginx": "No saved reports for this service yet",
+          "redis": "No saved reports for this service yet"
+        },
+        "findingCards": 0,
+        "quotes": 0
+      },
+      "pass": true
+    },
+    {
+      "case": 10,
+      "title": "messy but valid YAML: quotes, comment, env tag, digest, major-only (edge)",
+      "checks": [
+        {
+          "name": "summary reads Checked 5 services — 2 with reports",
+          "ok": true
+        },
+        {
+          "name": "media (quoted jellyfin pin) renders the jellyfin report: 2 users reported",
+          "ok": true
+        },
+        {
+          "name": "the Not in the release notes stamp renders",
+          "ok": true
+        },
+        {
+          "name": "media re-pin names jellyfin/jellyfin:12.3",
+          "ok": true
+        },
+        {
+          "name": "vault (digest after tag) renders the vaultwarden report",
+          "ok": true
+        },
+        {
+          "name": "vault re-pin names vaultwarden/server:1.36.0",
+          "ok": true
+        },
+        {
+          "name": "probe (env tag) claims nothing",
+          "ok": true
+        },
+        {
+          "name": "cache and db honestly report no saved data",
+          "ok": true
+        },
+        {
+          "name": "drop counter 0",
+          "ok": true
+        }
+      ],
+      "facts": {
+        "isReport": true,
+        "summary": "Checked 5 services — 2 with reports",
+        "error": "",
+        "drop": "Claims dropped by the quote check: 0",
+        "emptyNote": "",
+        "boxValue": "",
+        "cards": 5,
+        "cardMessages": {
+          "media": "",
+          "vault": "",
+          "cache": "No saved reports for this service yet",
+          "db": "No saved reports for this service yet",
+          "probe": "No exact version pinned — use an exact tag like 1.2.3 after the image name to check reports"
+        },
+        "findingCards": 2,
+        "quotes": 3,
+        "mediaCount": "2 users reported",
+        "mediaStamp": "Not in the release notes",
+        "mediaRepin": "stay on jellyfin/jellyfin:12.3 and back up /config/encoding.xml before upgrading to 12.4",
+        "vaultQuotes": 1,
+        "vaultRepin": "re-pin vaultwarden/server:1.36.0 (current tag) before upgrading"
+      },
+      "pass": true
+    }
+  ]
+}

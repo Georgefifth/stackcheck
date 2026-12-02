@@ -1,0 +1,37 @@
+{
+  "empty-input": {
+    "message": "Paste a docker compose file and see what users reported after each upgrade, with the exact words and the version to go back to.",
+    "stillOnCheckScreen": true,
+    "typedTextKept": true,
+    "consoleErrors": []
+  },
+  "garbage-input": {
+    "message": "Paste a docker compose file and see what users reported after each upgrade, with the exact words and the version to go back to.",
+    "typedTextKept": true,
+    "consoleErrors": []
+  },
+  "huge-input": {
+    "outcome": "report",
+    "ms": 83,
+    "consoleErrors": []
+  },
+  "double-click": {
+    "reportRendered": true,
+    "msToReport": 62,
+    "noDuplicatedCards": true,
+    "consoleErrors": []
+  },
+  "back-button": {
+    "afterBack": "other",
+    "noErrorState": true,
+    "consoleErrors": []
+  },
+  "keyboard-only": {
+    "enterSubmits": false,
+    "focusOutlineStyle": "none",
+    "consoleErrors": []
+  },
+  "time-to-report-ms": {
+    "ms": 86
+  }
+}

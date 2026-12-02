@@ -1,0 +1,12 @@
+{
+  "issuesChecked": 51,
+  "issueByteIdentical": 51,
+  "issueMismatch": [],
+  "commentThreadsChecked": 4,
+  "commentByteIdentical": 4,
+  "commentMismatch": [],
+  "noTokenStatus": 401,
+  "badTokenStatus": 401,
+  "rateLimitStatus": null,
+  "rateLimitNoToken": 401
+}

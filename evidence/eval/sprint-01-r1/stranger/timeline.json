@@ -1,0 +1,45 @@
+{
+  "log": [
+    {
+      "t": "1.0",
+      "step": "landed, networkidle"
+    },
+    {
+      "t": "1.1",
+      "step": "read landing text"
+    },
+    {
+      "t": "1.1",
+      "step": "primary button visible: true"
+    },
+    {
+      "t": "1.1",
+      "step": "primary button bbox: {\"x\":292,\"y\":569.5625,\"width\":280,\"height\":48}"
+    },
+    {
+      "t": "1.1",
+      "step": "clicked 'Check this stack'"
+    },
+    {
+      "t": "4.2",
+      "step": "captured report text after 3s"
+    },
+    {
+      "t": "4.2",
+      "step": "captured fold text"
+    },
+    {
+      "t": "4.2",
+      "step": "read report summary"
+    },
+    {
+      "t": "4.2",
+      "step": "visible controls: Check another stack | Sort by risk | how to recover | issue #18584 on GitHub | issue #18584 on GitHub | comment by @der-eismann | Copy the re-pin step | how to recover | issue title on GitHub | reporter comment | maintainer comment | Copy the re-pin step | Read-only token | Check GitHub now"
+    },
+    {
+      "t": "4.2",
+      "step": "localStorage keys: stackcheck.compose, stackcheck:check:ewcou3, stackcheck.session"
+    }
+  ],
+  "errors": []
+}

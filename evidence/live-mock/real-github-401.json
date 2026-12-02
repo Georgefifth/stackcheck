@@ -1,0 +1,18 @@
+{
+  "tested_at": "2026-12-02T15:18:28.727Z",
+  "method": "app server with the default GITHUB_API_BASE (https://api.github.com), invalid token submitted in a real browser — the 401 is real GitHub's",
+  "app_port": 5182,
+  "run": {
+    "before": {
+      "dataLabel": "cached as of 2026-12-02",
+      "tokenMessage": "",
+      "bodyHasLiveWording": false
+    },
+    "after": {
+      "dataLabel": "cached as of 2026-12-02",
+      "tokenMessage": "GitHub did not accept that token. Showing saved results instead.",
+      "bodyHasLiveWording": false
+    }
+  },
+  "pass": true
+}

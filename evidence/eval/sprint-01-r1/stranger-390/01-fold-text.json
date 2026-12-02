@@ -1,0 +1,20 @@
+[
+  "",
+  "",
+  "",
+  "Checked 5 services — 2 with reports",
+  "",
+  "",
+  "",
+  "",
+  "jellyfin",
+  "jellyfin/jellyfin:12.3",
+  "confirmed report",
+  "2 users reported",
+  "",
+  "",
+  "Not in the release notes",
+  "What the v12.4 release notes say (63 words)",
+  "# :rocket: Jellyfin Server 12.4\n\nWe are pleased to announce the latest stable release of Jellyfin, version 12.4! This minor release brings several bugfixes to improve your Jellyfin experience. As alwa",
+  "After upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, `/config/encoding.xml` was rewritten with `<HardwareAccelerationType>none</HardwareAccelerationType>` although NVIDIA NVENC"
+]

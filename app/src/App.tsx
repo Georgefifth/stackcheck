@@ -1,7 +1,8 @@
 import { FormEvent, KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowUpDown, RefreshCw } from "lucide-react";
+import { ArrowLeft, ArrowUpDown, RefreshCw, RotateCcw } from "lucide-react";
 import { EXAMPLE_COMPOSE } from "./example";
 import { checkStack, readClientCache, writeClientCache } from "./api";
+import { clearSession, readSession, writeSession } from "./session";
 import type { CheckResult } from "./types";
 import { ServiceCard, riskRank } from "./report/ReportCard";
 
@@ -20,7 +21,22 @@ function serviceNames(compose: string): string[] {
 }
 
 function Brand() {
-  return <p className="brand">Stackcheck</p>;
+  return (
+    <p className="brand">
+      <svg className="brand-mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <rect x="0" y="0" width="24" height="24" rx="5" fill="var(--accent-primary)" />
+        <path
+          d="M6.5 12.5 L10.5 16.5 L17.5 7.5"
+          fill="none"
+          stroke="var(--accent-primary-ink)"
+          strokeWidth="2.8"
+          strokeLinecap="square"
+          strokeLinejoin="miter"
+        />
+      </svg>
+      Stackcheck
+    </p>
+  );
 }
 
 function ReportScreen({
@@ -167,14 +183,23 @@ function CheckScreen({
   setCompose,
   badInput,
   onCheck,
+  onResetExample,
 }: {
   compose: string;
   setCompose: (value: string) => void;
   badInput: string;
   onCheck: () => void;
+  onResetExample: () => void;
 }) {
   const formRef = useRef<HTMLFormElement>(null);
+  const [boxOverflowing, setBoxOverflowing] = useState(false);
   const example = compose === EXAMPLE_COMPOSE;
+
+  function measureBox(el: HTMLTextAreaElement | null) {
+    if (!el) return;
+    const overflowing = el.scrollHeight > el.clientHeight + 1;
+    setBoxOverflowing((current) => (current === overflowing ? current : overflowing));
+  }
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -201,11 +226,19 @@ function CheckScreen({
         <form ref={formRef} onSubmit={submit} noValidate>
           <div className="field-head">
             <label htmlFor="compose">Docker compose file</label>
-            {example ? <span className="example-badge">Example</span> : null}
+            {example ? (
+              <span className="example-badge">Example</span>
+            ) : (
+              <button type="button" className="secondary-button reset-button" onClick={onResetExample}>
+                <RotateCcw size={16} aria-hidden="true" />
+                Reset to Example
+              </button>
+            )}
           </div>
           <textarea
             id="compose"
             name="compose"
+            ref={measureBox}
             value={compose}
             onChange={(event) => setCompose(event.target.value)}
             onKeyDown={keyDown}
@@ -213,6 +246,9 @@ function CheckScreen({
             aria-describedby={badInput ? "compose-help compose-error" : "compose-help"}
             aria-invalid={badInput ? true : undefined}
           />
+          {boxOverflowing ? (
+            <p className="scroll-cue">More lines below — scroll inside the box.</p>
+          ) : null}
           <p className="helper" id="compose-help">
             The exact version your stack installs comes from each image line.
             <span className="kbd-hint"> Enter checks, Shift+Enter adds a line.</span> No account or token needed.
@@ -233,15 +269,20 @@ function CheckScreen({
 }
 
 export default function App() {
+  // A completed check within its TTL restores straight into the report — no
+  // flash of the check screen and no new check run. Expired or absent, the
+  // draft compose (its own key, no TTL) still restores.
+  const restored = useMemo(() => readSession(), []);
   const [compose, setCompose] = useState(() => {
+    if (restored) return restored.compose;
     try {
       return window.localStorage.getItem("stackcheck.compose") || EXAMPLE_COMPOSE;
     } catch {
       return EXAMPLE_COMPOSE;
     }
   });
-  const [phase, setPhase] = useState<Phase>("check");
-  const [result, setResult] = useState<CheckResult | null>(null);
+  const [phase, setPhase] = useState<Phase>(() => (restored ? "report" : "check"));
+  const [result, setResult] = useState<CheckResult | null>(() => restored?.result ?? null);
   const [badInput, setBadInput] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [progressIndex, setProgressIndex] = useState(0);
@@ -285,6 +326,7 @@ export default function App() {
         return;
       }
       if (!cached) writeClientCache(text, data);
+      writeSession(text, data);
       setResult(data);
       setPhase("report");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -301,6 +343,7 @@ export default function App() {
       if (data.error) return "The live check did not finish. The saved results are still shown.";
       setResult(data);
       if (data.token_error) return data.token_error;
+      writeSession(compose, data);
       if (data.live_label) return `${data.live_label}.`;
       return "The live check finished.";
     } catch {
@@ -308,6 +351,15 @@ export default function App() {
     } finally {
       setLiveBusy(false);
     }
+  }
+
+  function resetToExample() {
+    clearSession();
+    setCompose(EXAMPLE_COMPOSE);
+    setResult(null);
+    setBadInput("");
+    setErrorMessage("");
+    setPhase("check");
   }
 
   if (phase === "report" && result) {
@@ -356,6 +408,7 @@ export default function App() {
       setCompose={setCompose}
       badInput={badInput}
       onCheck={() => void runCheck(compose)}
+      onResetExample={resetToExample}
     />
   );
 }

@@ -1,0 +1,89 @@
+{
+  "tested_at": "2026-12-02T15:18:21.787Z",
+  "method": "loopback GitHub-compatible mock (app/scripts/mock-github.mjs, default mode) serving only real captured payloads from evidence/fixtures-raw/; valid token relabel verified end to end in a real browser. NOT tested against real GitHub with a valid token — no credentials in this environment.",
+  "app_port": 5180,
+  "mock_port": 4199,
+  "mock_fidelity": {
+    "no_token_status": 401,
+    "bad_token_status": 401,
+    "issues_identical": true,
+    "comments_identical": true,
+    "checked": 55
+  },
+  "live_run": {
+    "before": {
+      "dataLabel": "cached as of 2026-12-02",
+      "dropCounter": "Claims dropped by the quote check: 0",
+      "emptyNote": "",
+      "bodyHasCachedWording": true,
+      "bodyHasLiveWording": false,
+      "cards": [
+        {
+          "service": "jellyfin",
+          "quotes": 2,
+          "message": ""
+        },
+        {
+          "service": "gitea",
+          "quotes": 1,
+          "message": ""
+        },
+        {
+          "service": "nginx",
+          "quotes": 0,
+          "message": "No saved reports for this service yet"
+        },
+        {
+          "service": "redis",
+          "quotes": 0,
+          "message": "No saved reports for this service yet"
+        },
+        {
+          "service": "postgres",
+          "quotes": 0,
+          "message": "No saved reports for this service yet"
+        }
+      ]
+    },
+    "after": {
+      "dataLabel": "live, checked 15:18 UTC",
+      "dropCounter": "Claims dropped by the quote check: 0",
+      "emptyNote": "",
+      "bodyHasCachedWording": false,
+      "bodyHasLiveWording": true,
+      "cards": [
+        {
+          "service": "jellyfin",
+          "quotes": 2,
+          "message": ""
+        },
+        {
+          "service": "gitea",
+          "quotes": 1,
+          "message": ""
+        },
+        {
+          "service": "nginx",
+          "quotes": 0,
+          "message": "No saved reports for this service yet"
+        },
+        {
+          "service": "redis",
+          "quotes": 0,
+          "message": "No saved reports for this service yet"
+        },
+        {
+          "service": "postgres",
+          "quotes": 0,
+          "message": "No saved reports for this service yet"
+        }
+      ]
+    }
+  },
+  "pass": true,
+  "empty_state": {
+    "emptyNote": "Results are live, checked 15:18 UTC.",
+    "dataLabel": "live, checked 15:18 UTC",
+    "bodyHasCachedWording": false
+  }
+}

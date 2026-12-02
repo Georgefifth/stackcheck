@@ -1,0 +1,56 @@
+{
+  "edge4-390": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "horizontalOverflow": false,
+    "pill": {
+      "top": 703.515625,
+      "bottom": 751.515625,
+      "width": 324,
+      "height": 48,
+      "fullWidth": false,
+      "min44": true,
+      "fontSize": "16px"
+    },
+    "textarea": {
+      "width": 324,
+      "fontSize": "14px",
+      "height": 268,
+      "scrollHeight": 268
+    },
+    "ledeFontSize": "16px",
+    "h1FontSize": "29.25px",
+    "bodyMinFont": 12,
+    "composeLabelFont": "14px",
+    "helperFont": "14px",
+    "controls": [
+      {
+        "text": "Check this stack",
+        "w": 324,
+        "h": 48,
+        "font": "16px"
+      }
+    ],
+    "resetControlAt390": {
+      "w": 164,
+      "h": 44,
+      "font": "14px"
+    },
+    "consoleErrors": []
+  },
+  "check4-brandmark": {
+    "checkScreenMark": "<svg class=\"brand-mark\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"0\" y=\"0\" width=\"24\" height=\"24\" rx=\"5\" fill=\"var(--accent-primary)\"></rect><path d=\"M6.5 12.5 L10.5 16.5 L17.5 7.5\" fill=\"none\" stroke=\"var(--accent-primary-ink)\" stroke-width=\"2.8\" stroke-linecap=\"square\" stroke-linejoin=\"miter\"></path></svg>",
+    "reportMark": "<svg class=\"brand-mark\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"0\" y=\"0\" width=\"24\" height=\"24\" rx=\"5\" fill=\"var(--accent-primary)\"></rect><path d=\"M6.5 12.5 L10.5 16.5 L17.5 7.5\" fill=\"none\" stroke=\"var(--accent-primary-ink)\" stroke-width=\"2.8\" stroke-linecap=\"square\" stroke-linejoin=\"miter\"></path></svg>",
+    "sameMarkOnBothScreens": true,
+    "markBox": {
+      "w": 24,
+      "h": 24,
+      "renderedAt24": true
+    },
+    "isFlatGeometricSvg": true
+  },
+  "design-390-report": {
+    "horizontalOverflow": false,
+    "scrollWidth": 390
+  }
+}

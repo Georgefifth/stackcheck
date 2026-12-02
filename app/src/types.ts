@@ -56,6 +56,7 @@ export interface Report {
   classification: "finding" | "dispute" | "weak";
   verdict: Verdict;
   re_pin: string | null;
+  pin_image?: string | null;
   release_notes: ReleaseNotes | null;
   live_verified?: boolean;
 }

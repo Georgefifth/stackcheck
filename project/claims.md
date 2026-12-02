@@ -7,13 +7,17 @@ Every public claim (README, Devpost, video, UI) must trace to evidence here. `py
 | Release notes under-report breaking changes; the real reports live in issues (two verified omissions: Jellyfin v12.4's 63-word notes, Immich v3.4.0's 1,909-word notes) | evidence/recall-check.md | file |
 | The Jellyfin v12.4 card reads "2 users reported hardware acceleration silently reset", counted per the rule below | evidence/fixtures-raw/jellyfin-18584-comments.json | file |
 | Every rendered quote appears word for word in its linked source under the matching rule below | evidence/recall-check.md | file |
-| The quote-or-drop gate rejects a seeded corrupted quote | npm run test -- --run gate | cmd |
+| The quote-or-drop gate rejects a seeded corrupted quote | cd app && npm run test -- --run gate | cmd |
 | Uncurated recall: 24 of 50 issue candidates tied breakage to an upgrade on the initial read (48%), 3 maintainer-rejected, 21 survived maintainer scrutiny (42%) across 5 uncurated services (one broad query) | evidence/recall-check.md | file |
 | Maintainer disputes and rejections are shown, never hidden (Gitea #37390 dispute, paperless-ngx #14795 maintainer rejection) | evidence/fixtures-raw/gitea-37390-comments.json | file |
 | The instant demo works with no account, no token and no key, on the labelled example stack | evidence/example-stack.yml | file |
 | The representative product-use case is reproducible from a committed input and expected list | evidence/representative-stack.yml | file |
 | GitHub's unauthenticated REST limit is 60 requests per hour, so the judged path never calls GitHub | https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api | url |
 | Issue-mining prior art is credited openly (UpgradeRiskAnalyzer, augur, landmines, palier); this build is the compose-native, zero-install, quote-or-drop packaging | evaluation/idea-cross-check.md | file |
+| Live re-check re-labels every result "live, checked <time>" — verified end to end in a real browser against a loopback GitHub-compatible server serving real captured payloads | evidence/live-mock/live-relabel.json | file |
+| The invalid-token path fails against real GitHub's 401 with a plain message and keeps the cached labels | evidence/live-mock/real-github-401.json | file |
+| On live re-check the quote-or-drop gate drops and counts a claim whose source text changed | evidence/live-mock/altered-comment.json | file |
+| A completed check survives F5 (report and compose restored within a 30-minute TTL) and "Reset to Example" clears it | evidence/sprint-01/persistence.json | file |
 
 ## Definitions (rules the on-screen quotes and numbers must follow)
 
@@ -28,4 +32,5 @@ Every public claim (README, Devpost, video, UI) must trace to evidence here. `py
 ## Status notes (kept current)
 
 - Verified 2026-12-02: the two release-note omissions, the recall counts, the dispute and rejection fixtures, the rate-limit figure (re-fetched by the round-4 cross-check and the contract review).
+- Verified 2026-12-02 (sprint-01): the F5 session restore and Reset to Example (evidence/sprint-01/persistence.json); the live relabel against the loopback GitHub-compatible mock and the real-GitHub 401 invalid-token path (evidence/live-mock/). The live relabel was NOT tested against real GitHub with a valid token — no credentials exist in this environment; the READMEs state this split exactly.
 - To be shown at slice evaluation: the quote-or-drop gate behavior on the seeded corrupted quote, the zero-call judged path, and the on-screen counts equal to the cards shown.

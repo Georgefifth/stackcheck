@@ -1,10 +1,8 @@
 {
   "stage": 3,
   "title": "Vertical slice",
-  "exit": 10,
-  "at": "2026-12-02T14:23:52+00:00",
+  "exit": 0,
+  "at": "2026-12-02T14:43:30+00:00",
   "failed": [],
-  "human": [
-    "Open the live URL yourself. If you would not show it to a friend, say what is wrong. Otherwise set `human_approved_slice: yes` in STATE.md."
-  ]
+  "human": []
 }

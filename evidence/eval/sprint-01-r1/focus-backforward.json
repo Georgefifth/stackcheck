@@ -1,0 +1,15 @@
+{
+  "tab-focus-on-pill": {
+    "tag": "BUTTON",
+    "text": "Check this stack",
+    "outline": "2px rgb(25, 23, 19)",
+    "boxShadow": null,
+    "borderColor": "rgb(25, 23, 19)"
+  },
+  "back-then-forward": {
+    "url": "http://localhost:5173/",
+    "reportRestoredAfterForward": true,
+    "composeInBoxAfterForward": false,
+    "consoleErrors": []
+  }
+}

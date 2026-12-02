@@ -1,0 +1,10 @@
+{
+  "landingRendered": true,
+  "boxHadExample": false,
+  "checkCompletedWithStorageBlocked": true,
+  "noConsoleErrors": true,
+  "consoleErrors": [],
+  "boxAfterBack": "services:\n  jellyfin:\n    image: jellyfin/jellyfin:12.3\n  nginx:\n    image: nginx:1.27\n",
+  "resetControlVisible": true,
+  "resetToExampleWorked": true
+}

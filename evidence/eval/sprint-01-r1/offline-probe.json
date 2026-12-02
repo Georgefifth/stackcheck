@@ -1,0 +1,9 @@
+{
+  "errorText": "The check could not finish. The server may be offline. Try again.",
+  "rawStackTraceShown": false,
+  "retryWorked": true,
+  "composeKept": false,
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ]
+}

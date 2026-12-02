@@ -1,0 +1,77 @@
+{
+  "tested_at": "2026-12-02T15:18:26.350Z",
+  "method": "same loopback mock started with --alter-comment (the one sanctioned deviation: one captured comment body altered), valid token, live re-check in a real browser",
+  "app_port": 5181,
+  "mock_port": 4200,
+  "run": {
+    "before": {
+      "dataLabel": "cached as of 2026-12-02",
+      "dropCounter": "Claims dropped by the quote check: 0",
+      "emptyNote": "",
+      "bodyHasCachedWording": true,
+      "bodyHasLiveWording": false,
+      "cards": [
+        {
+          "service": "jellyfin",
+          "quotes": 2,
+          "message": ""
+        },
+        {
+          "service": "gitea",
+          "quotes": 1,
+          "message": ""
+        },
+        {
+          "service": "nginx",
+          "quotes": 0,
+          "message": "No saved reports for this service yet"
+        },
+        {
+          "service": "redis",
+          "quotes": 0,
+          "message": "No saved reports for this service yet"
+        },
+        {
+          "service": "postgres",
+          "quotes": 0,
+          "message": "No saved reports for this service yet"
+        }
+      ]
+    },
+    "after": {
+      "dataLabel": "live, checked 15:18 UTC",
+      "dropCounter": "Claims dropped by the quote check: 1",
+      "emptyNote": "",
+      "bodyHasCachedWording": false,
+      "bodyHasLiveWording": true,
+      "cards": [
+        {
+          "service": "gitea",
+          "quotes": 1,
+          "message": ""
+        },
+        {
+          "service": "jellyfin",
+          "quotes": 0,
+          "message": "Dropped by the live quote check — the issue text changed since the saved data."
+        },
+        {
+          "service": "nginx",
+          "quotes": 0,
+          "message": "No saved reports for this service yet"
+        },
+        {
+          "service": "redis",
+          "quotes": 0,
+          "message": "No saved reports for this service yet"
+        },
+        {
+          "service": "postgres",
+          "quotes": 0,
+          "message": "No saved reports for this service yet"
+        }
+      ]
+    }
+  },
+  "pass": true
+}

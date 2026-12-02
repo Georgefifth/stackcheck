@@ -1,0 +1,28 @@
+// Sort toggle: compose order (nginx first) vs risk order (jellyfin first) must visibly differ.
+import { chromium } from "../../scripts/browser/node_modules/playwright/index.mjs";
+import fs from "node:fs";
+const URL = "http://localhost:5173";
+const OUT = "evidence/eval/sprint-01-r1";
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 1366, height: 625 } });
+const page = await ctx.newPage();
+const errors = [];
+page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+page.on("pageerror", (e) => errors.push(String(e)));
+await page.goto(URL, { waitUntil: "networkidle" });
+await page.fill("#compose", "services:\n  nginx:\n    image: nginx:1.27\n  jellyfin:\n    image: jellyfin/jellyfin:12.3\n");
+await page.getByRole("button", { name: /check this stack/i }).click();
+await page.waitForFunction(() => /Checked 2 services/.test(document.body.innerText), null, { timeout: 10000 });
+const order = async () => page.evaluate(() => [...document.querySelectorAll(".card-list > *")].map((c) => c.querySelector("h2, .service-name, strong")?.textContent?.trim() || c.textContent.trim().slice(0, 12)));
+const riskOn = await order();
+await page.screenshot({ path: `${OUT}/sort-risk-on.png` });
+const pressedBefore = await page.getByRole("button", { name: /sort by risk/i }).getAttribute("aria-pressed");
+await page.getByRole("button", { name: /sort by risk/i }).click();
+await page.waitForTimeout(300);
+const riskOff = await order();
+await page.screenshot({ path: `${OUT}/sort-risk-off.png` });
+const pressedAfter = await page.getByRole("button", { name: /sort by risk/i }).getAttribute("aria-pressed");
+const out = { pressedBefore, riskOn, pressedAfter, riskOff, togglingReorders: JSON.stringify(riskOn) !== JSON.stringify(riskOff), errors };
+fs.writeFileSync(`${OUT}/sort-toggle.json`, JSON.stringify(out, null, 2));
+console.log(JSON.stringify(out, null, 2));
+await browser.close();

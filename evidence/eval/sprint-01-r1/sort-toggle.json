@@ -1,0 +1,14 @@
+{
+  "pressedBefore": "true",
+  "riskOn": [
+    "jellyfin",
+    "nginx"
+  ],
+  "pressedAfter": "false",
+  "riskOff": [
+    "nginx",
+    "jellyfin"
+  ],
+  "togglingReorders": true,
+  "errors": []
+}

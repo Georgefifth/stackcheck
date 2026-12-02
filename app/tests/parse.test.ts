@@ -38,6 +38,28 @@ describe("compose parsing", () => {
     expect(parseImage("nginx")).toEqual({ repository: "nginx", tag: null });
   });
 
+  it("treats compose variables, rolling aliases and digests as not exact pins", () => {
+    // ${VAR:-default} contains colons — the tag separator is the first one after
+    // the name, and a variable names no exact version.
+    expect(parseImage("ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-release}")).toEqual({
+      repository: "ghcr.io/immich-app/immich-server",
+      tag: null,
+    });
+    expect(parseImage("ghcr.io/paperless-ngx/paperless-ngx:latest")).toEqual({
+      repository: "ghcr.io/paperless-ngx/paperless-ngx",
+      tag: null,
+    });
+    expect(parseImage("postgres@sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd")).toEqual({
+      repository: "postgres",
+      tag: null,
+    });
+    // A digest after a concrete tag keeps the tag: that is the exact version.
+    expect(parseImage("vaultwarden/server:1.36.0@sha256:0123")).toEqual({
+      repository: "vaultwarden/server",
+      tag: "1.36.0",
+    });
+  });
+
   it("returns the plain bad-input message for empty or non-compose text", () => {
     expect(parseCompose("").error).toBe("Paste a docker compose file — the part with image: lines");
     expect(parseCompose("just some notes, no services").error).toBe(

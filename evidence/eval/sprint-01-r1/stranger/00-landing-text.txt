@@ -1,0 +1,12 @@
+Stackcheck
+
+See what actually broke when people upgraded each pinned image
+
+Paste a docker compose file and see what users reported after each upgrade, with the exact words and the version to go back to.
+
+Docker compose file
+Example
+
+The exact version your stack installs comes from each image line. Enter checks, Shift+Enter adds a line. No account or token needed. Saved data fetched 2026-12-02.
+
+Check this stack

@@ -1,0 +1,15 @@
+{
+  "errors": [],
+  "f5-restore-pasted-compose": {
+    "labelsIdentical": true,
+    "reportRestored": true,
+    "cachedLabelKept": true,
+    "boxHoldsPastedCompose": true
+  },
+  "savedat-only-expiry": {
+    "landedOnCheckScreen": true,
+    "noReport": true,
+    "recordRemoved": true,
+    "pasteKept": true
+  }
+}

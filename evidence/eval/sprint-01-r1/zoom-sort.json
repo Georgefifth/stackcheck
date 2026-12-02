@@ -1,0 +1,14 @@
+{
+  "zoom200": {
+    "overflowX": false,
+    "scrollWidth": 1366,
+    "clientWidth": 1366,
+    "pillVisible": false
+  },
+  "errors": [],
+  "sortToggle": {
+    "firstBefore": "jellyfinjellyfin/jel",
+    "firstAfter": "jellyfinjellyfin/jel",
+    "firstBack": "jellyfinjellyfin/jel"
+  }
+}

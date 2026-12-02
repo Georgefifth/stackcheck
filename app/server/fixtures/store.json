@@ -56,7 +56,8 @@
           },
           "re_pin": "set the version back to grafana/grafana:13.1.4 before upgrading to 13.3.1.",
           "release_notes": null,
-          "related": []
+          "related": [],
+          "pin_image": "grafana/grafana:13.1.4"
         }
       ],
       "extra_claims": [
@@ -250,7 +251,8 @@
               },
               "note": "VA-API-to-AMF variant, shown as a related report and not counted"
             }
-          ]
+          ],
+          "pin_image": "jellyfin/jellyfin:12.3"
         }
       ],
       "extra_claims": [],
@@ -384,7 +386,8 @@
           },
           "re_pin": "set the version back to ghcr.io/immich-app/immich-server:v3.1.0 before upgrading to v3.4.0.",
           "release_notes": null,
-          "related": []
+          "related": [],
+          "pin_image": "ghcr.io/immich-app/immich-server:v3.1.0"
         }
       ],
       "extra_claims": [],
@@ -513,7 +516,8 @@
           },
           "re_pin": "re-pin vaultwarden/server:1.36.0 (current tag) before upgrading",
           "release_notes": null,
-          "related": []
+          "related": [],
+          "pin_image": "vaultwarden/server:1.36.0"
         }
       ],
       "extra_claims": [],
@@ -661,7 +665,8 @@
           },
           "re_pin": null,
           "release_notes": null,
-          "related": []
+          "related": [],
+          "pin_image": "ghcr.io/paperless-ngx/paperless-ngx:3.3.0"
         },
         {
           "id": "paperless-14795",
@@ -707,7 +712,8 @@
           },
           "re_pin": null,
           "release_notes": null,
-          "related": []
+          "related": [],
+          "pin_image": "ghcr.io/paperless-ngx/paperless-ngx:3.3.0"
         }
       ],
       "extra_claims": [],
@@ -855,7 +861,8 @@
           },
           "re_pin": "set the version back to gitea/gitea:1.25.4 before upgrading to 1.26.0.",
           "release_notes": null,
-          "related": []
+          "related": [],
+          "pin_image": "gitea/gitea:1.25.4"
         }
       ],
       "extra_claims": [],

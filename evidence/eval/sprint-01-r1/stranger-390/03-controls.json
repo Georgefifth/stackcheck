@@ -1,0 +1,72 @@
+[
+  {
+    "tag": "BUTTON",
+    "text": "Check another stack",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "Sort by risk",
+    "visible": true
+  },
+  {
+    "tag": "A",
+    "text": "how to recover",
+    "visible": true
+  },
+  {
+    "tag": "A",
+    "text": "issue #18584 on GitHub",
+    "visible": true
+  },
+  {
+    "tag": "A",
+    "text": "issue #18584 on GitHub",
+    "visible": true
+  },
+  {
+    "tag": "A",
+    "text": "comment by @der-eismann",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "Copy the re-pin step",
+    "visible": true
+  },
+  {
+    "tag": "A",
+    "text": "how to recover",
+    "visible": true
+  },
+  {
+    "tag": "A",
+    "text": "issue title on GitHub",
+    "visible": true
+  },
+  {
+    "tag": "A",
+    "text": "reporter comment",
+    "visible": true
+  },
+  {
+    "tag": "A",
+    "text": "maintainer comment",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "Copy the re-pin step",
+    "visible": true
+  },
+  {
+    "tag": "INPUT",
+    "text": "Read-only token",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "Check GitHub now",
+    "visible": true
+  }
+]

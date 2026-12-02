@@ -17,6 +17,9 @@ export const AS_OF = "2026-12-02";
 export const QUOTE_RULE =
   "Every claim shown here matches a real issue word for word: a quote is kept only if it is a contiguous substring of the stored raw source text after whitespace runs are collapsed to single spaces.";
 export const BAD_INPUT_MESSAGE = "Paste a docker compose file — the part with image: lines";
+export const UNPINNED_MESSAGE =
+  "No exact version pinned — use an exact tag like 1.2.3 after the image name to check reports";
+const ROLLING_TAGS = new Set(["latest", "main", "master", "stable", "edge", "nightly", "develop", "current", "release", "trunk", "test"]);
 
 let cachedStore = null;
 export function loadStore() {
@@ -83,12 +86,24 @@ export function compareVersions(a, b) {
 export function parseImage(image) {
   const text = String(image ?? "").trim();
   if (!text) return { repository: "", tag: null };
-  const lastSlash = text.lastIndexOf("/");
-  const lastColon = text.lastIndexOf(":");
-  if (lastColon > lastSlash) {
-    return { repository: text.slice(0, lastColon), tag: text.slice(lastColon + 1) || null };
+  // A digest is not a version: `name:9@sha256:...` checks `9`, `name@sha256:...`
+  // has no version at all.
+  const at = text.indexOf("@");
+  const withoutDigest = at >= 0 ? text.slice(0, at) : text;
+  const lastSlash = withoutDigest.lastIndexOf("/");
+  // The tag separator is the first ":" after the name — NOT the last ":" in the
+  // string: a compose variable like ${IMMICH_VERSION:-release} contains colons.
+  const separator = withoutDigest.indexOf(":", lastSlash + 1);
+  let repository = withoutDigest;
+  let tag = null;
+  if (separator >= 0) {
+    repository = withoutDigest.slice(0, separator);
+    tag = withoutDigest.slice(separator + 1) || null;
   }
-  return { repository: text, tag: null };
+  // Only concrete tags can be version-matched: a rolling alias or a compose
+  // variable (`${IMMICH_VERSION:-release}`) names no exact version to check.
+  if (tag && (tag.includes("$") || ROLLING_TAGS.has(tag.toLowerCase()))) tag = null;
+  return { repository, tag };
 }
 
 export function parseCompose(text) {
@@ -235,7 +250,7 @@ function buildCard(store, pin) {
   };
   if (!pin.tag) {
     card.status = "unpinned";
-    card.message = "No exact version pinned — add a tag after the image name to check reports";
+    card.message = UNPINNED_MESSAGE;
     card.drop_count = 0;
     return card;
   }
@@ -255,6 +270,11 @@ function buildCard(store, pin) {
     dropped += gate.dropped;
     if (!gate.accepted) continue;
     const shaped = publicReport(report, gate.related);
+    // The re-pin step must name the tag the user actually has pinned — their
+    // compose is the truth, not the fixture store's own example pin.
+    if (shaped.re_pin && report.pin_image && report.pin_image !== `${pin.repository}:${pin.tag}`) {
+      shaped.re_pin = shaped.re_pin.split(report.pin_image).join(`${pin.repository}:${pin.tag}`);
+    }
     if (shaped.classification === "weak") weak.push(shaped);
     else confirmed.push(shaped);
   }
