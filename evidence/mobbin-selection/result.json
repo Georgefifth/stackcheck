@@ -1,0 +1,131 @@
+{
+  "status": "ok",
+  "exit": 0,
+  "winner": "ref2",
+  "winner_source": "design/references/cand-2.png",
+  "basis": "consensus",
+  "borrowed_detail": {
+    "from": "ref3",
+    "source": "design/references/cand-3.png",
+    "detail": "The Severity column header's sort toggle (↑↓ affordance) that re-orders the finding rows by risk, so a homelabber can put the 'not in the release notes' services at the top of the stack list."
+  },
+  "candidates": {
+    "ref1": "design/references/cand-1.png",
+    "ref2": "design/references/cand-2.png",
+    "ref3": "design/references/cand-3.png"
+  },
+  "votes": [
+    {
+      "model": "vultr/mimo-v2.6-pro",
+      "per_candidate": {
+        "ref1": {
+          "usable_strengths": [
+            "Severity-grouped collapsible row blocks ('High severity' / 'Low severity' chip headers with chevron expand/collapse) let a burned homelabber triage a long list in one pass before reading detail.",
+            "Consistent result rows: leading repo/service glyph, bold primary label, quiet metadata sub-line ('Breach' type), and two aligned metadata columns — a scannable density that suits 12 pinned tags at once.",
+            "Top-of-results state banner ('Your ID is exposed', red-tinted, icon + headline + one explanatory sentence) models a strong global 'this stack has undisclosed breakage' summary state above the rows.",
+            "Chips are state-bearing (red high / grey low), so severity is legible without reading row copy."
+          ],
+          "weaknesses_for_this_task": [
+            "Three-pane chrome (global nav + 'IDs' object column + results) is heavy for a one-paste, no-account advisory tool; the middle card column maps to nothing in STACKCHECK.",
+            "Rows are flat with two date columns ('Date of scan', 'Date of breach') — no shown expanded state for verbatim quotes, dispute flags or re-pin steps, which are the entire product value.",
+            "Severity grouping is coarse: only two levels shown, no per-service counts ('N users reported') or 'not in the release notes' per-row flag.",
+            "Results read as passive scan output with no per-row guidance affordance (nothing like a re-pin/rollback step next to the finding)."
+          ]
+        },
+        "ref2": {
+          "usable_strengths": [
+            "Expandable finding row with rich inline detail: severity chip, bold rule-style identifier (NO_RLS_POLICIES_CONFIGURED), a provenance badge ('LLM Database Check'), a multi-sentence evidence body, and a per-finding action ('Ignore Issue') — a direct container for one card per service with quote-or-drop-gated claims.",
+            "Filter chips ('1 Warning | All') with a one-line meaning note beside them — cheap state control over which of the 12 services are shown.",
+            "Freshness/status header: 'Security Scan · Up-to-date' badge + 'Last scan: less than a minute ago' + primary action button — exactly the labeled-cache-date / optional-token-live state STACKCHECK must show honestly.",
+            "Level | Issue table header with a right-side external-link affordance on the row, giving each finding a path to its source (GitHub issue links).",
+            "Disabled-state honesty: 'Requires a current scan — update scan first' with a greyed action teaches what is and isn't available without a token."
+          ],
+          "weaknesses_for_this_task": [
+            "Left chat composer and 'Ask Lovable to analyze or fix this finding' input imply agent-driven execution — out of scope for advisory-only, no-write STACKCHECK, and dead weight in the skeleton.",
+            "'Try to Fix All (Free)' implies automated remediation; STACKCHECK may only print re-pin/rollback steps, so this action slot needs to be re-purposed as guidance, not fix.",
+            "Two-column table (Level | Issue) is too sparse for 12 pinned tags: no visible columns for service, current tag, target tag or 'N users reported' count.",
+            "Evidence body is a single explanatory paragraph; multi-quote evidence (several verbatim quotes with links and maintainer verdict/dispute) needs a structure the shown state doesn't provide.",
+            "Left summary panel (star ratings, current-vs-potential scores) is a scoring metaphor that would misread as a safety score — dangerous for a trust product."
+          ]
+        },
+        "ref3": {
+          "usable_strengths": [
+            "Hero triage headline with live count ('You have 14 outstanding issues') plus supporting line naming the most urgent subset — ideal for '2 of 12 services reported breakage' in the 10-second demo.",
+            "Severity count chips ('3 high · 7 medium · 4 low') as filterable state, giving instant distribution of the stack at a glance.",
+            "Dense sortable issue table (#, Issue, Severity chip, Pages) with severity filter dropdown, text search and refresh — the right tooling for scanning 12 services quickly.",
+            "Prioritized checklist card with checkbox rows (task + one-line benefit + time estimate) is a usable pattern for ordered re-pin/rollback steps."
+          ],
+          "weaknesses_for_this_task": [
+            "Flat non-expanding table rows have no home for verbatim user quotes, source links or dispute flags — the product's core evidence cannot live in these cells.",
+            "'Pages' count column and site-health framing are foreign; STACKCHECK's row unit is service + pinned tag + version, and its count is 'N users reported'.",
+            "Broad analytics/nav chrome (AEO Insights, LLM Analytics, Traffic, Prompts, Opportunities) reads as monitoring and accounts — explicitly out of scope.",
+            "Severity is the only state shown; there is no 'not in the release notes' flag, no maintainer-verdict/dispute state, and no provenance badge proving a claim is quote-backed.",
+            "Checklist items are generic improvement tasks with time estimates, not the concrete 're-pin to v12.3.1 and restore config X' guidance STACKCHECK must print."
+          ]
+        }
+      },
+      "primary_winner": "ref2",
+      "reason": "STACKCHECK's unit of value is one card per service carrying quote-backed claims, and ref2's expandable finding row is the only skeleton that already holds that unit end-to-end: severity chip, structured identifier, a provenance badge ('LLM Database Check') that maps directly onto the LLM classifier's quote-or-drop gate, an evidence body sized for verbatim quotes with source links, and a per-finding action slot for re-pin guidance and dispute state. Its scan-header pattern ('Up-to-date' badge + 'Last scan: …' + primary action) also solves the brief's hardest trust problem — labeling cached fixtures versus optional live token fetch — without inventing new chrome. The 12-service list is served by the same rows collapsed to title level with the 'N users reported' line, and the Level/Issue filter chips handle triage. ref1 and ref3 both offer good triage density but only flat rows, so the verbatim-quote evidence — the whole pitch — has nowhere credible to live.",
+      "optional_borrowed_detail": {
+        "from": "ref3",
+        "detail": "The Severity column header's sort toggle (↑↓ affordance) that re-orders the finding rows by risk, so a homelabber can put the 'not in the release notes' services at the top of the stack list."
+      }
+    },
+    {
+      "model": "vultr/qwen3.8-flash-next",
+      "per_candidate": {
+        "ref1": {
+          "usable_strengths": [
+            "Accordion 'Scan results' rows are a direct analog for per-service finding cards: each row collapses detail behind a chevron and leads with a severity pill, which maps cleanly to 'N users reported' + dispute flag per image card.",
+            "Full-width colored alert banner ('Your ID is exposed') gives a ready-made overall verdict strip for the headline finding (e.g., '2 services have post-upgrade reports').",
+            "Row anatomy of logo + entity name + two right-aligned metadata columns (Date of scan / Date of breach) adapts well to image name + pinned tag + cache date.",
+            "The left 'IDs' add-flow demonstrates a compact way to attach a new monitored object — usable for the paste-compose step."
+          ],
+          "weaknesses_for_this_task": [
+            "Two persistent sidebars (icon nav + IDs column) burn horizontal space on a one-paste, no-account, single-purpose advisory page.",
+            "Each accordion dedicates a full-width header line just to a severity pill, which is heavy vertical cost for a 12-service list.",
+            "No in-row provenance or quote affordance; expansion content is undefined, so the core artifact (verbatim quotes, maintainer verdicts) would have to be invented.",
+            "Red breach-alarm framing and account/dashboard affordances ('My account', 'Add to dashboard') clash with the calm, advisory-only, zero-install scope."
+          ]
+        },
+        "ref2": {
+          "usable_strengths": [
+            "Scan status header card ('Security Scan' + 'Up-to-date' pill + 'Last scan: less than a minute ago' + primary Update CTA) maps 1:1 to the demo-critical affordance: labeled cache date, 'Check this stack' instant CTA, and an optional live-fetch secondary action.",
+            "Expanded finding row shows code (NO_RLS_POLICIES_CONFIGURED) + source badge ('LLM Database Check') + explanation prose + one dismissive action — this is essentially the quote-or-drop card already: machine finding, provenance chip, body content, single guidance action.",
+            "'1 Warning / All' filter tabs give an immediate reported-vs-clean triage state for the services list.",
+            "Neutral, advisory-toned status colors and secondary/primary button hierarchy suit a read-only product better than breach-red framing."
+          ],
+          "weaknesses_for_this_task": [
+            "The skeleton is embedded in an editor shell (tool tab bar + dominant left chat/assistant pane) that is entirely out of scope and visually competes with results.",
+            "Only one issue row is shown, so the layout does not prove it scales to scanning 12 services at a glance.",
+            "'Try to Fix All' and 'Update' CTAs imply mutation; STACKCHECK is advisory-only and must reframe these as paste/token/refresh actions.",
+            "No stack-level overview (counts, summary) above the issue list for fast triage."
+          ]
+        },
+        "ref3": {
+          "usable_strengths": [
+            "Headline ('You have 14 outstanding issues') + severity count chips + donut deliver instant stack-level triage in one screenful — ideal framing for '3 of 12 services have user reports'.",
+            "High-density zebra-striped table with sortable Severity column and inline tag badge ('AEO') adapts well to 12 service rows where the badge becomes the 'not in the release notes' flag and 'N users reported' count.",
+            "Inline 'Search 8 issues…' plus an 'All severities' dropdown provide concrete list-filtering affordances sized for 10+ services.",
+            "Calm neutral admin palette and restrained typography fit an advisory tool's tone."
+          ],
+          "weaknesses_for_this_task": [
+            "Table rows are single-line with no expansion anatomy shown — the product's core artifact (per-service cards revealing verbatim quotes, verdicts, disputes, re-pin steps) is entirely missing from this skeleton.",
+            "The dominant checkbox 'agent will fix these' card implies taking action, directly contradicting the advisory-only out-of-scope rules.",
+            "Heavy app-shell navigation and user footer assume a persistent account-based dashboard, while STACKCHECK is a zero-account one-paste tool.",
+            "Severity (high/med/low) is the wrong evidence model; the brief's signals are report counts, disputes, and quote provenance."
+          ]
+        }
+      },
+      "primary_winner": "ref2",
+      "reason": "Its main-column skeleton — scan status header (state pill + last-scan/cache label + primary re-run CTA) over a filterable list of expandable finding rows — mirrors STACKCHECK's exact loop: paste or preload, see labeled cached scan state, then unfold one card per service whose expanded body already has the right anatomy for the quote-or-drop gate (finding code, source/provenance badge, quote prose, single re-pin action). The other two skeletons force inventing the quote card (ref1, ref3) or carry out-of-scope agent-fix framing (ref3); ref2's out-of-scope chrome (editor tabs, chat pane) is peripheral and removable without bending its grid.",
+      "optional_borrowed_detail": {
+        "from": "ref3",
+        "detail": "Clicking a severity count chip (e.g., '3 high') filters the issues list to that severity and shows the chip in an active/selected state — borrow as count chips ('2 reported / 10 clean') that toggle-list-filter the services."
+      }
+    }
+  ],
+  "primary_png": "/home/yap/Test/Zyrelyx/design/references/mobbin-primary.png",
+  "secondary_png": "/home/yap/Test/Zyrelyx/design/references/mobbin-secondary.png",
+  "selection_md": "/home/yap/Test/Zyrelyx/design/references/mobbin-selection.md"
+}

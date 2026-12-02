@@ -8,19 +8,19 @@
     "README.md"
   ],
   "sponsor_tech": [],
-  "processes_user_input": false,
+  "processes_user_input": true,
   "review_profile": "vultr",
   "idea_selection": "evidence-first",
   "slice_candidates": 2,
-  "quality_commands": [],
+  "quality_commands": ["npm run typecheck"],
   "fix_commands": {
     "js": [],
     "rust": []
   },
-  "app_dir": ".",
+  "app_dir": "app",
   "install": "npm install",
   "build": "npm run build",
-  "test": "",
+  "test": "npm run test -- --run",
   "start": "npm run dev",
   "local_url": "http://localhost:5173",
   "live_url": "",
