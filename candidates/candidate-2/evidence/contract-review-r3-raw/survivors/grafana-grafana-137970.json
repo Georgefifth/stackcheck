@@ -1,0 +1,130 @@
+{
+  "url": "https://api.github.com/repos/grafana/grafana/issues/137970",
+  "repository_url": "https://api.github.com/repos/grafana/grafana",
+  "labels_url": "https://api.github.com/repos/grafana/grafana/issues/137970/labels{/name}",
+  "comments_url": "https://api.github.com/repos/grafana/grafana/issues/137970/comments",
+  "events_url": "https://api.github.com/repos/grafana/grafana/issues/137970/events",
+  "html_url": "https://github.com/grafana/grafana/issues/137970",
+  "id": 6425194377,
+  "node_id": "I_kwDOAOaWjc8AAAABfviviQ",
+  "number": 137970,
+  "title": "13.3.1: collapsed rows in a provisioned classic dashboard expand with all panels stacked in one column (x/w kept, y flattened)",
+  "user": {
+    "login": "gp-quoint",
+    "id": 301394891,
+    "node_id": "U_kgDOEfbryw",
+    "avatar_url": "https://avatars.githubusercontent.com/u/301394891?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/gp-quoint",
+    "html_url": "https://github.com/gp-quoint",
+    "followers_url": "https://api.github.com/users/gp-quoint/followers",
+    "following_url": "https://api.github.com/users/gp-quoint/following{/other_user}",
+    "gists_url": "https://api.github.com/users/gp-quoint/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/gp-quoint/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/gp-quoint/subscriptions",
+    "organizations_url": "https://api.github.com/users/gp-quoint/orgs",
+    "repos_url": "https://api.github.com/users/gp-quoint/repos",
+    "events_url": "https://api.github.com/users/gp-quoint/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/gp-quoint/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 70176318,
+      "node_id": "MDU6TGFiZWw3MDE3NjMxOA==",
+      "url": "https://api.github.com/repos/grafana/grafana/labels/type/bug",
+      "name": "type/bug",
+      "color": "d73a4a",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 2835272226,
+      "node_id": "MDU6TGFiZWwyODM1MjcyMjI2",
+      "url": "https://api.github.com/repos/grafana/grafana/labels/type/regression",
+      "name": "type/regression",
+      "color": "d73a4a",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 4909058360,
+      "node_id": "LA_kwDOAOaWjc8AAAABJJpJOA",
+      "url": "https://api.github.com/repos/grafana/grafana/labels/area/dashboard/rows",
+      "name": "area/dashboard/rows",
+      "color": "BFD4F2",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 7450580076,
+      "node_id": "LA_kwDOAOaWjc8AAAABvBbUbA",
+      "url": "https://api.github.com/repos/grafana/grafana/labels/automated-triage",
+      "name": "automated-triage",
+      "color": "ededed",
+      "default": false,
+      "description": null,
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 3,
+  "created_at": "2026-11-16T15:59:42Z",
+  "updated_at": "2026-11-18T09:16:21Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "NONE",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### What happened\n\nAfter upgrading from 12.4.15 to 13.3.1, expanding a collapsed row on a file-provisioned classic (v1 JSON) dashboard lays all of the row's panels out in a single stack: each panel gets its own vertical band, while x and w are kept. Panels that share a `y` in the JSON (for example five stats at `y=0`) are no longer placed side by side.\n\nObservations on one provisioned dashboard with 9 collapsed rows:\n\n- Broken: rows with 5, 7, 7, 11 and 11 panels, mixed widths (5/4-wide stats, 12-wide, 24-wide charts).\n- Not broken: one row with six 8-wide panels (three stats at `y=0`, three charts at `y=4`) and one row with two panels at the same `y`. The other two-panel rows were not checked.\n- A hard refresh does not change it.\n- The stored JSON is unchanged and correct (provisioned from file, `schemaVersion` 39). Queries and data are fine; only the layout is wrong.\n\nI could not find the trigger. It does not depend on panel order in the `panels` array (a sorted row is also affected) or on the number of distinct `y` values (a row that renders correctly and one that does not both have `y` in `{0, 4}`).\n\n### What you expected\n\nPanels inside the expanded row keep the layout described by their `gridPos`, as in 12.4.\n\n### Reproduction\n\nNot yet reduced to a standalone dashboard; this is the shape of one affected row (titles and queries removed). The row is stored `collapsed: true` with its panels nested, row at `y=27`, children use `y` relative to the row:\n\n```json\n{\n  \"type\": \"row\", \"collapsed\": true, \"title\": \"Storage\",\n  \"gridPos\": {\"h\": 1, \"w\": 24, \"x\": 0, \"y\": 27},\n  \"panels\": [\n    {\"type\": \"stat\",       \"gridPos\": {\"h\": 4, \"w\": 5,  \"x\": 0,  \"y\": 0}},\n    {\"type\": \"stat\",       \"gridPos\": {\"h\": 4, \"w\": 5,  \"x\": 5,  \"y\": 0}},\n    {\"type\": \"stat\",       \"gridPos\": {\"h\": 4, \"w\": 5,  \"x\": 10, \"y\": 0}},\n    {\"type\": \"stat\",       \"gridPos\": {\"h\": 4, \"w\": 5,  \"x\": 15, \"y\": 0}},\n    {\"type\": \"stat\",       \"gridPos\": {\"h\": 4, \"w\": 4,  \"x\": 20, \"y\": 0}},\n    {\"type\": \"timeseries\", \"gridPos\": {\"h\": 6, \"w\": 12, \"x\": 0,  \"y\": 4}},\n    {\"type\": \"timeseries\", \"gridPos\": {\"h\": 6, \"w\": 12, \"x\": 12, \"y\": 4}}\n  ]\n}\n```\n\nExpected: five stats on one line, two charts below. Actual: the stats and charts are stacked, one band each, with x offsets preserved.\n\n### Environment\n\n- Grafana 13.3.1 (`grafana/grafana` Docker image, Linux arm64), upgraded in place from 12.4.15 (unified storage migration ran on first start)\n- Dashboards provisioned from files, classic JSON model\n- Browser: desktop, hard refresh tried\n- Not yet tested: 13.2.6 and 13.3.0 (I am rolling back to 13.2.6 and will update this issue with whether the layout is correct there)\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/grafana/grafana/issues/137970/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/grafana/grafana/issues/137970/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

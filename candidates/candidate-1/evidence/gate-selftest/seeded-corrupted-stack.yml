@@ -1,0 +1,22 @@
+# Seeded corrupted-quote fixture — the quote-or-drop gate's self-test input
+
+# Purpose: contracts/slice.md check 4. Committed 2026-12-02 (contract review round 4, recommendation M10/secondary). This is deliberately corrupted TEST DATA, clearly labelled — not a product claim. The test command `npm run test -- --run gate` loads it and asserts the corrupted quote is REJECTED; the `compose` block pasted into the app must render the real report but never the corrupted claim, with the drop counter reflecting the real gate decision.
+
+# The corruption is exact: `corrupted_quote` below is the real grafana#138872 quote with its middle clause altered ("returns HTTP 500" -> "returns HTTP 404", and the error text changed), so it FAILS the contiguous-substring-after-whitespace-normalization rule against the stored raw body (evidence/fixtures-raw/grafana-search.json, issue #138872). `real_quote` passes it. Both are attributed to the same source so the test isolates the gate, not the matcher's inputs.
+
+compose: |
+  services:
+    grafana:
+      image: grafana/grafana:13.1.4
+
+service: grafana
+report:
+  source: https://github.com/grafana/grafana/issues/138872
+  real_quote: 'After upgrading from 13.1.4 to 13.3.1, every public (shared) dashboard page GET /public-dashboards/:accessToken returns HTTP 500 with the error page "Failed to get settings".'
+  corrupted_quote: 'After upgrading from 13.1.4 to 13.3.1, every public (shared) dashboard page GET /public-dashboards/:accessToken returns HTTP 404 with the error page "Failed to load config".'
+  affected_version: 13.3.1
+
+expected:
+  gate_self_test: the corrupted quote is rejected (quote-or-drop), the real quote passes
+  app_render: the grafana card shows the real quote and never the corrupted claim
+  drop_counter: exactly one drop in each run — the gate self-test run rejects 1 seeded claim and the app paste run drops 1 claim (the seeded corrupted one) while rendering the real report; the counter always equals the number of real gate rejections in that run

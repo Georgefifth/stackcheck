@@ -2,7 +2,7 @@
 
 - hackathon: Zyrelyx
 - url: https://zyrelyx-global-ai-hackathon.devpost.com/
-- stage: 2
+- stage: 3
 - status: in_progress
 - human_confirmed_eligible: yes
 - human_approved_idea: yes
@@ -22,6 +22,8 @@ Which command to run first next session: `python3 scripts/gate.py 2` after the s
 Key files: project/brief.md, project/ideas.md (Recommendation), evaluation/idea-cross-check.md, evidence/recall-check.md, evidence/postmortems/01-idea-differentiation-collapse.md (resolved), project/memory.md.
 
 ## Log
+
+- 2026-12-02 stage 2 COMPLETE: `python3 scripts/gate.py 2` exit 0 (27/27). Contract review took 5 rounds (r1 quote defects → r2 paperless#14747 classification → r3 figure arithmetic → r4 PASS → r5 PASS after M10 + fixture path + claims mirror). Final digest afc59bb6…, contract 9 checks + 16 edge cases, self-test fixture verified (real quote passes / corrupted rejected, stock-YAML parseable). Stage 3 started (slice-comparison, 2 candidates).
 
 - 2026-12-02 stage 2 correction (contract review round 3): the recall figure was double-subtracted and is corrected everywhere to 24/50 initial reads (48%), 3 maintainer-rejected, 21 survived maintainer scrutiny (42%); the earlier "23/50" and "20/50" phrasings in this log are superseded by this line and evidence/recall-check.md.
 

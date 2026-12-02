@@ -1,25 +1,8 @@
 {
   "stage": 2,
   "title": "Spec, design direction and slice contract",
-  "exit": 1,
-  "at": "2026-12-02T11:17:23+00:00",
-  "failed": [
-    {
-      "check": "independent slice contract review approves product value",
-      "detail": "run /hack-review contract slice and resolve any product-value findings in evaluation/contract-review-slice.md"
-    },
-    {
-      "check": "slice review matches the current brief and contract",
-      "detail": "run /hack-review contract slice again for the current inputs"
-    },
-    {
-      "check": "evaluation/contract-review-slice.md records the product-use case",
-      "detail": "missing: current workflow, representative case, required capabilities, observable payoff, next use or one-off payoff"
-    },
-    {
-      "check": "independent review maps the useful task to contract checks",
-      "detail": "record which checks exercise the real workflow in evaluation/contract-review-slice.md"
-    }
-  ],
+  "exit": 0,
+  "at": "2026-12-02T11:54:26+00:00",
+  "failed": [],
   "human": []
 }

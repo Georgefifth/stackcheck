@@ -1,0 +1,98 @@
+# Representative stack — the approved product-use case input (project/spec.md "Product value")
+
+Committed 2026-12-02 so any evaluator can construct the case independently of the builder.
+Paste the `compose` block into STACKCHECK and compare every card with `expected_reports`.
+All quotes below were verified as contiguous substrings of their raw sources after whitespace
+normalization (raw sources: evidence/fixtures-raw/).
+
+compose: |
+  services:
+    grafana:
+      image: grafana/grafana:13.1.4
+    jellyfin:
+      image: jellyfin/jellyfin:12.3
+    immich-server:
+      image: ghcr.io/immich-app/immich-server:v3.1.0
+    vaultwarden:
+      image: vaultwarden/server:1.36.0
+    paperless-ngx:
+      image: ghcr.io/paperless-ngx/paperless-ngx:3.3.0
+
+services:
+  - service: grafana
+    image: grafana/grafana:13.1.4
+    repo: grafana/grafana
+    pinned: 13.1.4
+    covered_until: 13.3.1
+    expected_reports:
+      - source: https://github.com/grafana/grafana/issues/138872
+        quote: 'After upgrading from 13.1.4 to 13.3.1, every public (shared) dashboard page GET /public-dashboards/:accessToken returns HTTP 500 with the error page "Failed to get settings".'
+        affected_version: 13.3.1
+        count_label: 1 user reported
+  - service: jellyfin
+    image: jellyfin/jellyfin:12.3
+    repo: jellyfin/jellyfin
+    pinned: 12.3
+    covered_until: 12.4
+    expected_reports:
+      - source: https://github.com/jellyfin/jellyfin/issues/18584
+        quote: 'After upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, `/config/encoding.xml` was rewritten with `<HardwareAccelerationType>none</HardwareAccelerationType>` although NVIDIA NVENC hardware acceleration was configured and working before the upgrade. All transcodes silently fell back to `libx264` on the CPU (~350% CPU usage, stuttering playback) with no warning in the logs or the dashboard.'
+        confirming_quote: 'I can confirm this.'
+        confirming_source: https://github.com/jellyfin/jellyfin/issues/18584 (comments)
+        affected_version: 12.4
+        count_label: 2 users reported
+        release_notes_flag: true
+        release_notes_evidence: the 63-word v12.4 notes say "bugfixes" only (evidence/fixtures-raw/jellyfin-v12.4-release.json)
+        re_pin: stay on jellyfin/jellyfin:12.3 and back up /config/encoding.xml before upgrading to 12.4
+    related_not_counted:
+      - quote: 'For me it was different - I was using VA-API with AMD for the past releases and now after upgrading to 12.4 it was suddenly changed to AMF instead, which didn''t work in the container (at least that''s what the UI said, didn''t check the xml).'
+        note: VA-API-to-AMF variant, rendered as a related report line per the counting rule
+  - service: immich-server
+    image: ghcr.io/immich-app/immich-server:v3.1.0
+    repo: immich-app/immich
+    pinned: v3.1.0
+    covered_until: v3.4.2
+    expected_reports:
+      - source: https://github.com/immich-app/immich/issues/33194
+        quote: 'After updating to Immich v3.4.0, the telemetry endpoints (`IMMICH_API_METRICS_PORT` default 8081, `IMMICH_MICROSERVICES_METRICS_PORT` default 8082) are only bound to loopback inside the `immich-server` container. Prometheus running in another container on the same Docker network gets "connection refused".'
+        affected_version: v3.4.0
+        count_label: 1 user reported
+    optional_reports:
+      - source: https://github.com/immich-app/immich/issues/33743
+        note: exact from-to match (v3.1.0 to v3.4.2) if the build includes it; not required by the contract
+  - service: vaultwarden
+    image: vaultwarden/server:1.36.0
+    repo: dani-garcia/vaultwarden
+    pinned: 1.36.0
+    covered_until: 1.37.1
+    expected_reports:
+      - source: https://github.com/dani-garcia/vaultwarden/issues/7530
+        quote: 'After upgrading from 1.36.0 to 1.37.0 (and confirmed still present on 1.37.1), login via the web vault (browser) hangs indefinitely on the "unlocking" spinner and never completes.'
+        affected_version: 1.37.0
+        count_label: 1 user reported
+        re_pin: re-pin vaultwarden/server:1.36.0 (current tag) before upgrading
+  - service: paperless-ngx
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.3.0
+    repo: paperless-ngx/paperless-ngx
+    pinned: 3.3.0
+    covered_until: 3.4.2
+    expected_reports:
+      - source: https://github.com/paperless-ngx/paperless-ngx/issues/14747
+        quote: 'After the update to 3.4.2 my custom fields are missing.'
+        affected_version: 3.4.2
+        classification: maintainer-rejected weak signal (NEVER a confirmed finding)
+        expected_render: weak-signal chip ("reported once, not confirmed") with the verdict line "maintainers could not reproduce this and closed it as not a bug", maintainer quote shown ("The steps described do not reproduce anything" — shamoon, MEMBER, 2026-11-12), excluded from confirmed-break counts
+        maintainer_verdict: closed not_planned by maintainer shamoon, label "not a bug" (verified 2026-12-02 from evidence/fixtures-raw/paperless-ngx-search.json and evidence/fixtures-raw/paperless-14747-comments.json)
+    deliberately_included_out_of_range:
+      - source: https://github.com/paperless-ngx/paperless-ngx/issues/14795
+        quote: 'After upgrading the Docker image to `ghcr.io/paperless-ngx/paperless-ngx:3.5.0`, the container fails during startup inside the `init-migrations` s6 service and exits immediately.'
+        affected_version: 3.5.0
+        why_out_of_range: 3.5.0 is newer than covered_until 3.4.2; included on purpose as the maintainer-verdict fixture
+        expected_render: maintainer-rejected weak signal only ("maintainers classified this as a user configuration error", "weak signal" chip, excluded from confirmed-break counts)
+        maintainer_verdict: closed not_planned by maintainer shamoon, labels "not a bug" and "ai" (verified 2026-12-02)
+
+expected_summary:
+  cards: 5
+  cards_with_confirmed_findings: 4
+  cards_with_confirmed_findings_names: grafana, jellyfin, immich-server, vaultwarden
+  note: the summary line's counts must equal the cards actually rendered; paperless-ngx carries only maintainer-rejected weak signals and never counts as a confirmed break

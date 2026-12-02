@@ -1,0 +1,93 @@
+{
+  "url": "https://api.github.com/repos/go-gitea/gitea/issues/37390",
+  "repository_url": "https://api.github.com/repos/go-gitea/gitea",
+  "labels_url": "https://api.github.com/repos/go-gitea/gitea/issues/37390/labels{/name}",
+  "comments_url": "https://api.github.com/repos/go-gitea/gitea/issues/37390/comments",
+  "events_url": "https://api.github.com/repos/go-gitea/gitea/issues/37390/events",
+  "html_url": "https://github.com/go-gitea/gitea/issues/37390",
+  "id": 4317626149,
+  "node_id": "I_kwDOBFIx288AAAABAVm_JQ",
+  "number": 37390,
+  "title": "Missing documentation of breaking change in release notes v1.26.0",
+  "user": {
+    "login": "thbeu",
+    "id": 115483027,
+    "node_id": "U_kgDOBuIhkw",
+    "avatar_url": "https://avatars.githubusercontent.com/u/115483027?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/thbeu",
+    "html_url": "https://github.com/thbeu",
+    "followers_url": "https://api.github.com/users/thbeu/followers",
+    "following_url": "https://api.github.com/users/thbeu/following{/other_user}",
+    "gists_url": "https://api.github.com/users/thbeu/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/thbeu/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/thbeu/subscriptions",
+    "organizations_url": "https://api.github.com/users/thbeu/orgs",
+    "repos_url": "https://api.github.com/users/thbeu/repos",
+    "events_url": "https://api.github.com/users/thbeu/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/thbeu/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 472744938,
+      "node_id": "MDU6TGFiZWw0NzI3NDQ5Mzg=",
+      "url": "https://api.github.com/repos/go-gitea/gitea/labels/type/bug",
+      "name": "type/bug",
+      "color": "ee0701",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 2,
+  "created_at": "2026-04-23T17:15:47Z",
+  "updated_at": "2026-04-23T17:39:17Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "CONTRIBUTOR",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": null,
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### Description\n\nThe breaking change of https://github.com/go-gitea/gitea/pull/36842 is not documented in the list of BREAKING changes of [v1.26.0](https://github.com/go-gitea/gitea/releases/tag/v1.26.0).\n\n> ⚠️ BREAKING ⚠️: Existing saved links/bookmarks that use the old index-based URLs will no longer resolve after this change.\n\nIt would be helpful, if that BREAKING list could be edited, which is allowed even after release.\n\nAlso, my PR https://github.com/ChristopherHX/gitea-upload-artifact/pull/4/changes seems partially obsoleted now, w.r.t. to run-id, not the link format itself,\n\n### Gitea Version\n\nv1.26.0\n\n### Can you reproduce the bug on the Gitea demo site?\n\nYes\n\n### Log Gist\n\n_No response_\n\n### Screenshots\n\n_No response_\n\n### Git Version\n\n_No response_\n\n### Operating System\n\n_No response_\n\n### How are you running Gitea?\n\nSelf-hosted from docker.\n\n### Database\n\nPostgreSQL",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/go-gitea/gitea/issues/37390/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/go-gitea/gitea/issues/37390/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

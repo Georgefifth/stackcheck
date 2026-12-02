@@ -1,0 +1,28 @@
+{
+  "hackathon_name": "Zyrelyx",
+  "devpost_url": "https://zyrelyx-global-ai-hackathon.devpost.com/",
+  "deadline_iso": "2026-12-07T10:30:00+05:30",
+  "video_max_seconds": 240,
+  "required_paths": [
+    "LICENSE",
+    "README.md"
+  ],
+  "sponsor_tech": [],
+  "processes_user_input": true,
+  "review_profile": "vultr",
+  "idea_selection": "evidence-first",
+  "slice_candidates": 2,
+  "quality_commands": ["npm run typecheck", "npm run test -- --run"],
+  "fix_commands": {
+    "js": [],
+    "rust": []
+  },
+  "app_dir": "app",
+  "install": "npm install",
+  "build": "npm run build",
+  "test": "npm run test -- --run gate",
+  "start": "npm run dev",
+  "local_url": "http://localhost:5173",
+  "live_url": "",
+  "repo_url": ""
+}

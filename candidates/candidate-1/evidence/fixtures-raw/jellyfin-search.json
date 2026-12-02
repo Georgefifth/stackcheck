@@ -1,0 +1,959 @@
+{
+  "total_count": 423,
+  "incomplete_results": false,
+  "items": [
+    {
+      "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18781",
+      "repository_url": "https://api.github.com/repos/jellyfin/jellyfin",
+      "labels_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18781/labels{/name}",
+      "comments_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18781/comments",
+      "events_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18781/events",
+      "html_url": "https://github.com/jellyfin/jellyfin/issues/18781",
+      "id": 6656625422,
+      "node_id": "I_kwDOCZjZM88AAAABjMQLDg",
+      "number": 18781,
+      "title": "BDMV playback selects the wrong audio and PGS tracks when secondary video changes FFmpeg stream order",
+      "user": {
+        "login": "jjbot-0",
+        "id": 34897547,
+        "node_id": "MDQ6VXNlcjM0ODk3NTQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/34897547?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jjbot-0",
+        "html_url": "https://github.com/jjbot-0",
+        "followers_url": "https://api.github.com/users/jjbot-0/followers",
+        "following_url": "https://api.github.com/users/jjbot-0/following{/other_user}",
+        "gists_url": "https://api.github.com/users/jjbot-0/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/jjbot-0/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/jjbot-0/subscriptions",
+        "organizations_url": "https://api.github.com/users/jjbot-0/orgs",
+        "repos_url": "https://api.github.com/users/jjbot-0/repos",
+        "events_url": "https://api.github.com/users/jjbot-0/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/jjbot-0/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 0,
+      "created_at": "2026-11-28T00:23:21Z",
+      "updated_at": "2026-11-28T00:35:31Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 2,
+        "name": "Backlog",
+        "category": "backlog"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "## Bug description\n\nWhen playing a Blu-ray folder, Jellyfin can display the correct language labels but pass the wrong stream indexes to FFmpeg. This happens when BDInfo lists a secondary video stream before audio and subtitles, while FFmpeg exposes that video stream later in the input.\n\n## Environment\n\nUbuntu 24.04. Reproduced during playback on Jellyfin 10.11.11 with Jellyfin FFmpeg 7.1.4. After upgrading to Jellyfin 12.4.0 and Jellyfin FFmpeg 8.1.3, a read-only comparison of 36 affected library entries of Blu-Ray discs still showed the same index mismatches in their existing metadata. I did not test a fresh library import on 12.4.\n\n## Steps to reproduce\n\n1. Add the *Young Frankenstein* (1974) Blu-ray as a BDMV folder. The tested main playlist was `00001.mpls`, using clip `00049.m2ts`.\n2. Start playback with transcoding and select the first English DTS audio track.\n3. Select the Czech PGS subtitle track and compare the selected tracks with the FFmpeg transcode log.\n\n## Expected and actual behavior\n\n| Selected track | Expected FFmpeg stream | Index used before correction |\n|---|---|---|\n| English DTS, PID `0x1100` | `0:1` | `0:2`, German DTS |\n| Czech PGS, PID `0x1203` | `0:9` | `0:10`, Greek PGS |\n\nAfter correcting this one item’s stored stream order, a real playback on 12.4 used `-map 0:1` for English DTS and `[0:9]` for Czech PGS.\n\n### Stream order comparison before the workaround\n\nThe Jellyfin column shows the stored stream order. The FFmpeg column shows the input order verified with `ffprobe`. PIDs identify the same tracks in both columns. The table omits subtitle tracks after the Czech PGS track.\n\n| Track | MPEG-TS PID | Jellyfin index | FFmpeg input index |\n|---|---|---:|---:|\n| Main 1080p video | `0x1011` | 0 | 0 |\n| Secondary 480p video | `0x1b00` | 1 | 21 |\n| English DTS-HD MA | `0x1100` | 2 | 1 |\n| German DTS | `0x1101` | 3 | 2 |\n| Spanish DTS | `0x1102` | 4 | 3 |\n| English AC-3 stereo | `0x1103` | 5 | 4 |\n| Second English DTS-HD MA | `0x1104` | 6 | 5 |\n| English PGS | `0x1200` | 7 | 6 |\n| First Spanish PGS | `0x1201` | 8 | 7 |\n| Second Spanish PGS | `0x1202` | 9 | 8 |\n| Czech PGS | `0x1203` | 10 | 9 |\n\nSelecting English DTS produced German audio (`0:2`). Selecting the second Spanish PGS track displayed Czech subtitles (`0:9`).\n\n## Audit results\n\nIn a read-only audit of 628 Blu-ray library entries, we identified two ways the BDInfo catalog and FFmpeg input order diverged:\n\n- **36 entries with an ordering mismatch.** A different position for secondary video streams, or duplicate video entries in the catalog, shifted the audio and subtitle indexes. These entries could be corrected without adding an audio track.\n- **163 additional entries with AC-3 cores exposed by FFmpeg.** FFmpeg presented an AC-3 core as a separate audio stream alongside TrueHD, sharing the same MPEG-TS PID. The catalog lacked the corresponding AC-3 entry, so subsequent audio and subtitle positions could shift. Some entries also needed video ordering or duplicate handling.\n\n| Audit outcome | Entries | Share of 628 |\n|---|---:|---:|\n| Stream ordering mismatch | 36 | 5.73% |\n| Additional AC-3 core streams | 163 | 25.96% |\n| **Confirmed mismatches (subtotal)** | **199** | **31.69%** |\n| Stream order matched by PID | 426 | 67.83% |\n| Unresolved exceptions | 3 | 0.48% |\n| **Total audited** | **628** | **100%** |\n\nThe 36 and 163 groups are counted separately. Both point to the need to resolve playback indexes from the actual FFmpeg input, using the codec to distinguish streams that share a PID.\n\n### AC-3 core example\n\nOn *Fast & Furious Presents: Hobbs & Shaw* (2019), playlist `00040.mpls`, the stored Jellyfin order and the FFmpeg 8.1.3 input order for the main clip `00294.m2ts` differed as follows. This table shows selected rows before the local workaround.\n\n| Track | MPEG-TS PID | Jellyfin index | FFmpeg input index |\n|---|---|---:|---:|\n| Main HEVC video | `0x1011` | 0 | 0 |\n| Secondary HEVC video | `0x1015` | 1 | 1 |\n| English TrueHD Atmos | `0x1100` | 2 | 2 |\n| English AC-3 core | `0x1100` | — | 3 |\n| French E-AC-3 | `0x1101` | 3 | 4 |\n| Czech AC-3 | `0x1102` | 4 | 5 |\n| English PGS | `0x12a0` | 10 | 11 |\n| Czech PGS | `0x12a7` | 17 | 18 |\n| Second Czech PGS | `0x12b2` | 28 | 29 |\n\nThe two English audio streams share PID `0x1100`. Their codecs distinguish them. The AC-3 core occupies FFmpeg index 3, so every subsequent track in this example has an FFmpeg index one higher than its stored Jellyfin index. For example, mapping catalog index 4 would select French E-AC-3 in FFmpeg even though Jellyfin lists Czech AC-3 at that index.\n\n## Proposed fix\n\nKeep the logical track selection exposed to clients separate from the FFmpeg input index. For embedded Blu-ray tracks, reconcile the BDInfo track with the actual playback input using MPEG-TS PID, stream type, and codec where needed. Use the resolved input index consistently for audio mapping, subtitle embedding and extraction, and PGS burn-in.\n\nFFmpeg’s concat input can omit PIDs from its probe output. In that case, resolve stream identities from the underlying transport-stream clips and verify that the mapping holds across relevant clip boundaries and seeks. If a selected track cannot be resolved unambiguously, log the mismatch and avoid silently selecting a different language.\n\nRegression tests should include a secondary video stream that changes position, two audio streams sharing a PID but using different codecs, and an upgraded library entry with existing stream metadata. This preserves the original Blu-ray folder, playlists, and bonus material.\n\nRelated: #17277 and #17674 describe a mismatch involving TrueHD/AC-3. The reproduction above demonstrates the same class of index mismatch with DTS and a secondary video stream.\n\n\n\n",
+      "reactions": {
+        "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18781/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18781/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18738",
+      "repository_url": "https://api.github.com/repos/jellyfin/jellyfin",
+      "labels_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18738/labels{/name}",
+      "comments_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18738/comments",
+      "events_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18738/events",
+      "html_url": "https://github.com/jellyfin/jellyfin/issues/18738",
+      "id": 6533629338,
+      "node_id": "I_kwDOCZjZM88AAAABhW9Fmg",
+      "number": 18738,
+      "title": "Superseded plugin version is set back to Active by plugin catalog refresh and loads again on next start",
+      "user": {
+        "login": "YotamKorah",
+        "id": 29736876,
+        "node_id": "MDQ6VXNlcjI5NzM2ODc2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/29736876?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/YotamKorah",
+        "html_url": "https://github.com/YotamKorah",
+        "followers_url": "https://api.github.com/users/YotamKorah/followers",
+        "following_url": "https://api.github.com/users/YotamKorah/following{/other_user}",
+        "gists_url": "https://api.github.com/users/YotamKorah/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/YotamKorah/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/YotamKorah/subscriptions",
+        "organizations_url": "https://api.github.com/users/YotamKorah/orgs",
+        "repos_url": "https://api.github.com/users/YotamKorah/repos",
+        "events_url": "https://api.github.com/users/YotamKorah/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/YotamKorah/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+        {
+          "id": 1155281980,
+          "node_id": "MDU6TGFiZWwxMTU1MjgxOTgw",
+          "url": "https://api.github.com/repos/jellyfin/jellyfin/labels/bug",
+          "name": "bug",
+          "color": "d73a4a",
+          "default": true,
+          "description": "Something isn't working",
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "state": "closed",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 0,
+      "created_at": "2026-11-21T19:51:33Z",
+      "updated_at": "2026-11-29T10:01:46Z",
+      "closed_at": "2026-11-29T10:01:45Z",
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": {
+        "id": 9475508,
+        "node_id": "IT_kwDOArlL784AkJW0",
+        "name": "Bug",
+        "description": "An unexpected problem or behavior",
+        "color": "red",
+        "created_at": "2024-02-02T01:44:01Z",
+        "updated_at": "2024-07-26T12:30:32Z",
+        "is_enabled": true
+      },
+      "status": {
+        "id": 5,
+        "name": "Done",
+        "category": "completed"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Description of the bug\n\n- After a plugin update, the old version's folder gets `\"status\": \"Superseded\"` in its `meta.json`.\n- Any catalog refresh rewrites that `meta.json` with `\"status\": \"Active\"`. That includes the `Update Plugins` scheduled task, which runs at startup, and `GET /Packages`, which the dashboard's plugin catalog calls.\n- On the next start, the old version is loaded again alongside the new one.\n- Code path (tag `v12.4`):\n  - `InstallationManager.GetAvailablePackages` calls `_pluginManager.PopulateManifest(package, version.VersionNumber, plugin.Path, plugin.Manifest.Status)` for every installed version found in the catalog.\n    https://github.com/jellyfin/jellyfin/blob/v12.4/Emby.Server.Implementations/Updates/InstallationManager.cs#L197\n  - `PluginManager.PopulateManifest` builds the manifest with `Status = status == PluginStatus.Disabled ? PluginStatus.Disabled : PluginStatus.Active`, so `Superseded` becomes `Active`.\n    https://github.com/jellyfin/jellyfin/blob/v12.4/Emby.Server.Implementations/Plugins/PluginManager.cs#L418\n  - `ReconcileManifest` copies several fields from the existing local `meta.json` but not `Status`, then `SaveManifest` writes it.\n  - Only the file on disk changes; the in-memory plugin stays `Superseded` until restart. On the next start `LoadManifest` reads `Active`, so `UpdatePluginSupersededStatus` has nothing to do and the old version loads.\n- Related: `GetAvailablePluginUpdates` skips only `Disabled`/`Deleted`, not `Superseded`. The superseded old version therefore still counts as installed, and the newer version is \"updated\" (reinstalled) on every start.\n  https://github.com/jellyfin/jellyfin/blob/v12.4/Emby.Server.Implementations/Updates/InstallationManager.cs#L501-L519\n- The same `PopulateManifest` status logic exists in 10.11.9. It only shows up when the old folder survives startup cleanup.\n  - In my case it survived because the old and new versions have different `name` values in `meta.json`. `DiscoverPlugins` only deletes older versions with a matching name.\n  - That cleanup problem is separate; I'll file it separately.\n- Seen in the wild with LDAP Authentication 23 → 24 on 12.x: jellyfin/jellyfin-plugin-ldapauth#235 (stuck in \"Restart\", both versions loaded, reinstall on every start).\n\n\n### Reproduction steps\n\nClean container, no existing config:\n\n1. Download LDAP Authentication 23.0.0.0 and 24.0.0.0 from the official repo:\n   - `https://repo.jellyfin.org/files/plugin/ldap-authentication/ldap-authentication_23.0.0.0.zip`\n   - `https://repo.jellyfin.org/files/plugin/ldap-authentication/ldap-authentication_24.0.0.0.zip`\n2. Unzip into `config/plugins/LDAP Authentication_23.0.0.0` and `config/plugins/LDAP Authentication_24.0.0.0`.\n3. Edit `meta.json`:\n   - 23.0.0.0: `\"name\": \"LDAP-Auth\"`, `\"status\": \"Superseded\"`, `\"autoUpdate\": true`\n   - 24.0.0.0: `\"status\": \"Active\"`, `\"autoUpdate\": true`\n   - The different names reproduce the state a real update left behind and keep startup cleanup from deleting the 23 folder.\n4. `podman run -d --name jf -p 127.0.0.1:18096:8096 -v ./config:/config -v ./cache:/cache docker.io/jellyfin/jellyfin:12.4`\n5. Startup log: `Skipping disabled plugin \"23.0.0.0\" of \"LDAP-Auth\"`. So far correct.\n6. Without doing anything, look at `LDAP Authentication_23.0.0.0/meta.json` a few seconds after startup. The `Update Plugins` startup task has rewritten it to `\"status\": \"Active\"`.\n7. (Isolating the API path) Set 23.0.0.0 back to `\"Superseded\"`, finish the startup wizard, and call `GET /Packages` with an admin token. `meta.json` is `\"Active\"` again right after the request.\n8. Restart the container. Both versions load.\n\n\n### What is the current _bug_ behavior?\n\n- `meta.json` of the superseded version is rewritten to `\"status\": \"Active\"` on every catalog refresh.\n- On the next start both versions load (`Loaded plugin: \"LDAP-Auth\" \"24.0.0.0\"` and `Loaded plugin: \"LDAP-Auth\" \"23.0.0.0\"`).\n- `Plugin \"updated\": \"LDAP Authentication\" \"24.0.0.0\"` is logged on every start, and the plugin shows \"Restart\" in the dashboard indefinitely.\n- In practice, two copies of the same plugin are loaded at once. With LDAP this showed up as duplicate auth providers and duplicate API routes (see ldapauth#235), and the plugin configuration was reset to defaults. I have not proven the config reset is caused by this.\n\n\n### What is the expected _correct_ behavior?\n\n- Refreshing the catalog keeps the existing `Superseded` status (as it already does for `Disabled`).\n- A superseded version is never loaded.\n- A superseded version is not treated as an installed plugin needing an update.\n\n### Jellyfin Server version\n\n12.2\n\n### Specify commit id\n\n_No response_\n\n### Specify unstable release number\n\n_No response_\n\n### Specify version number\n\n_No response_\n\n### Specify the build version\n\n12.4\n\n### Environment\n\n```markdown\n- OS: Linux (Fedora host, podman). Also seen on Kubernetes with the official image + jellyfin-helm chart.\n- Virtualization: container (podman / CRI-O)\n- FFmpeg version: bundled jellyfin-ffmpeg 8.1.3\n- Plugins: only LDAP Authentication 23.0.0.0 + 24.0.0.0\n- Networking: host-local port mapping\n- Storage: local bind mount\n```\n\n### Jellyfin logs\n\n```shell\nKey lines:\n\n\n[2026-11-21 19:19:13.770 +00:00] [INF] [6] Emby.Server.Implementations.Plugins.PluginManager: Skipping disabled plugin \"23.0.0.0\" of \"LDAP-Auth\"\n[2026-11-21 19:19:14.853 +00:00] [INF] [6] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: \"LDAP-Auth\" \"24.0.0.0\"\n[2026-11-21 19:19:22.302 +00:00] [INF] [20] Emby.Server.Implementations.Updates.InstallationManager: Plugin \"updated\": \"LDAP Authentication\" \"24.0.0.0\"\n[2026-11-21 19:19:22.348 +00:00] [INF] [20] Emby.Server.Implementations.ScheduledTasks.TaskManager: \"Update Plugins\" Completed after 0 minute(s) and 3 seconds\n...\n[2026-11-21 19:19:51.663 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: \"LDAP-Auth\" \"24.0.0.0\"\n[2026-11-21 19:19:51.666 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: \"LDAP-Auth\" \"23.0.0.0\"\n[2026-11-21 19:19:58.049 +00:00] [INF] [21] Emby.Server.Implementations.Updates.InstallationManager: Plugin \"updated\": \"LDAP Authentication\" \"24.0.0.0\"\n\n\n`meta.json` of 23.0.0.0 around the GET /Packages call:\n\n\nbefore: {\"status\":\"Superseded\"} 2026-11-21 21:19:43.875 +0200\nGET /Packages 200\nafter:  {\"status\":\"Active\"}     2026-11-21 21:19:46.710 +0200\n\nFull log file is attached in the additional info section.\n```\n\n### FFmpeg logs\n\n```shell\n\n```\n\n### Client / Browser logs\n\n_No response_\n\n### Relevant screenshots or videos\n\n_No response_\n\n### Additional information\n\n[jellyfin-superseded-repro.log](https://github.com/user-attachments/files/35218720/jellyfin-superseded-repro.log)",
+      "reactions": {
+        "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18738/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18738/timeline",
+      "performed_via_github_app": null,
+      "state_reason": "completed",
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18734",
+      "repository_url": "https://api.github.com/repos/jellyfin/jellyfin",
+      "labels_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18734/labels{/name}",
+      "comments_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18734/comments",
+      "events_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18734/events",
+      "html_url": "https://github.com/jellyfin/jellyfin/issues/18734",
+      "id": 6532856408,
+      "node_id": "I_kwDOCZjZM88AAAABhWN6WA",
+      "number": 18734,
+      "title": "Plugin update leaves old version folder behind when manifest `name` differs from `IPlugin.Name`, causing both versions to load and a reinstall on every start",
+      "user": {
+        "login": "YotamKorah",
+        "id": 29736876,
+        "node_id": "MDQ6VXNlcjI5NzM2ODc2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/29736876?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/YotamKorah",
+        "html_url": "https://github.com/YotamKorah",
+        "followers_url": "https://api.github.com/users/YotamKorah/followers",
+        "following_url": "https://api.github.com/users/YotamKorah/following{/other_user}",
+        "gists_url": "https://api.github.com/users/YotamKorah/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/YotamKorah/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/YotamKorah/subscriptions",
+        "organizations_url": "https://api.github.com/users/YotamKorah/orgs",
+        "repos_url": "https://api.github.com/users/YotamKorah/repos",
+        "events_url": "https://api.github.com/users/YotamKorah/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/YotamKorah/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+        {
+          "id": 1155281980,
+          "node_id": "MDU6TGFiZWwxMTU1MjgxOTgw",
+          "url": "https://api.github.com/repos/jellyfin/jellyfin/labels/bug",
+          "name": "bug",
+          "color": "d73a4a",
+          "default": true,
+          "description": "Something isn't working",
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 1,
+      "created_at": "2026-11-21T18:39:33Z",
+      "updated_at": "2026-11-21T18:41:05Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": {
+        "id": 9475508,
+        "node_id": "IT_kwDOArlL784AkJW0",
+        "name": "Bug",
+        "description": "An unexpected problem or behavior",
+        "color": "red",
+        "created_at": "2024-02-02T01:44:01Z",
+        "updated_at": "2024-07-26T12:30:32Z",
+        "is_enabled": true
+      },
+      "status": null,
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Description of the bug\n\nAfter a plugin auto-updates, `PluginManager.DiscoverPlugins` does not remove the previous version's folder if the two `meta.json` files carry different `name` values. Both versions are then loaded, the plugin is shown as \"Restart\" in the dashboard permanently, and the `Update Plugins` task reinstalls the new version on every server start.\n\n**1. Cleanup of old versions only matches by name**\n\n`LocalPlugin.Compare` sorts by `Name` before `Id` and `Version` ([LocalPlugin.cs#L101](https://github.com/jellyfin/jellyfin/blob/v12.4/MediaBrowser.Common/Plugins/LocalPlugin.cs#L101)). `DiscoverPlugins` then treats an entry as an older version of the previous plugin only when `string.Equals(lastName, entry.Name, ...)` ([PluginManager.cs#L816](https://github.com/jellyfin/jellyfin/blob/v12.4/Emby.Server.Implementations/Plugins/PluginManager.cs#L816)). Two versions with the same `Id` but different `Name` are therefore never adjacent and never cleaned up.\n\n**2. The server writes different names for the same plugin**\n\n- On install, the manifest gets the catalog name: `Name = packageInfo.Name` ([PluginManager.cs#L412](https://github.com/jellyfin/jellyfin/blob/v12.4/Emby.Server.Implementations/Plugins/PluginManager.cs#L412)), here `LDAP Authentication`.\n- After the assembly is loaded, the manifest name is replaced with the instance name: `manifest.Name = plugin.Instance.Name` ([PluginManager.cs#L632-L641](https://github.com/jellyfin/jellyfin/blob/v12.4/Emby.Server.Implementations/Plugins/PluginManager.cs#L632-L641)), here `LDAP-Auth`. The guarding condition is `string.Equals(manifest.Version, pluginStr, StringComparison.Ordinal) || !manifest.Id.Equals(instance.Id)`, which is true in the normal case. The comment above it describes a different case: \"If a plugin without a manifest failed to load...\". The condition may be inverted.\n\nSo the installed version that has been running carries the instance name, and the newly downloaded version carries the catalog name. For any plugin whose catalog name differs from `IPlugin.Name`, the next start sees two unrelated plugins.\n\n**3. Resulting loop**\n\n1. The old folder is kept and both versions are loaded.\n2. On startup, `Update Plugins` sees the old version loaded, decides an update is available, and reinstalls the new version into its existing folder.\n3. The new version is again marked as needing a restart, and the cycle repeats on every start.\n\nI have not traced why the old version is still loaded when its `meta.json` has `\"status\": \"Superseded\"`. `UpdatePluginSupersededStatus` looks like it should skip it, so there may be a second problem there.\n\n\n### Reproduction steps\n\n1. On 10.11.x, install a plugin whose catalog name differs from `IPlugin.Name`, e.g. LDAP Authentication 23.0.0.0, and start the server once so the plugin loads.\n2. Upgrade the server to 12.x with plugin auto-update enabled, so 24.0.0.0 is installed.\n3. Restart the server.\n\n### What is the current _bug_ behavior?\n\n- Both `LDAP Authentication_23.0.0.0` and `LDAP Authentication_24.0.0.0` remain in `plugins/`.\n- `meta.json` names: v23 `\"name\": \"LDAP-Auth\"`, v24 `\"name\": \"LDAP Authentication\"`. Both have `\"guid\": \"958aad66-3784-4d2a-b89a-a7b6fab6e25c\"`.\n- Both versions load. v23 `meta.json` has `\"status\": \"Superseded\"`.\n- The dashboard shows `24.0.0.0 Restart` permanently.\n- Every start logs `Plugin updated: LDAP Authentication 24.0.0.0`.\n- In our case, the plugin configuration (`plugins/configurations/LDAP-Auth.xml`) was also reset to defaults while both versions were loaded. This matches reports in jellyfin/jellyfin-plugin-ldapauth#191 and #235. I have not confirmed that the two problems are causally linked.\n\n\n### What is the expected _correct_ behavior?\n\nOn startup, old versions of a plugin are removed based on `Id`, not `Name`. Only the newest version loads, and the update task does not reinstall it.\n\n### Jellyfin Server version\n\n12.4\n\n### Specify commit id\n\n_No response_\n\n### Specify unstable release number\n\n_No response_\n\n### Specify version number\n\n_No response_\n\n### Specify the build version\n\n12.4\n\n### Environment\n\n```markdown\n- OS: Linux (Kubernetes)\n- Installation: official `jellyfin/jellyfin:12.4` container image, Helm chart 3.7.0\n- Plugin: LDAP Authentication 23.0.0.0 → 24.0.0.0\n```\n\n### Jellyfin logs\n\n```shell\nAttached in the additional info section\n```\n\n### FFmpeg logs\n\n```shell\n\n```\n\n### Client / Browser logs\n\n_No response_\n\n### Relevant screenshots or videos\n\n_No response_\n\n### Additional information\n\n[jellyfin-plugin-duplicate-logs.txt](https://github.com/user-attachments/files/35217613/jellyfin-plugin-duplicate-logs.txt)",
+      "reactions": {
+        "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18734/reactions",
+        "total_count": 1,
+        "+1": 1,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18734/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18661",
+      "repository_url": "https://api.github.com/repos/jellyfin/jellyfin",
+      "labels_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18661/labels{/name}",
+      "comments_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18661/comments",
+      "events_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18661/events",
+      "html_url": "https://github.com/jellyfin/jellyfin/issues/18661",
+      "id": 6351628361,
+      "node_id": "I_kwDOCZjZM88AAAABepYoSQ",
+      "number": 18661,
+      "title": "Jellyfin 12.04 - Server cannot start - Windows Smart App Control blocks the app",
+      "user": {
+        "login": "indevd",
+        "id": 70468078,
+        "node_id": "MDQ6VXNlcjcwNDY4MDc4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/70468078?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/indevd",
+        "html_url": "https://github.com/indevd",
+        "followers_url": "https://api.github.com/users/indevd/followers",
+        "following_url": "https://api.github.com/users/indevd/following{/other_user}",
+        "gists_url": "https://api.github.com/users/indevd/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/indevd/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/indevd/subscriptions",
+        "organizations_url": "https://api.github.com/users/indevd/orgs",
+        "repos_url": "https://api.github.com/users/indevd/repos",
+        "events_url": "https://api.github.com/users/indevd/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/indevd/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+        {
+          "id": 1155281980,
+          "node_id": "MDU6TGFiZWwxMTU1MjgxOTgw",
+          "url": "https://api.github.com/repos/jellyfin/jellyfin/labels/bug",
+          "name": "bug",
+          "color": "d73a4a",
+          "default": true,
+          "description": "Something isn't working",
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 0,
+      "created_at": "2026-11-12T14:12:06Z",
+      "updated_at": "2026-11-12T14:12:23Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": {
+        "id": 9475508,
+        "node_id": "IT_kwDOArlL784AkJW0",
+        "name": "Bug",
+        "description": "An unexpected problem or behavior",
+        "color": "red",
+        "created_at": "2024-02-02T01:44:01Z",
+        "updated_at": "2024-07-26T12:30:32Z",
+        "is_enabled": true
+      },
+      "status": null,
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Description of the bug\n\nAfter upgrading to the latest Windows 11 Pro version (26H2, build 26300.9974 with Windows Feature Experience Pack 1000.26100.385.0), Jellyfin Server won't be able to start. Windows Defender blocks the app:\n\n```\nTimeCreated : 11/12/2026 10:05:36 AM\nMessage     : Code Integrity determined that a process (\\Device\\HarddiskVolume2\\Program\nFiles\\Jellyfin\\Server\\jellyfin-windows-tray\\Jellyfin.Windows.Tray.exe) attempted to load\n\\Device\\HarddiskVolume2\\Program Files\\Jellyfin\\Server\\jellyfin.exe that did not meet the Enterprise\nsigning level requirements or violated code integrity policy (Policy\nID:{0283ac0f-fff1-49ae-ada1-8a933130cad6}).\n```\n\n### Reproduction steps\n\n1. Start Windows\n2. Jellyfin Tray loads\n3. When Jellyfin Server autostarts, there's a system error popup.\n\n### What is the current _bug_ behavior?\n\nJellyfin Server is being blocked by the Windows Defender (Smart App Control). Disabling it allows the Jellyfin Server to start.\n\n### What is the expected _correct_ behavior?\n\nJellyfin Server starts normally.\n\n### Jellyfin Server version\n\n12.2\n\n### Specify commit id\n\n_No response_\n\n### Specify unstable release number\n\n_No response_\n\n### Specify version number\n\n_No response_\n\n### Specify the build version\n\n12.4\n\n### Environment\n\n```markdown\n- OS: WIn 11 Pro\n- Linux Kernel:\n- Virtualization:\n- Clients:\n- Browser:\n- FFmpeg Version:\n- Playback Method:\n- Hardware Acceleration:\n- CPU Model:\n- GPU Model:\n- Plugins:\n- Reverse Proxy:\n- Base URL:\n- Networking:\n- Jellyfin Data Storage & Filesystem:\n- Media Storage & Filesystem:\n- External Integrations:\n```\n\n### Jellyfin logs\n\n```shell\nNo logs as the server cannot start writing into the log.\n```\n\n### FFmpeg logs\n\n```shell\n\n```\n\n### Client / Browser logs\n\n_No response_\n\n### Relevant screenshots or videos\n\n_No response_\n\n### Additional information\n\n_No response_",
+      "reactions": {
+        "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18661/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18661/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18658",
+      "repository_url": "https://api.github.com/repos/jellyfin/jellyfin",
+      "labels_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18658/labels{/name}",
+      "comments_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18658/comments",
+      "events_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18658/events",
+      "html_url": "https://github.com/jellyfin/jellyfin/issues/18658",
+      "id": 6343564267,
+      "node_id": "I_kwDOCZjZM88AAAABehsb6w",
+      "number": 18658,
+      "title": "MusicMusic: Album.AlbumArtists empty for ~95% of albums, artist pages show no albums (12.1.0 and 12.4.0)",
+      "user": {
+        "login": "ungallegoenmallorca-dev",
+        "id": 344610909,
+        "node_id": "U_kgDOFIpYXQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/344610909?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ungallegoenmallorca-dev",
+        "html_url": "https://github.com/ungallegoenmallorca-dev",
+        "followers_url": "https://api.github.com/users/ungallegoenmallorca-dev/followers",
+        "following_url": "https://api.github.com/users/ungallegoenmallorca-dev/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ungallegoenmallorca-dev/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ungallegoenmallorca-dev/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ungallegoenmallorca-dev/subscriptions",
+        "organizations_url": "https://api.github.com/users/ungallegoenmallorca-dev/orgs",
+        "repos_url": "https://api.github.com/users/ungallegoenmallorca-dev/repos",
+        "events_url": "https://api.github.com/users/ungallegoenmallorca-dev/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ungallegoenmallorca-dev/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+        {
+          "id": 1155281980,
+          "node_id": "MDU6TGFiZWwxMTU1MjgxOTgw",
+          "url": "https://api.github.com/repos/jellyfin/jellyfin/labels/bug",
+          "name": "bug",
+          "color": "d73a4a",
+          "default": true,
+          "description": "Something isn't working",
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 1,
+      "created_at": "2026-11-12T05:32:10Z",
+      "updated_at": "2026-11-13T07:59:12Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": {
+        "id": 9475508,
+        "node_id": "IT_kwDOArlL784AkJW0",
+        "name": "Bug",
+        "description": "An unexpected problem or behavior",
+        "color": "red",
+        "created_at": "2024-02-02T01:44:01Z",
+        "updated_at": "2024-07-26T12:30:32Z",
+        "is_enabled": true
+      },
+      "status": null,
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Description of the bug\n\nIn a music library, most artists show **no albums** on their artist page, although their songs are listed and every Audio item has correct Artist / AlbumArtist tags. Example: \"Bruce Springsteen\" (322 songs, 19 album folders) and \"R.E.M.\" (254 songs) show 0 albums.\n\n\n### Reproduction steps\n\n- Jellyfin 12.1.0, reproduced after upgrading to **12.4.0** (Docker on Synology NAS)\n- Single music library, ~66,879 audio files (MP3), 4,867 MusicAlbum items, 1,103 album artists\n- Folder layout `/data/Music/<Artist>/<Album>/NN Title.mp3`\n- Library options at first: PreferNonstandardArtistsTag=true, custom tag delimiters `/ | ; \\`\n- Via API, for album \"Nebraska\" (`/data/Music/Bruce Springsteen/Nebraska`): `AlbumArtists: []`, `ArtistItems: []`, but `ProviderIds.MusicBrainzAlbumArtist` is set. Its Audio children return `AlbumArtist: \"Bruce Springsteen\"` and a valid `AlbumArtists[0].Id`.\n- `GET /Items?IncludeItemTypes=MusicAlbum&AlbumArtistIds=<artistId>` returns 0 (Springsteen) / 1 (R.E.M., a compilation).\n- Of 4,867 albums, only ~257 (5%) had a non-empty AlbumArtists. 883 of 1,103 album artists had 0 albums. Albums in nested folders (Singles, CD1/CD2) were more likely to be linked than the standard Artist/Album layout.\n- Server log: no errors for the affected artists (0 of 244 ffprobe errors are for them). `LibraryMonitor` reports \"Error in Directory watcher for /data/Music\" (probably unrelated).\n\n\n\n### What is the current _bug_ behavior?\n\n## Things tried (no effect)\n1. Full \"Replace all metadata\" refresh on the artist folder and library, repeated several times.\n2. Disabling PreferNonstandardArtistsTag and custom delimiters, then refresh.\n3. Deleting and recreating the library (same path, files untouched) and doing a full scan. The library got the same ItemId; result identical (220 artists with albums, 883 without).\n4. Upgrading 12.1.0 -> 12.4.0 and rescanning.\n\n## Workaround and a second symptom\nEditing the album via `POST /Items/{id}` with `AlbumArtists` set to the artist from its songs fixes the artist page immediately and keeps Overview/Genres intact. However, after a bulk pass of ~4,400 albums, **~540 albums reverted to empty AlbumArtists within minutes** with no library scan running, progressing roughly in alphabetical order. Overnight (about 10 hours later, with only the nightly tasks \"Optimize database\", chapter images and trickplay having run) **~2,500 more albums were empty again** (2,984 of 4,867 before a second pass). The server appears to rewrite album metadata in the background and drop the field.\n\n\n### What is the expected _correct_ behavior?\n\nMusicAlbum.AlbumArtists should be populated from the tracks' album artist tags/ MusicBrainz album artist, and artist pages should list their albums.\n\n## Questions\n- Is there a known regression in how album-artist links are created or persisted (e.g. related to artist creation lookup by CleanName, #18005)?\n- Which log category would show why AlbumArtists is not persisted?\n\n\n### Jellyfin Server version\n\n12.1\n\n### Specify commit id\n\n_No response_\n\n### Specify unstable release number\n\n_No response_\n\n### Specify version number\n\n_No response_\n\n### Specify the build version\n\n12.1.0\n\n### Environment\n\n```markdown\n- Jellyfin 12.1.0, reproduced after upgrading to **12.4.0** (Docker on Synology NAS)\n- Single music library, ~66,879 audio files (MP3), 4,867 MusicAlbum items, 1,103 album artists\n- Folder layout `/data/Music/<Artist>/<Album>/NN Title.mp3`\n- Library options at first: PreferNonstandardArtistsTag=true, custom tag delimiters `/ | ; \\`\n```\n\n### Jellyfin logs\n\n```shell\n[2026-11-12 00:00:01.050 +00:00] [INF] [36] IntroSkipper.ScheduledTasks.DetectSegmentsTask: Scheduled Task is starting\n[2026-11-12 00:00:01.342 +00:00] [INF] [36] Emby.Server.Implementations.ScheduledTasks.TaskManager: Daily trigger for \"Detect and Analyze Media Segments\" set to fire at 2026-11-13 00:00:00.000 +00:00, which is 23:59:58.6717943 from now.\n[2026-11-12 00:00:01.481 +00:00] [INF] [38] IntroSkipper.Services.AnalysisScheduler: Starting analysis pass: Library\n[2026-11-12 00:00:02.496 +00:00] [INF] [38] IntroSkipper.Manager.SeasonResolver: Enumerating library \"Películas\"\n[2026-11-12 00:00:03.624 +00:00] [INF] [38] IntroSkipper.Manager.SeasonResolver: Enumerating library \"Series\"\n[2026-11-12 00:00:03.729 +00:00] [INF] [38] IntroSkipper.Manager.SeasonResolver: Enumerating library \"Películas Abuela\"\n[2026-11-12 00:00:03.758 +00:00] [INF] [38] IntroSkipper.Manager.SeasonResolver: Enumerating library \"Series Abuela\"\n[2026-11-12 00:00:03.826 +00:00] [INF] [38] IntroSkipper.Manager.SeasonResolver: Enumerating library \"Zona Freak\"\n[2026-11-12 00:00:03.869 +00:00] [INF] [38] IntroSkipper.Manager.SeasonResolver: Enumerating library \"Canal Viajar\"\n[2026-11-12 00:22:27.952 +00:00] [INF] [35] Emby.Server.Implementations.ScheduledTasks.Tasks.OptimizeDatabaseTask: Vacuuming and analyzing jellyfin.db...\n[2026-11-12 00:23:49.748 +00:00] [INF] [35] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: jellyfin.db optimized successfully!\n[2026-11-12 00:23:49.832 +00:00] [INF] [35] Emby.Server.Implementations.ScheduledTasks.TaskManager: \"Optimizar la base de datos\" Completed after 1 minute(s) and 21 seconds\n[2026-11-12 02:00:01.158 +00:00] [INF] [38] Emby.Server.Implementations.ScheduledTasks.TaskManager: Daily trigger for \"Extraer imágenes de los capítulos\" set to fire at 2026-11-13 02:00:00.000 +00:00, which is 23:59:58.8458612 from now.\n[2026-11-12 02:00:13.115 +00:00] [INF] [39] Emby.Server.Implementations.Chapters.ChapterManager: Skipping chapter image extraction for \"P8210639\" as the average chapter duration 9510000 was lower than the minimum threshold 10000000\n[2026-11-12 02:00:13.585 +00:00] [INF] [39] Emby.Server.Implementations.ScheduledTasks.TaskManager: \"Extraer imágenes de los capítulos\" Completed after 0 minute(s) and 13 seconds\n[2026-11-12 03:00:01.041 +00:00] [INF] [17] Emby.Server.Implementations.ScheduledTasks.TaskManager: Daily trigger for \"Generar miniaturas de línea de tiempo\" set to fire at 2026-11-13 03:00:00.000 +00:00, which is 23:59:58.9586847 from now.\n[2026-11-12 03:00:13.271 +00:00] [INF] [9] Emby.Server.Implementations.ScheduledTasks.TaskManager: \"Generar miniaturas de línea de tiempo\" Completed after 0 minute(s) and 13 seconds\n[2026-11-12 04:43:56.327 +00:00] [INF] [27] Emby.Server.Implementations.Session.SessionManager: User \"9d2\" started playback of '\"The Gods Made Heavy Metal\"' (\"Jellify\" \"1.3.1\")\n[2026-11-12 04:53:56.538 +00:00] [INF] [38] Emby.Server.Implementations.Session.SessionManager: User \"9d2\" stopped playback of '\"The Gods Made Heavy Metal\"' at \"189000\"ms (\"Jellify\" \"1.3.1\")\n[2026-11-12 04:55:47.839 +00:00] [INF] [33] Jellyfin.Server.Implementations.Users.UserManager: Authentication request for \"9d2\" has succeeded.\n[2026-11-12 04:55:47.864 +00:00] [INF] [33] Emby.Server.Implementations.Session.SessionManager: Current/Max sessions for user \"9d2\": 2/0\n[2026-11-12 04:55:47.873 +00:00] [INF] [33] Emby.Server.Implementations.Session.SessionManager: Logging out access token \"a30176a6661842c9957b63ea144632e6\"\n[2026-11-12 04:55:48.000 +00:00] [INF] [33] Emby.Server.Implementations.Session.SessionManager: Creating new access token for user 951967ed-c71c-4b43-a552-866145eb371b\n[2026-11-12 05:15:00.207 +00:00] [INF] [42] Jellyfin.Server.Implementations.Users.UserManager: Authentication request for \"9d2\" has succeeded.\n[2026-11-12 05:15:00.277 +00:00] [INF] [42] Emby.Server.Implementations.Session.SessionManager: Current/Max sessions for user \"9d2\": 2/0\n[2026-11-12 05:15:00.280 +00:00] [INF] [42] Emby.Server.Implementations.Session.SessionManager: Logging out access token \"5c3420da505d48f4a7a46e26465a29ff\"\n[2026-11-12 05:15:00.409 +00:00] [INF] [42] Emby.Server.Implementations.Session.SessionManager: Creating new access token for user 951967ed-c71c-4b43-a552-866145eb371b\n[2026-11-12 05:30:02.216 +00:00] [INF] [38] Emby.Server.Implementations.HttpServer.WebSocketManager: WS \"127.0.0.1\" request\n```\n\n### FFmpeg logs\n\n```shell\n\n```\n\n### Client / Browser logs\n\n_No response_\n\n### Relevant screenshots or videos\n\n_No response_\n\n### Additional information\n\n_No response_",
+      "reactions": {
+        "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18658/reactions",
+        "total_count": 1,
+        "+1": 1,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18658/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18648",
+      "repository_url": "https://api.github.com/repos/jellyfin/jellyfin",
+      "labels_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18648/labels{/name}",
+      "comments_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18648/comments",
+      "events_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18648/events",
+      "html_url": "https://github.com/jellyfin/jellyfin/issues/18648",
+      "id": 6319948079,
+      "node_id": "I_kwDOCZjZM88AAAABeLLBLw",
+      "number": 18648,
+      "title": "Jellyfin 12.4.0 does not start under Windows if drive containing Program data path or Temp path does not have 2GB free storage even if the paths themselves link to a drive with sufficient storage capacity",
+      "user": {
+        "login": "ned-martin",
+        "id": 8716445,
+        "node_id": "MDQ6VXNlcjg3MTY0NDU=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/8716445?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ned-martin",
+        "html_url": "https://github.com/ned-martin",
+        "followers_url": "https://api.github.com/users/ned-martin/followers",
+        "following_url": "https://api.github.com/users/ned-martin/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ned-martin/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ned-martin/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ned-martin/subscriptions",
+        "organizations_url": "https://api.github.com/users/ned-martin/orgs",
+        "repos_url": "https://api.github.com/users/ned-martin/repos",
+        "events_url": "https://api.github.com/users/ned-martin/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ned-martin/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 0,
+      "created_at": "2026-11-11T01:58:13Z",
+      "updated_at": "2026-11-11T01:58:13Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": null,
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Description of the bug\n\nAfter upgrading to the latest jellyfin version, jellyfin server no longer starts if primary drive does not have more than 2GB of free storage under Windows.\n\nThis is a duplicate of https://github.com/jellyfin/jellyfin/issues/15799 updated for Jellyfin 12.4.0. For some reason that bug report was closed.\n\n### Reproduction steps\n\n    Create links for 'C:\\ProgramData\\jellyfin\\data' and 'C:\\Users\\user\\AppData\\Local\\Temp\\jellyfin' to another drive with more than 2 GB of free storage:\n    mklink /d C:\\ProgramData\\jellyfin\\data F:\\ProgramData\\jellyfin\\data\n    mklink /d C:\\Users\\user\\AppData\\Local\\Temp\\jellyfin F:\\Users\\user\\AppData\\Local\\Temp\\jellyfin\n    Fill up C: drive so that there is less than 2GB of free storage available.\n    Start Jellyfin\n\n### What is the current bug behavior?\n\nJellyfin does not start with the error:\n```\n[2026-11-11 11:42:07.130 +10:00] [FTL] [2] Main: Unhandled Exception\nSystem.InvalidOperationException: The path `C:\\ProgramData\\Jellyfin\\Server\\data` has insufficient free space. Available: 2GiB, Required: 2GiB.\n   at Jellyfin.Server.Implementations.StorageHelpers.StorageHelper.TestDataDirectorySize(String path, ILogger logger, Int64 threshold)\n   at Jellyfin.Server.Implementations.StorageHelpers.StorageHelper.TestCommonPathsForStorageCapacity(IApplicationPaths applicationPaths, ILogger logger)\n   at Jellyfin.Server.Program.StartApp(StartupOptions options)\n   at Jellyfin.Server.Program.<Main>(String[] args)\n```\n\n### What is the expected correct behavior?\n\nJellyfin correctly starts\n\n### Jellyfin Server version\n\n12.4.0\n\nSee https://github.com/jellyfin/jellyfin/issues/15799 for further details.",
+      "reactions": {
+        "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18648/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18648/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18619",
+      "repository_url": "https://api.github.com/repos/jellyfin/jellyfin",
+      "labels_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18619/labels{/name}",
+      "comments_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18619/comments",
+      "events_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18619/events",
+      "html_url": "https://github.com/jellyfin/jellyfin/issues/18619",
+      "id": 6263774022,
+      "node_id": "I_kwDOCZjZM88AAAABdVmbRg",
+      "number": 18619,
+      "title": "Since updating to V12.4, Web Player View does not work on my Samsung Tablet. Forum only allowed me to select 12.2 as server version",
+      "user": {
+        "login": "mattiemoo22",
+        "id": 263109652,
+        "node_id": "U_kgDOD668FA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/263109652?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/mattiemoo22",
+        "html_url": "https://github.com/mattiemoo22",
+        "followers_url": "https://api.github.com/users/mattiemoo22/followers",
+        "following_url": "https://api.github.com/users/mattiemoo22/following{/other_user}",
+        "gists_url": "https://api.github.com/users/mattiemoo22/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/mattiemoo22/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/mattiemoo22/subscriptions",
+        "organizations_url": "https://api.github.com/users/mattiemoo22/orgs",
+        "repos_url": "https://api.github.com/users/mattiemoo22/repos",
+        "events_url": "https://api.github.com/users/mattiemoo22/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/mattiemoo22/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+        {
+          "id": 1155281980,
+          "node_id": "MDU6TGFiZWwxMTU1MjgxOTgw",
+          "url": "https://api.github.com/repos/jellyfin/jellyfin/labels/bug",
+          "name": "bug",
+          "color": "d73a4a",
+          "default": true,
+          "description": "Something isn't working",
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 0,
+      "created_at": "2026-11-07T20:24:03Z",
+      "updated_at": "2026-11-07T20:24:23Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": {
+        "id": 9475508,
+        "node_id": "IT_kwDOArlL784AkJW0",
+        "name": "Bug",
+        "description": "An unexpected problem or behavior",
+        "color": "red",
+        "created_at": "2024-02-02T01:44:01Z",
+        "updated_at": "2024-07-26T12:30:32Z",
+        "is_enabled": true
+      },
+      "status": null,
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Description of the bug\n\nI recently updated to 12.4 and since then, my custom JS and CSS pull through perfectly fine on my iPhone. Everything works as it should including the video player. \nOn my Android Tablet, I have the video player set to Web Player view, so that the CSS And JS come through there too. \nAfter multiple attempts, clearing JS and CSS - then added it back one by one, it will sometimes work.\nThe problem I’m having is that it keeps breaking for no apparent reason. Whenever it breaks, I check my iPhone as well and it works perfectly fine, first try, every try.\nMy tablet loads the movie/show thumbnail and then that’s it. No nothing else happens. Clicking the back button takes me back, going to the dashboard goes to the dashboard - but I can’t do anything without clearing the app because the thumbnail is still there\n\nI have exhausted all options on my side, and because everything works fine on my iPhone - it doesn’t seem like the code is the problem. (It does the same thing in the Android Jelly app as well as a chrome browser on the Android device) \n\nLeaves me with one conclusion - that this may be a bug with Jellyfin and the web player in V12.4 \n\n### Reproduction steps\n\n1. Have some kind of custom theme that covers every aspect of your server, including the video player\n2. Have an Android device\n3. go to client settings and set the player type to Web Player\n\n\n### What is the current _bug_ behavior?\n\nVideos do not play when using Web Player on Android. It only shows the Thumbnail\n\n### What is the expected _correct_ behavior?\n\nThe video plays with all my JS and CSS as intended, like it does on my iPhone \n\n### Jellyfin Server version\n\n12.2\n\n### Specify commit id\n\n_No response_\n\n### Specify unstable release number\n\n_No response_\n\n### Specify version number\n\n_No response_\n\n### Specify the build version\n\n12.4\n\n### Environment\n\n```markdown\n- OS:Linux Mint\n- Linux Kernel: Unsure\n- Virtualization: None\n- Clients:Browser, Android, iOS\n- Browser:Firefox\n- FFmpeg Version:Unsure\n- Playback Method:Web Player\n- Hardware Acceleration:None\n- CPU Model:Intel Celeron 1.4ghz\n- GPU Model:Integrated\n- Plugins:JS Injector, Intro Skipper\n- Reverse Proxy:none\n- Base URL:None\n- Networking:host\n- Jellyfin Data Storage & Filesystem:Local SAD\n- Media Storage & Filesystem:External HDD\n- External Integrations:none\n```\n\n### Jellyfin logs\n\n```shell\nUploaded as a file\n```\n\n### FFmpeg logs\n\n```shell\n{\"Protocol\":0,\"Id\":\"9b89e725c78db65a9ffc37160482f416\",\"Path\":\"/mnt/media/Series/The Mentalist (2008)/Season 01/The Mentalist (2008) S1 E23.mkv\",\"EncoderPath\":null,\"EncoderProtocol\":null,\"Type\":0,\"Container\":\"mkv\",\"Size\":278286984,\"Name\":\"The Mentalist (2008) S1 E23\",\"IsRemote\":false,\"ETag\":\"94d701c30cd9f3c77132accd190c0aea\",\"RunTimeTicks\":26332250000,\"ReadAtNativeFramerate\":false,\"IgnoreDts\":false,\"IgnoreIndex\":false,\"GenPtsInput\":false,\"SupportsTranscoding\":true,\"SupportsDirectStream\":true,\"SupportsDirectPlay\":true,\"IsInfiniteStream\":false,\"UseMostCompatibleTranscodingProfile\":false,\"RequiresOpening\":false,\"OpenToken\":null,\"RequiresClosing\":false,\"LiveStreamId\":null,\"BufferMs\":null,\"RequiresLooping\":false,\"SupportsProbing\":true,\"VideoType\":0,\"IsoType\":null,\"Video3DFormat\":null,\"MediaStreams\":[{\"Codec\":\"hevc\",\"CodecTag\":null,\"Language\":null,\"ColorRange\":null,\"ColorSpace\":\"bt709\",\"ColorTransfer\":null,\"ColorPrimaries\":\"bt709\",\"DvVersionMajor\":null,\"DvVersionMinor\":null,\"DvProfile\":null,\"DvLevel\":null,\"RpuPresentFlag\":null,\"ElPresentFlag\":null,\"BlPresentFlag\":null,\"DvBlSignalCompatibilityId\":null,\"Rotation\":null,\"Comment\":null,\"TimeBase\":\"1/1000\",\"CodecTimeBase\":null,\"Title\":null,\"Hdr10PlusPresentFlag\":null,\"VideoRange\":1,\"VideoRangeType\":1,\"VideoDoViTitle\":null,\"AudioSpatialFormat\":0,\"LocalizedUndefined\":null,\"LocalizedDefault\":null,\"LocalizedForced\":null,\"LocalizedExternal\":null,\"LocalizedHearingImpaired\":null,\"LocalizedLanguage\":null,\"LocalizedOriginal\":null,\"DisplayTitle\":\"720p HEVC SDR\",\"NalLengthSize\":null,\"IsInterlaced\":false,\"IsAVC\":false,\"ChannelLayout\":null,\"BitRate\":845463,\"BitDepth\":10,\"RefFrames\":1,\"PacketLength\":null,\"Channels\":null,\"SampleRate\":null,\"IsDefault\":true,\"IsForced\":false,\"IsHearingImpaired\":false,\"IsOriginal\":false,\"Height\":720,\"Width\":1280,\"AverageFrameRate\":23.976025,\"RealFrameRate\":23.976025,\"ReferenceFrameRate\":23.976025,\"Profile\":\"Main 10\",\"Type\":1,\"AspectRatio\":\"16:9\",\"Index\":0,\"Score\":null,\"IsExternal\":false,\"DeliveryMethod\":null,\"DeliveryUrl\":null,\"IsExternalUrl\":null,\"IsTextSubtitleStream\":false,\"SupportsExternalStream\":false,\"Path\":null,\"PixelFormat\":\"yuv420p10le\",\"Level\":93,\"IsAnamorphic\":false},{\"Codec\":\"aac\",\"CodecTag\":null,\"Language\":\"eng\",\"ColorRange\":null,\"ColorSpace\":null,\"ColorTransfer\":null,\"ColorPrimaries\":null,\"DvVersionMajor\":null,\"DvVersionMinor\":null,\"DvProfile\":null,\"DvLevel\":null,\"RpuPresentFlag\":null,\"ElPresentFlag\":null,\"BlPresentFlag\":null,\"DvBlSignalCompatibilityId\":null,\"Rotation\":null,\"Comment\":null,\"TimeBase\":\"1/1000\",\"CodecTimeBase\":null,\"Title\":\"Pahe.in Encodes\",\"Hdr10PlusPresentFlag\":null,\"VideoRange\":0,\"VideoRangeType\":0,\"VideoDoViTitle\":null,\"AudioSpatialFormat\":0,\"LocalizedUndefined\":null,\"LocalizedDefault\":\"Default\",\"LocalizedForced\":null,\"LocalizedExternal\":\"External\",\"LocalizedHearingImpaired\":null,\"LocalizedLanguage\":\"English\",\"LocalizedOriginal\":\"Original\",\"DisplayTitle\":\"Pahe.in Encodes - English - AAC - Stereo\",\"NalLengthSize\":null,\"IsInterlaced\":false,\"IsAVC\":false,\"ChannelLayout\":\"stereo\",\"BitRate\":79286,\"BitDepth\":null,\"RefFrames\":null,\"PacketLength\":null,\"Channels\":2,\"SampleRate\":48000,\"IsDefault\":false,\"IsForced\":false,\"IsHearingImpaired\":false,\"IsOriginal\":false,\"Height\":null,\"Width\":null,\"AverageFrameRate\":null,\"RealFrameRate\":null,\"ReferenceFrameRate\":null,\"Profile\":\"LC\",\"Type\":0,\"AspectRatio\":null,\"Index\":1,\"Score\":null,\"IsExternal\":false,\"DeliveryMethod\":null,\"DeliveryUrl\":null,\"IsExternalUrl\":null,\"IsTextSubtitleStream\":false,\"SupportsExternalStream\":false,\"Path\":null,\"PixelFormat\":null,\"Level\":0,\"IsAnamorphic\":null},{\"Codec\":\"subrip\",\"CodecTag\":null,\"Language\":\"eng\",\"ColorRange\":null,\"ColorSpace\":null,\"ColorTransfer\":null,\"ColorPrimaries\":null,\"DvVersionMajor\":null,\"DvVersionMinor\":null,\"DvProfile\":null,\"DvLevel\":null,\"RpuPresentFlag\":null,\"ElPresentFlag\":null,\"BlPresentFlag\":null,\"DvBlSignalCompatibilityId\":null,\"Rotation\":null,\"Comment\":null,\"TimeBase\":\"1/1000\",\"CodecTimeBase\":null,\"Title\":null,\"Hdr10PlusPresentFlag\":null,\"VideoRange\":0,\"VideoRangeType\":0,\"VideoDoViTitle\":null,\"AudioSpatialFormat\":0,\"LocalizedUndefined\":\"Undefined\",\"LocalizedDefault\":\"Default\",\"LocalizedForced\":\"Forced\",\"LocalizedExternal\":\"External\",\"LocalizedHearingImpaired\":\"Hearing Impaired\",\"LocalizedLanguage\":\"English\",\"LocalizedOriginal\":null,\"DisplayTitle\":\"English - SUBRIP\",\"NalLengthSize\":null,\"IsInterlaced\":false,\"IsAVC\":false,\"ChannelLayout\":null,\"BitRate\":null,\"BitDepth\":null,\"RefFrames\":null,\"PacketLength\":null,\"Channels\":null,\"SampleRate\":null,\"IsDefault\":false,\"IsForced\":false,\"IsHearingImpaired\":false,\"IsOriginal\":false,\"Height\":0,\"Width\":0,\"AverageFrameRate\":null,\"RealFrameRate\":null,\"ReferenceFrameRate\":null,\"Profile\":null,\"Type\":2,\"AspectRatio\":null,\"Index\":2,\"Score\":null,\"IsExternal\":false,\"DeliveryMethod\":null,\"DeliveryUrl\":null,\"IsExternalUrl\":null,\"IsTextSubtitleStream\":true,\"SupportsExternalStream\":true,\"Path\":null,\"PixelFormat\":null,\"Level\":0,\"IsAnamorphic\":null},{\"Codec\":\"subrip\",\"CodecTag\":null,\"Language\":\"eng\",\"ColorRange\":null,\"ColorSpace\":null,\"ColorTransfer\":null,\"ColorPrimaries\":null,\"DvVersionMajor\":null,\"DvVersionMinor\":null,\"DvProfile\":null,\"DvLevel\":null,\"RpuPresentFlag\":null,\"ElPresentFlag\":null,\"BlPresentFlag\":null,\"DvBlSignalCompatibilityId\":null,\"Rotation\":null,\"Comment\":null,\"TimeBase\":\"1/1000\",\"CodecTimeBase\":null,\"Title\":null,\"Hdr10PlusPresentFlag\":null,\"VideoRange\":0,\"VideoRangeType\":0,\"VideoDoViTitle\":null,\"AudioSpatialFormat\":0,\"LocalizedUndefined\":\"Undefined\",\"LocalizedDefault\":\"Default\",\"LocalizedForced\":\"Forced\",\"LocalizedExternal\":\"External\",\"LocalizedHearingImpaired\":\"Hearing Impaired\",\"LocalizedLanguage\":\"English\",\"LocalizedOriginal\":null,\"DisplayTitle\":\"English - SUBRIP\",\"NalLengthSize\":null,\"IsInterlaced\":false,\"IsAVC\":false,\"ChannelLayout\":null,\"BitRate\":null,\"BitDepth\":null,\"RefFrames\":null,\"PacketLength\":null,\"Channels\":null,\"SampleRate\":null,\"IsDefault\":false,\"IsForced\":false,\"IsHearingImpaired\":false,\"IsOriginal\":false,\"Height\":0,\"Width\":0,\"AverageFrameRate\":null,\"RealFrameRate\":null,\"ReferenceFrameRate\":null,\"Profile\":null,\"Type\":2,\"AspectRatio\":null,\"Index\":3,\"Score\":null,\"IsExternal\":false,\"DeliveryMethod\":null,\"DeliveryUrl\":null,\"IsExternalUrl\":null,\"IsTextSubtitleStream\":true,\"SupportsExternalStream\":true,\"Path\":null,\"PixelFormat\":null,\"Level\":0,\"IsAnamorphic\":null},{\"Codec\":\"subrip\",\"CodecTag\":null,\"Language\":\"ara\",\"ColorRange\":null,\"ColorSpace\":null,\"ColorTransfer\":null,\"ColorPrimaries\":null,\"DvVersionMajor\":null,\"DvVersionMinor\":null,\"DvProfile\":null,\"DvLevel\":null,\"RpuPresentFlag\":null,\"ElPresentFlag\":null,\"BlPresentFlag\":null,\"DvBlSignalCompatibilityId\":null,\"Rotation\":null,\"Comment\":null,\"TimeBase\":\"1/1000\",\"CodecTimeBase\":null,\"Title\":null,\"Hdr10PlusPresentFlag\":null,\"VideoRange\":0,\"VideoRangeType\":0,\"VideoDoViTitle\":null,\"AudioSpatialFormat\":0,\"LocalizedUndefined\":\"Undefined\",\"LocalizedDefault\":\"Default\",\"LocalizedForced\":\"Forced\",\"LocalizedExternal\":\"External\",\"LocalizedHearingImpaired\":\"Hearing Impaired\",\"LocalizedLanguage\":\"Arabic\",\"LocalizedOriginal\":null,\"DisplayTitle\":\"Arabic - SUBRIP\",\"NalLengthSize\":null,\"IsInterlaced\":false,\"IsAVC\":false,\"ChannelLayout\":null,\"BitRate\":null,\"BitDepth\":null,\"RefFrames\":null,\"PacketLength\":null,\"Channels\":null,\"SampleRate\":null,\"IsDefault\":false,\"IsForced\":false,\"IsHearingImpaired\":false,\"IsOriginal\":false,\"Height\":0,\"Width\":0,\"AverageFrameRate\":null,\"RealFrameRate\":null,\"ReferenceFrameRate\":null,\"Profile\":null,\"Type\":2,\"AspectRatio\":null,\"Index\":4,\"Score\":null,\"IsExternal\":false,\"DeliveryMethod\":null,\"DeliveryUrl\":null,\"IsExternalUrl\":null,\"IsTextSubtitleStream\":true,\"SupportsExternalStream\":true,\"Path\":null,\"PixelFormat\":null,\"Level\":0,\"IsAnamorphic\":null},{\"Codec\":\"subrip\",\"CodecTag\":null,\"Language\":\"ara\",\"ColorRange\":null,\"ColorSpace\":null,\"ColorTransfer\":null,\"ColorPrimaries\":null,\"DvVersionMajor\":null,\"DvVersionMinor\":null,\"DvProfile\":null,\"DvLevel\":null,\"RpuPresentFlag\":null,\"ElPresentFlag\":null,\"BlPresentFlag\":null,\"DvBlSignalCompatibilityId\":null,\"Rotation\":null,\"Comment\":null,\"TimeBase\":\"1/1000\",\"CodecTimeBase\":null,\"Title\":null,\"Hdr10PlusPresentFlag\":null,\"VideoRange\":0,\"VideoRangeType\":0,\"VideoDoViTitle\":null,\"AudioSpatialFormat\":0,\"LocalizedUndefined\":\"Undefined\",\"LocalizedDefault\":\"Default\",\"LocalizedForced\":\"Forced\",\"LocalizedExternal\":\"External\",\"LocalizedHearingImpaired\":\"Hearing Impaired\",\"LocalizedLanguage\":\"Arabic\",\"LocalizedOriginal\":null,\"DisplayTitle\":\"Arabic - SUBRIP\",\"NalLengthSize\":null,\"IsInterlaced\":false,\"IsAVC\":false,\"ChannelLayout\":null,\"BitRate\":null,\"BitDepth\":null,\"RefFrames\":null,\"PacketLength\":null,\"Channels\":null,\"SampleRate\":null,\"IsDefault\":false,\"IsForced\":false,\"IsHearingImpaired\":false,\"IsOriginal\":false,\"Height\":0,\"Width\":0,\"AverageFrameRate\":null,\"RealFrameRate\":null,\"ReferenceFrameRate\":null,\"Profile\":null,\"Type\":2,\"AspectRatio\":null,\"Index\":5,\"Score\":null,\"IsExternal\":false,\"DeliveryMethod\":null,\"DeliveryUrl\":null,\"IsExternalUrl\":null,\"IsTextSubtitleStream\":true,\"SupportsExternalStream\":true,\"Path\":null,\"PixelFormat\":null,\"Level\":0,\"IsAnamorphic\":null},{\"Codec\":\"subrip\",\"CodecTag\":null,\"Language\":\"spa\",\"ColorRange\":null,\"ColorSpace\":null,\"ColorTransfer\":null,\"ColorPrimaries\":null,\"DvVersionMajor\":null,\"DvVersionMinor\":null,\"DvProfile\":null,\"DvLevel\":null,\"RpuPresentFlag\":null,\"ElPresentFlag\":null,\"BlPresentFlag\":null,\"DvBlSignalCompatibilityId\":null,\"Rotation\":null,\"Comment\":null,\"TimeBase\":\"1/1000\",\"CodecTimeBase\":null,\"Title\":null,\"Hdr10PlusPresentFlag\":null,\"VideoRange\":0,\"VideoRangeType\":0,\"VideoDoViTitle\":null,\"AudioSpatialFormat\":0,\"LocalizedUndefined\":\"Undefined\",\"LocalizedDefault\":\"Default\",\"LocalizedForced\":\"Forced\",\"LocalizedExternal\":\"External\",\"LocalizedHearingImpaired\":\"Hearing Impaired\",\"LocalizedLanguage\":\"Spanish\",\"LocalizedOriginal\":null,\"DisplayTitle\":\"Spanish - Forced - SUBRIP\",\"NalLengthSize\":null,\"IsInterlaced\":false,\"IsAVC\":false,\"ChannelLayout\":null,\"BitRate\":null,\"BitDepth\":null,\"RefFrames\":null,\"PacketLength\":null,\"Channels\":null,\"SampleRate\":null,\"IsDefault\":false,\"IsForced\":true,\"IsHearingImpaired\":false,\"IsOriginal\":false,\"Height\":0,\"Width\":0,\"AverageFrameRate\":null,\"RealFrameRate\":null,\"ReferenceFrameRate\":null,\"Profile\":null,\"Type\":2,\"AspectRatio\":null,\"Index\":6,\"Score\":null,\"IsExternal\":false,\"DeliveryMethod\":null,\"DeliveryUrl\":null,\"IsExternalUrl\":null,\"IsTextSubtitleStream\":true,\"SupportsExternalStream\":true,\"Path\":null,\"PixelFormat\":null,\"Level\":0,\"IsAnamorphic\":null},{\"Codec\":\"subrip\",\"CodecTag\":null,\"Language\":\"spa\",\"ColorRange\":null,\"ColorSpace\":null,\"ColorTransfer\":null,\"ColorPrimaries\":null,\"DvVersionMajor\":null,\"DvVersionMinor\":null,\"DvProfile\":null,\"DvLevel\":null,\"RpuPresentFlag\":null,\"ElPresentFlag\":null,\"BlPresentFlag\":null,\"DvBlSignalCompatibilityId\":null,\"Rotation\":null,\"Comment\":null,\"TimeBase\":\"1/1000\",\"CodecTimeBase\":null,\"Title\":null,\"Hdr10PlusPresentFlag\":null,\"VideoRange\":0,\"VideoRangeType\":0,\"VideoDoViTitle\":null,\"AudioSpatialFormat\":0,\"LocalizedUndefined\":\"Undefined\",\"LocalizedDefault\":\"Default\",\"LocalizedForced\":\"Forced\",\"LocalizedExternal\":\"External\",\"LocalizedHearingImpaired\":\"Hearing Impaired\",\"LocalizedLanguage\":\"Spanish\",\"LocalizedOriginal\":null,\"DisplayTitle\":\"Spanish - SUBRIP\",\"NalLengthSize\":null,\"IsInterlaced\":false,\"IsAVC\":false,\"ChannelLayout\":null,\"BitRate\":null,\"BitDepth\":null,\"RefFrames\":null,\"PacketLength\":null,\"Channels\":null,\"SampleRate\":null,\"IsDefault\":false,\"IsForced\":false,\"IsHearingImpaired\":false,\"IsOriginal\":false,\"Height\":0,\"Width\":0,\"AverageFrameRate\":null,\"RealFrameRate\":null,\"ReferenceFrameRate\":null,\"Profile\":null,\"Type\":2,\"AspectRatio\":null,\"Index\":7,\"Score\":null,\"IsExternal\":false,\"DeliveryMethod\":null,\"DeliveryUrl\":null,\"IsExternalUrl\":null,\"IsTextSubtitleStream\":true,\"SupportsExternalStream\":true,\"Path\":null,\"PixelFormat\":null,\"Level\":0,\"IsAnamorphic\":null},{\"Codec\":\"subrip\",\"CodecTag\":null,\"Language\":\"spa\",\"ColorRange\":null,\"ColorSpace\":null,\"ColorTransfer\":null,\"ColorPrimaries\":null,\"DvVersionMajor\":null,\"DvVersionMinor\":null,\"DvProfile\":null,\"DvLevel\":null,\"RpuPresentFlag\":null,\"ElPresentFlag\":null,\"BlPresentFlag\":null,\"DvBlSignalCompatibilityId\":null,\"Rotation\":null,\"Comment\":null,\"TimeBase\":\"1/1000\",\"CodecTimeBase\":null,\"Title\":null,\"Hdr10PlusPresentFlag\":null,\"VideoRange\":0,\"VideoRangeType\":0,\"VideoDoViTitle\":null,\"AudioSpatialFormat\":0,\"LocalizedUndefined\":\"Undefined\",\"LocalizedDefault\":\"Default\",\"LocalizedForced\":\"Forced\",\"LocalizedExternal\":\"External\",\"LocalizedHearingImpaired\":\"Hearing Impaired\",\"LocalizedLanguage\":\"Spanish\",\"LocalizedOriginal\":null,\"DisplayTitle\":\"Spanish - Forced - SUBRIP\",\"NalLengthSize\":null,\"IsInterlaced\":false,\"IsAVC\":false,\"ChannelLayout\":null,\"BitRate\":null,\"BitDepth\":null,\"RefFrames\":null,\"PacketLength\":null,\"Channels\":null,\"SampleRate\":null,\"IsDefault\":false,\"IsForced\":true,\"IsHearingImpaired\":false,\"IsOriginal\":false,\"Height\":0,\"Width\":0,\"AverageFrameRate\":null,\"RealFrameRate\":null,\"ReferenceFrameRate\":null,\"Profile\":null,\"Type\":2,\"AspectRatio\":null,\"Index\":8,\"Score\":null,\"IsExternal\":false,\"DeliveryMethod\":null,\"DeliveryUrl\":null,\"IsExternalUrl\":null,\"IsTextSubtitleStream\":true,\"SupportsExternalStream\":true,\"Path\":null,\"PixelFormat\":null,\"Level\":0,\"IsAnamorphic\":null},{\"Codec\":\"subrip\",\"CodecTag\":null,\"Language\":\"spa\",\"ColorRange\":null,\"ColorSpace\":null,\"ColorTransfer\":null,\"ColorPrimaries\":null,\"DvVersionMajor\":null,\"DvVersionMinor\":null,\"DvProfile\":null,\"DvLevel\":null,\"RpuPresentFlag\":null,\"ElPresentFlag\":null,\"BlPresentFlag\":null,\"DvBlSignalCompatibilityId\":null,\"Rotation\":null,\"Comment\":null,\"TimeBase\":\"1/1000\",\"CodecTimeBase\":null,\"Title\":null,\"Hdr10PlusPresentFlag\":null,\"VideoRange\":0,\"VideoRangeType\":0,\"VideoDoViTitle\":null,\"AudioSpatialFormat\":0,\"LocalizedUndefined\":\"Undefined\",\"LocalizedDefault\":\"Default\",\"LocalizedForced\":\"Forced\",\"LocalizedExternal\":\"External\",\"LocalizedHearingImpaired\":\"Hearing Impaired\",\"LocalizedLanguage\":\"Spanish\",\"LocalizedOriginal\":null,\"DisplayTitle\":\"Spanish - SUBRIP\",\"NalLengthSize\":null,\"IsInterlaced\":false,\"IsAVC\":false,\"ChannelLayout\":null,\"BitRate\":null,\"BitDepth\":null,\"RefFrames\":null,\"PacketLength\":null,\"Channels\":null,\"SampleRate\":null,\"IsDefault\":false,\"IsForced\":false,\"IsHearingImpaired\":false,\"IsOriginal\":false,\"Height\":0,\"Width\":0,\"AverageFrameRate\":null,\"RealFrameRate\":null,\"ReferenceFrameRate\":null,\"Profile\":null,\"Type\":2,\"AspectRatio\":null,\"Index\":9,\"Score\":null,\"IsExternal\":false,\"DeliveryMethod\":null,\"DeliveryUrl\":null,\"IsExternalUrl\":null,\"IsTextSubtitleStream\":true,\"SupportsExternalStream\":true,\"Path\":null,\"PixelFormat\":null,\"Level\":0,\"IsAnamorphic\":null},{\"Codec\":\"subrip\",\"CodecTag\":null,\"Language\":\"fra\",\"ColorRange\":null,\"ColorSpace\":null,\"ColorTransfer\":null,\"ColorPrimaries\":null,\"DvVersionMajor\":null,\"DvVersionMinor\":null,\"DvProfile\":null,\"DvLevel\":null,\"RpuPresentFlag\":null,\"ElPresentFlag\":null,\"BlPresentFlag\":null,\"DvBlSignalCompatibilityId\":null,\"Rotation\":null,\"Comment\":null,\"TimeBase\":\"1/1000\",\"CodecTimeBase\":null,\"Title\":null,\"Hdr10PlusPresentFlag\":null,\"VideoRange\":0,\"VideoRangeType\":0,\"VideoDoViTitle\":null,\"AudioSpatialFormat\":0,\"LocalizedUndefined\":\"Undefined\",\"LocalizedDefault\":\"Default\",\"LocalizedForced\":\"Forced\",\"LocalizedExternal\":\"External\",\"LocalizedHearingImpaired\":\"Hearing Impaired\",\"LocalizedLanguage\":\"French\",\"LocalizedOriginal\":null,\"DisplayTitle\":\"French - Forced - SUBRIP\",\"NalLengthSize\":null,\"IsInterlaced\":false,\"IsAVC\":false,\"ChannelLayout\":null,\"BitRate\":null,\"BitDepth\":null,\"RefFrames\":null,\"PacketLength\":null,\"Channels\":null,\"SampleRate\":null,\"IsDefault\":false,\"IsForced\":true,\"IsHearingImpaired\":false,\"IsOriginal\":false,\"Height\":0,\"Width\":0,\"AverageFrameRate\":null,\"RealFrameRate\":null,\"ReferenceFrameRate\":null,\"Profile\":null,\"Type\":2,\"AspectRatio\":null,\"Index\":10,\"Score\":null,\"IsExternal\":false,\"DeliveryMethod\":null,\"DeliveryUrl\":null,\"IsExternalUrl\":null,\"IsTextSubtitleStream\":true,\"SupportsExternalStream\":true,\"Path\":null,\"PixelFormat\":null,\"Level\":0,\"IsAnamorphic\":null},{\"Codec\":\"subrip\",\"CodecTag\":null,\"Language\":\"fra\",\"ColorRange\":null,\"ColorSpace\":null,\"ColorTransfer\":null,\"ColorPrimaries\":null,\"DvVersionMajor\":null,\"DvVersionMinor\":null,\"DvProfile\":null,\"DvLevel\":null,\"RpuPresentFlag\":null,\"ElPresentFlag\":null,\"BlPresentFlag\":null,\"DvBlSignalCompatibilityId\":null,\"Rotation\":null,\"Comment\":null,\"TimeBase\":\"1/1000\",\"CodecTimeBase\":null,\"Title\":null,\"Hdr10PlusPresentFlag\":null,\"VideoRange\":0,\"VideoRangeType\":0,\"VideoDoViTitle\":null,\"AudioSpatialFormat\":0,\"LocalizedUndefined\":\"Undefined\",\"LocalizedDefault\":\"Default\",\"LocalizedForced\":\"Forced\",\"LocalizedExternal\":\"External\",\"LocalizedHearingImpaired\":\"Hearing Impaired\",\"LocalizedLanguage\":\"French\",\"LocalizedOriginal\":null,\"DisplayTitle\":\"French - SUBRIP\",\"NalLengthSize\":null,\"IsInterlaced\":false,\"IsAVC\":false,\"ChannelLayout\":null,\"BitRate\":null,\"BitDepth\":null,\"RefFrames\":null,\"PacketLength\":null,\"Channels\":null,\"SampleRate\":null,\"IsDefault\":false,\"IsForced\":false,\"IsHearingImpaired\":false,\"IsOriginal\":false,\"Height\":0,\"Width\":0,\"AverageFrameRate\":null,\"RealFrameRate\":null,\"ReferenceFrameRate\":null,\"Profile\":null,\"Type\":2,\"AspectRatio\":null,\"Index\":11,\"Score\":null,\"IsExternal\":false,\"DeliveryMethod\":null,\"DeliveryUrl\":null,\"IsExternalUrl\":null,\"IsTextSubtitleStream\":true,\"SupportsExternalStream\":true,\"Path\":null,\"PixelFormat\":null,\"Level\":0,\"IsAnamorphic\":null},{\"Codec\":\"subrip\",\"CodecTag\":null,\"Language\":\"fra\",\"ColorRange\":null,\"ColorSpace\":null,\"ColorTransfer\":null,\"ColorPrimaries\":null,\"DvVersionMajor\":null,\"DvVersionMinor\":null,\"DvProfile\":null,\"DvLevel\":null,\"RpuPresentFlag\":null,\"ElPresentFlag\":null,\"BlPresentFlag\":null,\"DvBlSignalCompatibilityId\":null,\"Rotation\":null,\"Comment\":null,\"TimeBase\":\"1/1000\",\"CodecTimeBase\":null,\"Title\":null,\"Hdr10PlusPresentFlag\":null,\"VideoRange\":0,\"VideoRangeType\":0,\"VideoDoViTitle\":null,\"AudioSpatialFormat\":0,\"LocalizedUndefined\":\"Undefined\",\"LocalizedDefault\":\"Default\",\"LocalizedForced\":\"Forced\",\"LocalizedExternal\":\"External\",\"LocalizedHearingImpaired\":\"Hearing Impaired\",\"LocalizedLanguage\":\"French\",\"LocalizedOriginal\":null,\"DisplayTitle\":\"French - SUBRIP\",\"NalLengthSize\":null,\"IsInterlaced\":false,\"IsAVC\":false,\"ChannelLayout\":null,\"BitRate\":null,\"BitDepth\":null,\"RefFrames\":null,\"PacketLength\":null,\"Channels\":null,\"SampleRate\":null,\"IsDefault\":false,\"IsForced\":false,\"IsHearingImpaired\":false,\"IsOriginal\":false,\"Height\":0,\"Width\":0,\"AverageFrameRate\":null,\"RealFrameRate\":null,\"ReferenceFrameRate\":null,\"Profile\":null,\"Type\":2,\"AspectRatio\":null,\"Index\":12,\"Score\":null,\"IsExternal\":false,\"DeliveryMethod\":null,\"DeliveryUrl\":null,\"IsExternalUrl\":null,\"IsTextSubtitleStream\":true,\"SupportsExternalStream\":true,\"Path\":null,\"PixelFormat\":null,\"Level\":0,\"IsAnamorphic\":null},{\"Codec\":\"png\",\"CodecTag\":null,\"Language\":null,\"ColorRange\":null,\"ColorSpace\":\"gbr\",\"ColorTransfer\":null,\"ColorPrimaries\":null,\"DvVersionMajor\":null,\"DvVersionMinor\":null,\"DvProfile\":null,\"DvLevel\":null,\"RpuPresentFlag\":null,\"ElPresentFlag\":null,\"BlPresentFlag\":null,\"DvBlSignalCompatibilityId\":null,\"Rotation\":null,\"Comment\":null,\"TimeBase\":\"1/90000\",\"CodecTimeBase\":null,\"Title\":null,\"Hdr10PlusPresentFlag\":null,\"VideoRange\":0,\"VideoRangeType\":0,\"VideoDoViTitle\":null,\"AudioSpatialFormat\":0,\"LocalizedUndefined\":null,\"LocalizedDefault\":null,\"LocalizedForced\":null,\"LocalizedExternal\":null,\"LocalizedHearingImpaired\":null,\"LocalizedLanguage\":null,\"LocalizedOriginal\":null,\"DisplayTitle\":null,\"NalLengthSize\":null,\"IsInterlaced\":false,\"IsAVC\":false,\"ChannelLayout\":null,\"BitRate\":null,\"BitDepth\":null,\"RefFrames\":1,\"PacketLength\":null,\"Channels\":null,\"SampleRate\":null,\"IsDefault\":false,\"IsForced\":false,\"IsHearingImpaired\":false,\"IsOriginal\":false,\"Height\":150,\"Width\":150,\"AverageFrameRate\":null,\"RealFrameRate\":90000,\"ReferenceFrameRate\":90000,\"Profile\":null,\"Type\":3,\"AspectRatio\":\"1:1\",\"Index\":13,\"Score\":null,\"IsExternal\":false,\"DeliveryMethod\":null,\"DeliveryUrl\":null,\"IsExternalUrl\":null,\"IsTextSubtitleStream\":false,\"SupportsExternalStream\":false,\"Path\":null,\"PixelFormat\":\"rgba\",\"Level\":-99,\"IsAnamorphic\":false}],\"MediaAttachments\":[{\"Codec\":\"png\",\"CodecTag\":\"[0][0][0][0]\",\"Comment\":null,\"Index\":13,\"FileName\":\"cover.png\",\"MimeType\":\"image/png\",\"DeliveryUrl\":null}],\"Formats\":[],\"Bitrate\":924749,\"FallbackMaxStreamingBitrate\":null,\"Timestamp\":null,\"RequiredHttpHeaders\":{},\"TranscodingUrl\":null,\"TranscodingSubProtocol\":0,\"TranscodingContainer\":null,\"AnalyzeDurationMs\":null,\"DefaultAudioStreamIndex\":null,\"DefaultSubtitleStreamIndex\":null,\"HasSegments\":true}\n\n/usr/lib/jellyfin-ffmpeg/ffmpeg -analyzeduration 200M -probesize 1G  -i file:\"/mnt/media/Series/The Mentalist (2008)/Season 01/The Mentalist (2008) S1 E23.mkv\" -map_metadata -1 -map_chapters -1 -threads 0 -map 0:0 -map 0:1 -map -0:s -codec:v:0 libx264 -preset veryfast -crf 23 -maxrate 677828 -bufsize 1355656 -profile:v:0 high -level 41 -x264opts:0 subme=0:me_range=16:rc_lookahead=10:me=hex:open_gop=0 -force_key_frames:0 \"expr:gte(t,n_forced*3)\" -sc_threshold:v:0 0 -vf \"setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,scale=trunc(min(max(iw\\,ih*a)\\,960)/2)*2:trunc(ow/a/2)*2,format=yuv420p\" -codec:a:0 copy -copyts -avoid_negative_ts disabled -max_muxing_queue_size 2048 -f hls -max_delay 5000000 -hls_time 3 -hls_segment_type fmp4 -hls_fmp4_init_filename \"2f52c670fb0efd268a2a7779d6be09b2-1.mp4\" -start_number 0 -hls_segment_filename \"/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b2%d.mp4\" -hls_playlist_type vod -hls_list_size 0 -hls_segment_options movflags=+frag_discont+skip_sidx -y \"/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b2.m3u8\"\n\n\nffmpeg version 8.1.3-Jellyfin Copyright (c) 2000-2026 the FFmpeg developers\n  built with gcc 13 (Ubuntu 13.3.0-6ubuntu2~24.04.1)\n  configuration: --prefix=/usr/lib/jellyfin-ffmpeg --target-os=linux --extra-version=Jellyfin --disable-unstable --disable-doc --disable-ffplay --disable-static --disable-libxcb --disable-libxcb-shm --disable-libxcb-xfixes --disable-libxcb-shape --disable-xlib --disable-sdl2 --enable-lto=auto --enable-gpl --enable-version3 --enable-shared --enable-gmp --enable-gnutls --enable-chromaprint --enable-opencl --enable-libdrm --enable-libxml2 --enable-libass --enable-libfreetype --enable-libfribidi --enable-libfontconfig --enable-libharfbuzz --enable-libbluray --enable-libmp3lame --enable-libopus --enable-libtheora --enable-libvorbis --enable-libopenmpt --enable-libdav1d --enable-libsvtav1 --enable-libwebp --enable-libvpx --enable-libx264 --enable-libx265 --enable-libzvbi --enable-libzimg --enable-libfdk-aac --enable-libshaderc --enable-libplacebo --enable-vulkan --enable-vulkan-static --enable-vaapi --enable-ffnvcodec --enable-cuda --enable-cuda-llvm --enable-cuvid --enable-nvdec --enable-nvenc --arch=amd64 --enable-libvpl --enable-amf\n  libavutil      60. 26.103 / 60. 26.103\n  libavcodec     62. 28.103 / 62. 28.103\n  libavformat    62. 12.103 / 62. 12.103\n  libavdevice    62.  3.103 / 62.  3.103\n  libavfilter    11. 14.103 / 11. 14.103\n  libswscale      9.  5.103 /  9.  5.103\n  libswresample   6.  3.103 /  6.  3.103\nInput #0, matroska,webm, from 'file:/mnt/media/Series/The Mentalist (2008)/Season 01/The Mentalist (2008) S1 E23.mkv':\n  Metadata:\n    encoder         : libebml v1.3.6 + libmatroska v1.4.9\n    creation_time   : 2025-07-09T08:24:54.000000Z\n    Encoded by      : Pahe.in™ Team\n  Duration: 00:43:53.23, start: 0.000000, bitrate: 845 kb/s\n  Chapters:\n    Chapter #0:0: start 0.000000, end 12.000000\n      Metadata:\n        title           : Title Credits\n    Chapter #0:1: start 12.000000, end 121.000000\n      Metadata:\n        title           : Wayne follows Patrick's instructions, Opening Credits\n    Chapter #0:2: start 121.000000, end 262.000000\n      Metadata:\n        title           : Arden wants her kids back\n    Chapter #0:3: start 262.000000, end 495.000000\n      Metadata:\n        title           : Dog surprises Hardy\n    Chapter #0:4: start 495.000000, end 630.000000\n      Metadata:\n        title           : Cho and Wayne start investigation on a new case\n    Chapter #0:5: start 630.000000, end 814.000000\n      Metadata:\n        title           : Virgil is unhappy with the interrogation\n    Chapter #0:6: start 814.000000, end 1150.000000\n      Metadata:\n        title           : Drake cooperates with CBI regarding a case\n    Chapter #0:7: start 1150.000000, end 1534.000000\n      Metadata:\n        title           : Patrick and Teresa get a wrong lead\n    Chapter #0:8: start 1534.000000, end 1633.000000\n      Metadata:\n        title           : Rosalind wants the elephant back\n    Chapter #0:9: start 1633.000000, end 1896.000000\n      Metadata:\n        title           : Wayne and Cho meet store owner\n    Chapter #0:10: start 1896.000000, end 2521.000000\n      Metadata:\n        title           : Hardy and Patrick go in search of Red John\n    Chapter #0:11: start 2521.000000, end 2600.000000\n      Metadata:\n        title           : Lisbon and Patrick meet Maya's parents\n    Chapter #0:12: start 2600.000000, end 2633.225000\n      Metadata:\n        title           : End Credits\n  Stream #0:0: Video: hevc (Main 10), yuv420p10le(tv, bt709/bt709/unknown), 1280x720, SAR 1:1 DAR 16:9, 23.98 fps, 23.98 tbr, 1k tbn (default)\n    Metadata:\n      BPS-eng         : 762756\n      DURATION-eng    : 00:43:53.214000000\n      NUMBER_OF_FRAMES-eng: 63134\n      NUMBER_OF_BYTES-eng: 251062583\n      _STATISTICS_WRITING_APP-eng: mkvmerge v24.0.0 ('Beyond The Pale') 64-bit\n      _STATISTICS_WRITING_DATE_UTC-eng: 2025-07-09 08:24:54\n      _STATISTICS_TAGS-eng: BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES\n  Stream #0:1(eng): Audio: aac (LC), 48000 Hz, stereo, fltp, start 0.009000\n    Metadata:\n      title           : Pahe.in Encodes\n      BPS-eng         : 79286\n      DURATION-eng    : 00:43:53.216000000\n      NUMBER_OF_FRAMES-eng: 123432\n      NUMBER_OF_BYTES-eng: 26097247\n      _STATISTICS_WRITING_APP-eng: mkvmerge v24.0.0 ('Beyond The Pale') 64-bit\n      _STATISTICS_WRITING_DATE_UTC-eng: 2025-07-09 08:24:54\n      _STATISTICS_TAGS-eng: BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES\n  Stream #0:2(eng): Subtitle: subrip (srt)\n    Metadata:\n      BPS-eng         : 63\n      DURATION-eng    : 00:43:13.675000000\n      NUMBER_OF_FRAMES-eng: 524\n      NUMBER_OF_BYTES-eng: 20613\n      _STATISTICS_WRITING_APP-eng: mkvmerge v24.0.0 ('Beyond The Pale') 64-bit\n      _STATISTICS_WRITING_DATE_UTC-eng: 2025-07-09 08:24:54\n      _STATISTICS_TAGS-eng: BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES\n  Stream #0:3(eng): Subtitle: subrip (srt)\n    Metadata:\n      BPS-eng         : 67\n      DURATION-eng    : 00:43:13.675000000\n      NUMBER_OF_FRAMES-eng: 571\n      NUMBER_OF_BYTES-eng: 21889\n      _STATISTICS_WRITING_APP-eng: mkvmerge v24.0.0 ('Beyond The Pale') 64-bit\n      _STATISTICS_WRITING_DATE_UTC-eng: 2025-07-09 08:24:54\n      _STATISTICS_TAGS-eng: BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES\n  Stream #0:4(ara): Subtitle: subrip (srt)\n    Metadata:\n      BPS-eng         : 108\n      DURATION-eng    : 00:43:13.675000000\n      NUMBER_OF_FRAMES-eng: 575\n      NUMBER_OF_BYTES-eng: 35044\n      _STATISTICS_WRITING_APP-eng: mkvmerge v24.0.0 ('Beyond The Pale') 64-bit\n      _STATISTICS_WRITING_DATE_UTC-eng: 2025-07-09 08:24:54\n      _STATISTICS_TAGS-eng: BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES\n  Stream #0:5(ara): Subtitle: subrip (srt), start 0.126000\n    Metadata:\n      BPS-eng         : 115\n      DURATION-eng    : 00:43:52.588000000\n      NUMBER_OF_FRAMES-eng: 529\n      NUMBER_OF_BYTES-eng: 38158\n      _STATISTICS_WRITING_APP-eng: mkvmerge v24.0.0 ('Beyond The Pale') 64-bit\n      _STATISTICS_WRITING_DATE_UTC-eng: 2025-07-09 08:24:54\n      _STATISTICS_TAGS-eng: BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES\n  Stream #0:6(spa): Subtitle: subrip (srt) (forced)\n    Metadata:\n      BPS-eng         : 6\n      DURATION-eng    : 00:04:27.559000000\n      NUMBER_OF_FRAMES-eng: 6\n      NUMBER_OF_BYTES-eng: 221\n      _STATISTICS_WRITING_APP-eng: mkvmerge v24.0.0 ('Beyond The Pale') 64-bit\n      _STATISTICS_WRITING_DATE_UTC-eng: 2025-07-09 08:24:54\n      _STATISTICS_TAGS-eng: BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES\n  Stream #0:7(spa): Subtitle: subrip (srt)\n    Metadata:\n      BPS-eng         : 67\n      DURATION-eng    : 00:42:26.419000000\n      NUMBER_OF_FRAMES-eng: 519\n      NUMBER_OF_BYTES-eng: 21431\n      _STATISTICS_WRITING_APP-eng: mkvmerge v24.0.0 ('Beyond The Pale') 64-bit\n      _STATISTICS_WRITING_DATE_UTC-eng: 2025-07-09 08:24:54\n      _STATISTICS_TAGS-eng: BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES\n  Stream #0:8(spa): Subtitle: subrip (srt) (forced)\n    Metadata:\n      BPS-eng         : 1\n      DURATION-eng    : 00:27:25.352000000\n      NUMBER_OF_FRAMES-eng: 7\n      NUMBER_OF_BYTES-eng: 322\n      _STATISTICS_WRITING_APP-eng: mkvmerge v24.0.0 ('Beyond The Pale') 64-bit\n      _STATISTICS_WRITING_DATE_UTC-eng: 2025-07-09 08:24:54\n      _STATISTICS_TAGS-eng: BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES\n  Stream #0:9(spa): Subtitle: subrip (srt)\n    Metadata:\n      BPS-eng         : 67\n      DURATION-eng    : 00:43:26.521000000\n      NUMBER_OF_FRAMES-eng: 576\n      NUMBER_OF_BYTES-eng: 22022\n      _STATISTICS_WRITING_APP-eng: mkvmerge v24.0.0 ('Beyond The Pale') 64-bit\n      _STATISTICS_WRITING_DATE_UTC-eng: 2025-07-09 08:24:54\n      _STATISTICS_TAGS-eng: BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES\n  Stream #0:10(fre): Subtitle: subrip (srt) (forced)\n    Metadata:\n      BPS-eng         : 1\n      DURATION-eng    : 00:27:25.603000000\n      NUMBER_OF_FRAMES-eng: 7\n      NUMBER_OF_BYTES-eng: 242\n      _STATISTICS_WRITING_APP-eng: mkvmerge v24.0.0 ('Beyond The Pale') 64-bit\n      _STATISTICS_WRITING_DATE_UTC-eng: 2025-07-09 08:24:54\n      _STATISTICS_TAGS-eng: BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES\n  Stream #0:11(fre): Subtitle: subrip (srt)\n    Metadata:\n      BPS-eng         : 78\n      DURATION-eng    : 00:42:17.318000000\n      NUMBER_OF_FRAMES-eng: 719\n      NUMBER_OF_BYTES-eng: 24808\n      _STATISTICS_WRITING_APP-eng: mkvmerge v24.0.0 ('Beyond The Pale') 64-bit\n      _STATISTICS_WRITING_DATE_UTC-eng: 2025-07-09 08:24:54\n      _STATISTICS_TAGS-eng: BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES\n  Stream #0:12(fre): Subtitle: subrip (srt)\n    Metadata:\n      BPS-eng         : 81\n      DURATION-eng    : 00:43:07.628000000\n      NUMBER_OF_FRAMES-eng: 778\n      NUMBER_OF_BYTES-eng: 26306\n      _STATISTICS_WRITING_APP-eng: mkvmerge v24.0.0 ('Beyond The Pale') 64-bit\n      _STATISTICS_WRITING_DATE_UTC-eng: 2025-07-09 08:24:54\n      _STATISTICS_TAGS-eng: BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES\n  Stream #0:13: Video: png, rgba(pc, gbr/unknown/unknown), 150x150 [SAR 2835:2835 DAR 1:1], 90k tbr, 90k tbn (attached pic)\n    Metadata:\n      filename        : cover.png\n      mimetype        : image/png\nStream mapping:\n  Stream #0:0 -> #0:0 (hevc (native) -> h264 (libx264))\n  Stream #0:1 -> #0:1 (copy)\nPress [q] to stop, [?] for help\n[libx264 @ 0x76aca1768580] using SAR=1/1\n[libx264 @ 0x76aca1768580] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2\n[libx264 @ 0x76aca1768580] profile High, level 4.1, 4:2:0, 8-bit\n[libx264 @ 0x76aca1768580] 264 - core 164 r3108 31e19f9 - H.264/MPEG-4 AVC codec - Copyleft 2003-2023 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=0 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=3 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=250 keyint_min=23 scenecut=0 intra_refresh=0 rc_lookahead=10 rc=crf mbtree=1 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 vbv_maxrate=677 vbv_bufsize=1355 crf_max=0.0 nal_hrd=none filler=0 ip_ratio=1.40 aq=1:1.00\n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b2-1.mp4' for writing\nOutput #0, hls, to '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b2.m3u8':\n  Metadata:\n    encoder         : Lavf62.12.103\n  Stream #0:0: Video: h264, yuv420p(tv, bt709, progressive), 960x540 [SAR 1:1 DAR 16:9], q=2-31, 23.98 fps, 24k tbn (default)\n    Metadata:\n      encoder         : Lavc62.28.103 libx264\n    Side data:\n      CPB properties: bitrate max/min/avg: 677000/0/0 buffer size: 1355000 vbv_delay: N/A\n  Stream #0:1: Audio: aac (LC), 48000 Hz, stereo, fltp\nframe=    8 fps=0.0 q=28.0 size=N/A time=00:00:00.00 bitrate=N/A speed=   0x elapsed=0:00:00.50    \nframe=   41 fps= 41 q=28.0 size=N/A time=00:00:01.37 bitrate=N/A speed=1.37x elapsed=0:00:01.00    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b20.mp4' for writing\nframe=   78 fps= 52 q=28.0 size=N/A time=00:00:02.91 bitrate=N/A speed=1.94x elapsed=0:00:01.50    \nframe=  110 fps= 55 q=28.0 size=N/A time=00:00:04.25 bitrate=N/A speed=2.12x elapsed=0:00:02.00    \nframe=  140 fps= 56 q=28.0 size=N/A time=00:00:05.50 bitrate=N/A speed= 2.2x elapsed=0:00:02.50    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b21.mp4' for writing\n[mp4 @ 0x76ac9d21d280] Packet duration: -32 / dts: 285112 in stream 1 is out of range\n[mp4 @ 0x76ac9d21d280] pts has no value\nframe=  177 fps= 59 q=28.0 size=N/A time=00:00:07.04 bitrate=N/A speed=2.34x elapsed=0:00:03.00    \nframe=  206 fps= 59 q=28.0 size=N/A time=00:00:08.25 bitrate=N/A speed=2.35x elapsed=0:00:03.50    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b22.mp4' for writing\nframe=  238 fps= 59 q=28.0 size=N/A time=00:00:09.59 bitrate=N/A speed=2.39x elapsed=0:00:04.00    \nframe=  271 fps= 60 q=28.0 size=N/A time=00:00:10.96 bitrate=N/A speed=2.43x elapsed=0:00:04.51    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b23.mp4' for writing\nframe=  300 fps= 60 q=28.0 size=N/A time=00:00:12.17 bitrate=N/A speed=2.43x elapsed=0:00:05.01    \nframe=  318 fps= 58 q=28.0 size=N/A time=00:00:12.92 bitrate=N/A speed=2.35x elapsed=0:00:05.51    \nframe=  331 fps= 55 q=30.0 size=N/A time=00:00:13.47 bitrate=N/A speed=2.24x elapsed=0:00:06.01    \nframe=  342 fps= 53 q=34.0 size=N/A time=00:00:13.93 bitrate=N/A speed=2.14x elapsed=0:00:06.51    \nframe=  358 fps= 51 q=37.0 size=N/A time=00:00:14.59 bitrate=N/A speed=2.08x elapsed=0:00:07.01    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b24.mp4' for writing\nframe=  371 fps= 49 q=37.0 size=N/A time=00:00:15.14 bitrate=N/A speed=2.01x elapsed=0:00:07.51    \nframe=  384 fps= 48 q=37.0 size=N/A time=00:00:15.68 bitrate=N/A speed=1.96x elapsed=0:00:08.01    \nframe=  396 fps= 46 q=37.0 size=N/A time=00:00:16.18 bitrate=N/A speed= 1.9x elapsed=0:00:08.52    \nframe=  412 fps= 46 q=36.0 size=N/A time=00:00:16.85 bitrate=N/A speed=1.87x elapsed=0:00:09.02    \nframe=  425 fps= 45 q=40.0 size=N/A time=00:00:17.39 bitrate=N/A speed=1.83x elapsed=0:00:09.52    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b25.mp4' for writing\nframe=  438 fps= 44 q=39.0 size=N/A time=00:00:17.93 bitrate=N/A speed=1.79x elapsed=0:00:10.02    \nframe=  452 fps= 43 q=37.0 size=N/A time=00:00:18.51 bitrate=N/A speed=1.76x elapsed=0:00:10.52    \nframe=  468 fps= 42 q=36.0 size=N/A time=00:00:19.18 bitrate=N/A speed=1.74x elapsed=0:00:11.03    \nframe=  481 fps= 42 q=36.0 size=N/A time=00:00:19.72 bitrate=N/A speed=1.71x elapsed=0:00:11.53    \nframe=  497 fps= 41 q=41.0 size=N/A time=00:00:20.39 bitrate=N/A speed=1.69x elapsed=0:00:12.03    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b26.mp4' for writing\n[mp4 @ 0x76ac9d21d280] Packet duration: -32 / dts: 1005976 in stream 1 is out of range\n[mp4 @ 0x76ac9d21d280] pts has no value\nframe=  508 fps= 41 q=35.0 size=N/A time=00:00:20.85 bitrate=N/A speed=1.66x elapsed=0:00:12.53    \nframe=  523 fps= 40 q=35.0 size=N/A time=00:00:21.47 bitrate=N/A speed=1.65x elapsed=0:00:13.03    \nframe=  537 fps= 40 q=36.0 size=N/A time=00:00:22.06 bitrate=N/A speed=1.63x elapsed=0:00:13.53    \nframe=  553 fps= 39 q=36.0 size=N/A time=00:00:22.73 bitrate=N/A speed=1.62x elapsed=0:00:14.03    \nframe=  565 fps= 39 q=37.0 size=N/A time=00:00:23.23 bitrate=N/A speed= 1.6x elapsed=0:00:14.54    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b27.mp4' for writing\nframe=  581 fps= 39 q=40.0 size=N/A time=00:00:23.89 bitrate=N/A speed=1.59x elapsed=0:00:15.04    \nframe=  594 fps= 38 q=37.0 size=N/A time=00:00:24.44 bitrate=N/A speed=1.57x elapsed=0:00:15.54    \nframe=  608 fps= 38 q=38.0 size=N/A time=00:00:25.02 bitrate=N/A speed=1.56x elapsed=0:00:16.04    \nframe=  621 fps= 38 q=37.0 size=N/A time=00:00:25.56 bitrate=N/A speed=1.54x elapsed=0:00:16.55    \nframe=  635 fps= 37 q=36.0 size=N/A time=00:00:26.15 bitrate=N/A speed=1.53x elapsed=0:00:17.05    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b28.mp4' for writing\nframe=  652 fps= 37 q=36.0 size=N/A time=00:00:26.86 bitrate=N/A speed=1.53x elapsed=0:00:17.55    \nframe=  665 fps= 37 q=37.0 size=N/A time=00:00:27.40 bitrate=N/A speed=1.52x elapsed=0:00:18.05    \nframe=  678 fps= 37 q=37.0 size=N/A time=00:00:27.94 bitrate=N/A speed=1.51x elapsed=0:00:18.55    \nframe=  693 fps= 36 q=36.0 size=N/A time=00:00:28.57 bitrate=N/A speed= 1.5x elapsed=0:00:19.05    \nframe=  709 fps= 36 q=34.0 size=N/A time=00:00:29.23 bitrate=N/A speed=1.49x elapsed=0:00:19.56    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b29.mp4' for writing\nframe=  728 fps= 36 q=31.0 size=N/A time=00:00:30.03 bitrate=N/A speed= 1.5x elapsed=0:00:20.06    \nframe=  743 fps= 36 q=32.0 size=N/A time=00:00:30.65 bitrate=N/A speed=1.49x elapsed=0:00:20.56    \nframe=  762 fps= 36 q=32.0 size=N/A time=00:00:31.44 bitrate=N/A speed=1.49x elapsed=0:00:21.06    \nframe=  776 fps= 36 q=33.0 size=N/A time=00:00:32.03 bitrate=N/A speed=1.49x elapsed=0:00:21.56    \nframe=  792 fps= 36 q=37.0 size=N/A time=00:00:32.69 bitrate=N/A speed=1.48x elapsed=0:00:22.06    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b210.mp4' for writing\nframe=  802 fps= 36 q=38.0 size=N/A time=00:00:33.11 bitrate=N/A speed=1.47x elapsed=0:00:22.57    \nframe=  815 fps= 35 q=38.0 size=N/A time=00:00:33.65 bitrate=N/A speed=1.46x elapsed=0:00:23.07    \nframe=  827 fps= 35 q=39.0 size=N/A time=00:00:34.15 bitrate=N/A speed=1.45x elapsed=0:00:23.57    \nframe=  841 fps= 35 q=38.0 size=N/A time=00:00:34.74 bitrate=N/A speed=1.44x elapsed=0:00:24.07    \nframe=  853 fps= 35 q=38.0 size=N/A time=00:00:35.24 bitrate=N/A speed=1.43x elapsed=0:00:24.57    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b211.mp4' for writing\nframe=  865 fps= 34 q=38.0 size=N/A time=00:00:35.74 bitrate=N/A speed=1.43x elapsed=0:00:25.07    \n[mp4 @ 0x76ac9d21d280] Packet duration: -32 / dts: 1725880 in stream 1 is out of range\n[mp4 @ 0x76ac9d21d280] pts has no value\nframe=  879 fps= 34 q=38.0 size=N/A time=00:00:36.32 bitrate=N/A speed=1.42x elapsed=0:00:25.57    \nframe=  893 fps= 34 q=37.0 size=N/A time=00:00:36.91 bitrate=N/A speed=1.42x elapsed=0:00:26.07    \nframe=  905 fps= 34 q=36.0 size=N/A time=00:00:37.41 bitrate=N/A speed=1.41x elapsed=0:00:26.58    \nframe=  917 fps= 34 q=37.0 size=N/A time=00:00:37.91 bitrate=N/A speed= 1.4x elapsed=0:00:27.08    \nframe=  933 fps= 34 q=41.0 size=N/A time=00:00:38.58 bitrate=N/A speed= 1.4x elapsed=0:00:27.58    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b212.mp4' for writing\nframe=  945 fps= 34 q=37.0 size=N/A time=00:00:39.08 bitrate=N/A speed=1.39x elapsed=0:00:28.08    \nframe=  960 fps= 34 q=37.0 size=N/A time=00:00:39.70 bitrate=N/A speed=1.39x elapsed=0:00:28.58    \nframe=  973 fps= 33 q=37.0 size=N/A time=00:00:40.24 bitrate=N/A speed=1.38x elapsed=0:00:29.08    \nframe=  987 fps= 33 q=35.0 size=N/A time=00:00:40.83 bitrate=N/A speed=1.38x elapsed=0:00:29.59    \nframe= 1003 fps= 33 q=40.0 size=N/A time=00:00:41.49 bitrate=N/A speed=1.38x elapsed=0:00:30.09    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b213.mp4' for writing\nframe= 1016 fps= 33 q=38.0 size=N/A time=00:00:42.04 bitrate=N/A speed=1.37x elapsed=0:00:30.59    \nframe= 1028 fps= 33 q=39.0 size=N/A time=00:00:42.54 bitrate=N/A speed=1.37x elapsed=0:00:31.09    \nframe= 1044 fps= 33 q=39.0 size=N/A time=00:00:43.20 bitrate=N/A speed=1.37x elapsed=0:00:31.59    \nframe= 1058 fps= 33 q=37.0 size=N/A time=00:00:43.79 bitrate=N/A speed=1.36x elapsed=0:00:32.10    \nframe= 1070 fps= 33 q=38.0 size=N/A time=00:00:44.29 bitrate=N/A speed=1.36x elapsed=0:00:32.60    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b214.mp4' for writing\nframe= 1083 fps= 33 q=34.0 size=N/A time=00:00:44.83 bitrate=N/A speed=1.35x elapsed=0:00:33.10    \nframe= 1098 fps= 33 q=31.0 size=N/A time=00:00:45.46 bitrate=N/A speed=1.35x elapsed=0:00:33.60    \nframe= 1110 fps= 33 q=32.0 size=N/A time=00:00:45.96 bitrate=N/A speed=1.35x elapsed=0:00:34.10    \nframe= 1124 fps= 32 q=36.0 size=N/A time=00:00:46.54 bitrate=N/A speed=1.35x elapsed=0:00:34.60    \nframe= 1139 fps= 32 q=31.0 size=N/A time=00:00:47.17 bitrate=N/A speed=1.34x elapsed=0:00:35.10    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b215.mp4' for writing\nframe= 1156 fps= 32 q=31.0 size=N/A time=00:00:47.88 bitrate=N/A speed=1.34x elapsed=0:00:35.60    \nframe= 1168 fps= 32 q=34.0 size=N/A time=00:00:48.38 bitrate=N/A speed=1.34x elapsed=0:00:36.11    \nframe= 1184 fps= 32 q=32.0 size=N/A time=00:00:49.04 bitrate=N/A speed=1.34x elapsed=0:00:36.61    \nframe= 1198 fps= 32 q=29.0 size=N/A time=00:00:49.63 bitrate=N/A speed=1.34x elapsed=0:00:37.11    \nframe= 1214 fps= 32 q=36.0 size=N/A time=00:00:50.30 bitrate=N/A speed=1.34x elapsed=0:00:37.61    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b216.mp4' for writing\nframe= 1232 fps= 32 q=35.0 size=N/A time=00:00:51.05 bitrate=N/A speed=1.34x elapsed=0:00:38.11    \nframe= 1244 fps= 32 q=36.0 size=N/A time=00:00:51.55 bitrate=N/A speed=1.33x elapsed=0:00:38.61    \nframe= 1258 fps= 32 q=38.0 size=N/A time=00:00:52.13 bitrate=N/A speed=1.33x elapsed=0:00:39.11    \nframe= 1275 fps= 32 q=35.0 size=N/A time=00:00:52.84 bitrate=N/A speed=1.33x elapsed=0:00:39.61    \nframe= 1289 fps= 32 q=35.0 size=N/A time=00:00:53.42 bitrate=N/A speed=1.33x elapsed=0:00:40.12    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b217.mp4' for writing\nframe= 1308 fps= 32 q=34.0 size=N/A time=00:00:54.22 bitrate=N/A speed=1.33x elapsed=0:00:40.62    \nframe= 1324 fps= 32 q=29.0 size=N/A time=00:00:54.88 bitrate=N/A speed=1.33x elapsed=0:00:41.12    \nframe= 1336 fps= 32 q=31.0 size=N/A time=00:00:55.38 bitrate=N/A speed=1.33x elapsed=0:00:41.62    \nframe= 1352 fps= 32 q=32.0 size=N/A time=00:00:56.05 bitrate=N/A speed=1.33x elapsed=0:00:42.13    \nframe= 1366 fps= 32 q=31.0 size=N/A time=00:00:56.63 bitrate=N/A speed=1.33x elapsed=0:00:42.63    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b218.mp4' for writing\nframe= 1381 fps= 32 q=33.0 size=N/A time=00:00:57.26 bitrate=N/A speed=1.33x elapsed=0:00:43.13    \nframe= 1394 fps= 32 q=34.0 size=N/A time=00:00:57.80 bitrate=N/A speed=1.32x elapsed=0:00:43.63    \nframe= 1408 fps= 32 q=34.0 size=N/A time=00:00:58.39 bitrate=N/A speed=1.32x elapsed=0:00:44.13    \nframe= 1423 fps= 32 q=32.0 size=N/A time=00:00:59.01 bitrate=N/A speed=1.32x elapsed=0:00:44.64    \nframe= 1439 fps= 32 q=32.0 size=N/A time=00:00:59.68 bitrate=N/A speed=1.32x elapsed=0:00:45.14    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b219.mp4' for writing\nframe= 1454 fps= 32 q=30.0 size=N/A time=00:01:00.31 bitrate=N/A speed=1.32x elapsed=0:00:45.64    \nframe= 1471 fps= 32 q=32.0 size=N/A time=00:01:01.01 bitrate=N/A speed=1.32x elapsed=0:00:46.14    \nframe= 1491 fps= 32 q=32.0 size=N/A time=00:01:01.85 bitrate=N/A speed=1.33x elapsed=0:00:46.64    \nframe= 1510 fps= 32 q=31.0 size=N/A time=00:01:02.64 bitrate=N/A speed=1.33x elapsed=0:00:47.14    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b220.mp4' for writing\nframe= 1527 fps= 32 q=32.0 size=N/A time=00:01:03.35 bitrate=N/A speed=1.33x elapsed=0:00:47.64    \nframe= 1542 fps= 32 q=35.0 size=N/A time=00:01:03.98 bitrate=N/A speed=1.33x elapsed=0:00:48.15    \nframe= 1554 fps= 32 q=36.0 size=N/A time=00:01:04.48 bitrate=N/A speed=1.33x elapsed=0:00:48.65    \nframe= 1571 fps= 32 q=33.0 size=N/A time=00:01:05.19 bitrate=N/A speed=1.33x elapsed=0:00:49.15    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b221.mp4' for writing\nframe= 1585 fps= 32 q=32.0 size=N/A time=00:01:05.77 bitrate=N/A speed=1.32x elapsed=0:00:49.66    \nframe= 1599 fps= 32 q=34.0 size=N/A time=00:01:06.35 bitrate=N/A speed=1.32x elapsed=0:00:50.16    \nframe= 1614 fps= 32 q=32.0 size=N/A time=00:01:06.98 bitrate=N/A speed=1.32x elapsed=0:00:50.66    \nframe= 1628 fps= 32 q=35.0 size=N/A time=00:01:07.56 bitrate=N/A speed=1.32x elapsed=0:00:51.16    \nframe= 1643 fps= 32 q=31.0 size=N/A time=00:01:08.19 bitrate=N/A speed=1.32x elapsed=0:00:51.66    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b222.mp4' for writing\nframe= 1663 fps= 32 q=29.0 size=N/A time=00:01:09.02 bitrate=N/A speed=1.32x elapsed=0:00:52.16    \nframe= 1676 fps= 32 q=28.0 size=N/A time=00:01:09.56 bitrate=N/A speed=1.32x elapsed=0:00:52.66    \nframe= 1692 fps= 32 q=35.0 size=N/A time=00:01:10.23 bitrate=N/A speed=1.32x elapsed=0:00:53.16    \nframe= 1707 fps= 32 q=32.0 size=N/A time=00:01:10.86 bitrate=N/A speed=1.32x elapsed=0:00:53.67    \nframe= 1724 fps= 32 q=36.0 size=N/A time=00:01:11.57 bitrate=N/A speed=1.32x elapsed=0:00:54.17    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b223.mp4' for writing\nframe= 1741 fps= 32 q=30.0 size=N/A time=00:01:12.28 bitrate=N/A speed=1.32x elapsed=0:00:54.67    \nframe= 1762 fps= 32 q=28.0 size=N/A time=00:01:13.15 bitrate=N/A speed=1.33x elapsed=0:00:55.17    \nframe= 1780 fps= 32 q=28.0 size=N/A time=00:01:13.90 bitrate=N/A speed=1.33x elapsed=0:00:55.67    \nframe= 1799 fps= 32 q=28.0 size=N/A time=00:01:14.69 bitrate=N/A speed=1.33x elapsed=0:00:56.17    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b224.mp4' for writing\nframe= 1811 fps= 32 q=28.0 size=N/A time=00:01:15.20 bitrate=N/A speed=1.33x elapsed=0:00:56.68    \nframe= 1828 fps= 32 q=31.0 size=N/A time=00:01:15.90 bitrate=N/A speed=1.33x elapsed=0:00:57.18    \nframe= 1840 fps= 32 q=31.0 size=N/A time=00:01:16.40 bitrate=N/A speed=1.32x elapsed=0:00:57.68    \nframe= 1859 fps= 32 q=29.0 size=N/A time=00:01:17.20 bitrate=N/A speed=1.33x elapsed=0:00:58.18    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b225.mp4' for writing\nframe= 1872 fps= 32 q=32.0 size=N/A time=00:01:17.74 bitrate=N/A speed=1.32x elapsed=0:00:58.68    \n[mp4 @ 0x76ac9d21d280] Packet duration: -32 / dts: 3742120 in stream 1 is out of range\n[mp4 @ 0x76ac9d21d280] pts has no value\nframe= 1892 fps= 32 q=31.0 size=N/A time=00:01:18.57 bitrate=N/A speed=1.33x elapsed=0:00:59.18    \nframe= 1908 fps= 32 q=29.0 size=N/A time=00:01:19.24 bitrate=N/A speed=1.33x elapsed=0:00:59.69    \nframe= 1924 fps= 32 q=28.0 size=N/A time=00:01:19.91 bitrate=N/A speed=1.33x elapsed=0:01:00.19    \nframe= 1943 fps= 32 q=31.0 size=N/A time=00:01:20.70 bitrate=N/A speed=1.33x elapsed=0:01:00.69    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b226.mp4' for writing\nframe= 1964 fps= 32 q=30.0 size=N/A time=00:01:21.58 bitrate=N/A speed=1.33x elapsed=0:01:01.19    \nframe= 1978 fps= 32 q=31.0 size=N/A time=00:01:22.16 bitrate=N/A speed=1.33x elapsed=0:01:01.69    \nframe= 1994 fps= 32 q=32.0 size=N/A time=00:01:22.83 bitrate=N/A speed=1.33x elapsed=0:01:02.20    \nframe= 2004 fps= 32 q=31.0 size=N/A time=00:01:23.24 bitrate=N/A speed=1.33x elapsed=0:01:02.70    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b227.mp4' for writing\nframe= 2019 fps= 32 q=30.0 size=N/A time=00:01:23.87 bitrate=N/A speed=1.33x elapsed=0:01:03.20    \nframe= 2035 fps= 32 q=32.0 size=N/A time=00:01:24.54 bitrate=N/A speed=1.33x elapsed=0:01:03.70    \nframe= 2043 fps= 32 q=33.0 size=N/A time=00:01:24.87 bitrate=N/A speed=1.32x elapsed=0:01:04.20    \nframe= 2058 fps= 32 q=33.0 size=N/A time=00:01:25.50 bitrate=N/A speed=1.32x elapsed=0:01:04.71    \nframe= 2072 fps= 32 q=34.0 size=N/A time=00:01:26.08 bitrate=N/A speed=1.32x elapsed=0:01:05.21    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b228.mp4' for writing\nframe= 2089 fps= 32 q=32.0 size=N/A time=00:01:26.79 bitrate=N/A speed=1.32x elapsed=0:01:05.71    \nframe= 2103 fps= 32 q=34.0 size=N/A time=00:01:27.37 bitrate=N/A speed=1.32x elapsed=0:01:06.21    \nframe= 2119 fps= 32 q=32.0 size=N/A time=00:01:28.04 bitrate=N/A speed=1.32x elapsed=0:01:06.71    \nframe= 2134 fps= 32 q=33.0 size=N/A time=00:01:28.67 bitrate=N/A speed=1.32x elapsed=0:01:07.22    \nframe= 2151 fps= 32 q=34.0 size=N/A time=00:01:29.38 bitrate=N/A speed=1.32x elapsed=0:01:07.72    \n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b229.mp4' for writing\nframe= 2165 fps= 32 q=32.0 size=N/A time=00:01:29.96 bitrate=N/A speed=1.32x elapsed=0:01:08.22    \nframe= 2182 fps= 32 q=29.0 size=N/A time=00:01:30.67 bitrate=N/A speed=1.32x elapsed=0:01:08.72    \nframe= 2196 fps= 32 q=35.0 size=N/A time=00:01:31.25 bitrate=N/A speed=1.32x elapsed=0:01:09.23    \nframe= 2212 fps= 32 q=34.0 size=N/A time=00:01:31.92 bitrate=N/A speed=1.32x elapsed=0:01:09.73    \n\n[q] command received. Exiting.\n\n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b230.mp4' for writing\n[hls @ 0x76aca17b7500] Opening '/var/cache/jellyfin/transcodes/2f52c670fb0efd268a2a7779d6be09b231.mp4' for writing\n[out#0/hls @ 0x76aca1677940] video:6932KiB audio:973KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe= 2264 fps= 32 q=-1.0 Lsize=N/A time=00:01:34.09 bitrate=N/A dup=1 drop=0 speed=1.33x elapsed=0:01:10.82    \n[libx264 @ 0x76aca1768580] frame I:32    Avg QP:25.27  size: 20628\n[libx264 @ 0x76aca1768580] frame P:675   Avg QP:28.05  size:  6840\n[libx264 @ 0x76aca1768580] frame B:1557  Avg QP:32.93  size:  1169\n[libx264 @ 0x76aca1768580] consecutive B-frames:  6.1%  4.9%  5.0% 83.9%\n[libx264 @ 0x76aca1768580] mb I  I16..4: 23.4% 50.0% 26.6%\n[libx264 @ 0x76aca1768580] mb P  I16..4:  6.3% 19.3%  2.2%  P16..4: 20.5% 10.2%  3.5%  0.0%  0.0%    skip:37.9%\n[libx264 @ 0x76aca1768580] mb B  I16..4:  0.6%  1.0%  0.0%  B16..8: 12.2%  4.0%  0.2%  direct: 1.6%  skip:80.4%  L0:40.9% L1:49.0% BI:10.1%\n[libx264 @ 0x76aca1768580] 8x8 transform intra:66.2% inter:46.5%\n[libx264 @ 0x76aca1768580] coded y,uvDC,uvAC intra: 44.9% 29.0% 5.5% inter: 4.1% 2.6% 0.0%\n[libx264 @ 0x76aca1768580] i16 v,h,dc,p: 55% 17% 12% 17%\n[libx264 @ 0x76aca1768580] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 21% 14% 15%  8%  7% 10%  7%  9%  8%\n[libx264 @ 0x76aca1768580] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 25% 18% 12%  9%  7%  8%  7%  7%  7%\n[libx264 @ 0x76aca1768580] i8c dc,h,v,p: 56% 17% 21%  6%\n[libx264 @ 0x76aca1768580] Weighted P-Frames: Y:5.0% UV:2.4%\n[libx264 @ 0x76aca1768580] kb/s:601.28\n```\n\n### Client / Browser logs\n\nCan’t access at this time\n\n### Relevant screenshots or videos\n\n[Jellyfin Logs.md](https://github.com/user-attachments/files/34528108/Jellyfin.Logs.md)\n\n### Additional information\n\n_No response_",
+      "reactions": {
+        "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18619/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18619/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18584",
+      "repository_url": "https://api.github.com/repos/jellyfin/jellyfin",
+      "labels_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18584/labels{/name}",
+      "comments_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18584/comments",
+      "events_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18584/events",
+      "html_url": "https://github.com/jellyfin/jellyfin/issues/18584",
+      "id": 6154071054,
+      "node_id": "I_kwDOCZjZM88AAAABbs-sDg",
+      "number": 18584,
+      "title": "Migration to 12.4.0 silently resets HardwareAccelerationType to \"none\" (all transcodes fall back to CPU)",
+      "user": {
+        "login": "DeathOfBalance",
+        "id": 14131675,
+        "node_id": "MDQ6VXNlcjE0MTMxNjc1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14131675?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/DeathOfBalance",
+        "html_url": "https://github.com/DeathOfBalance",
+        "followers_url": "https://api.github.com/users/DeathOfBalance/followers",
+        "following_url": "https://api.github.com/users/DeathOfBalance/following{/other_user}",
+        "gists_url": "https://api.github.com/users/DeathOfBalance/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/DeathOfBalance/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/DeathOfBalance/subscriptions",
+        "organizations_url": "https://api.github.com/users/DeathOfBalance/orgs",
+        "repos_url": "https://api.github.com/users/DeathOfBalance/repos",
+        "events_url": "https://api.github.com/users/DeathOfBalance/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/DeathOfBalance/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 2,
+      "created_at": "2026-11-02T00:42:40Z",
+      "updated_at": "2026-11-03T12:29:38Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": null,
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Description of the bug\n\nAfter upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, `/config/encoding.xml`\nwas rewritten with `<HardwareAccelerationType>none</HardwareAccelerationType>` although NVIDIA NVENC\nhardware acceleration was configured and working before the upgrade. All transcodes silently fell\nback to `libx264` on the CPU (~350% CPU usage, stuttering playback) with no warning in the logs or\nthe dashboard. Users will typically blame GPU drivers instead of the server.\n\n### Reproduction steps\n\n1. Run a previous major version with Dashboard → Playback → Hardware acceleration = NVIDIA NVENC\n   (verified working: inside the container,\n   `ffmpeg -f lavfi -i testsrc=duration=1:size=320x240:rate=30 -c:v h264_nvenc -f null -` exits 0)\n2. Upgrade the image to 12.4.0 and recreate the container\n3. Check Dashboard → Playback, or read /config/encoding.xml\n\n### Current behavior\n\n`encoding.xml` contains `<HardwareAccelerationType>none</HardwareAccelerationType>` and\n`HardwareDecodingCodecs` reset to the pre-12 defaults (h264, vc1 only). ffmpeg transcode logs show\n`-codec:v:0 libx264 -preset veryfast` where `-codec:v:0 h264_nvenc` was expected.\n\n### Expected behavior\n\nThe hardware acceleration setting is preserved by the migration, or at minimum a startup warning /\ndashboard notice is emitted if it cannot be migrated.\n\n### Environment\n\n- Jellyfin 12.4.0 (linuxserver/jellyfin docker image, bundled jellyfin-ffmpeg 8.1.3)\n- NVIDIA GeForce RTX 2070, driver 595.112.07, nvidia-container-toolkit (`runtime: nvidia`)\n- Server: Linux, docker\n\n### Additional context\n\nNVENC was verified fully functional inside the updated container (test encode succeeds), so this is\npurely a settings-migration reset. Possibly related to #17861 (\"After migrations, my transcoding\nsections were back to default\") — however the reset still occurs on 12.4.0 with a clean encoding.xml\n(no `xsi:nil` attributes involved).\n\n### Workaround\n\nRe-select NVIDIA NVENC in Dashboard → Playback (or stop the server and edit encoding.xml while\nstopped).\n",
+      "reactions": {
+        "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18584/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18584/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18565",
+      "repository_url": "https://api.github.com/repos/jellyfin/jellyfin",
+      "labels_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18565/labels{/name}",
+      "comments_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18565/comments",
+      "events_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18565/events",
+      "html_url": "https://github.com/jellyfin/jellyfin/issues/18565",
+      "id": 6133496127,
+      "node_id": "I_kwDOCZjZM88AAAABbZW5Pw",
+      "number": 18565,
+      "title": "[12.x] Metadata language override not shared between alternate movie versions",
+      "user": {
+        "login": "harry71019",
+        "id": 59645782,
+        "node_id": "MDQ6VXNlcjU5NjQ1Nzgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/59645782?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/harry71019",
+        "html_url": "https://github.com/harry71019",
+        "followers_url": "https://api.github.com/users/harry71019/followers",
+        "following_url": "https://api.github.com/users/harry71019/following{/other_user}",
+        "gists_url": "https://api.github.com/users/harry71019/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/harry71019/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/harry71019/subscriptions",
+        "organizations_url": "https://api.github.com/users/harry71019/orgs",
+        "repos_url": "https://api.github.com/users/harry71019/repos",
+        "events_url": "https://api.github.com/users/harry71019/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/harry71019/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+        {
+          "id": 1155281980,
+          "node_id": "MDU6TGFiZWwxMTU1MjgxOTgw",
+          "url": "https://api.github.com/repos/jellyfin/jellyfin/labels/bug",
+          "name": "bug",
+          "color": "d73a4a",
+          "default": true,
+          "description": "Something isn't working",
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 0,
+      "created_at": "2026-10-31T09:50:19Z",
+      "updated_at": "2026-10-31T09:50:37Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": {
+        "id": 9475508,
+        "node_id": "IT_kwDOArlL784AkJW0",
+        "name": "Bug",
+        "description": "An unexpected problem or behavior",
+        "color": "red",
+        "created_at": "2024-02-02T01:44:01Z",
+        "updated_at": "2024-07-26T12:30:32Z",
+        "is_enabled": true
+      },
+      "status": null,
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Description of the bug\n\nAfter upgrading from Jellyfin 10.11.11 to 12.3, movies with multiple versions (e.g. 4K and 1080p) appear to retain independent preferred metadata-language settings, even though the versions are grouped as a single movie in the Jellyfin library.\n\nMy Movies library defaults to English metadata (en-US). For selected Taiwanese and Japanese movies, I manually override the preferred metadata download language to Chinese (Traditional ) (zh-TW)\n\nOn Jellyfin 12.3, changing the preferred metadata language for one movie version does not update the other version. I have to configure both versions separately.\n\nI also noticed that some grouped movies now display inconsistent Primary posters, Logos, and Backdrops across versions, with different artwork being fetched or displayed after the upgrade. Previously, these movies shared the same artwork.\n\nThe artwork inconsistency may be a separate issue, but it appears related to how individual versions retain metadata settings.\n\n### Reproduction steps\n\n1. Run Jellyfin Server 12.3 with a Movies library configured to use English (en-US) as the default metadata download language.\n\n2. Add a movie with two versions stored in the same folder, using Jellyfin's supported naming convention:\n\n```\nMovie (2025)/\n├── Movie (2025) - 2160p.mkv\n└── Movie (2025) - 1080p.mkv\n```\n\n3. Confirm Jellyfin recognizes both files as alternate versions of one movie.\n\n4. Open the movie's metadata editor for the 2160p version.\n\n5. Set Preferred download language to Chinese (Traditional) (zh-TW) or any other languages.\n\n6. Save the metadata settings and refresh metadata.\n\n7. Open the metadata editor for the 1080p version of the same movie.\n\n8. Observe that the metadata-language override was not propagated to the alternate version.\n\n### What is the current _bug_ behavior?\n\n- The two versions are grouped into a single movie but retain independent preferred metadata-language settings.\n\n- Changing the language override for one version does not update the alternate version.\n\n- Both versions must be configured individually, despite representing the same movie.\n\n- Some movies display inconsistent posters, logos, or backdrops across versions after upgrading to Jellyfin 12.3.\n\n### What is the expected _correct_ behavior?\n\n- Movie-level preferred metadata-language and region overrides should be consistent across the grouped versions.\n\n- Changing these settings on the grouped movie should apply to all its versions.\n\n- Movie-level metadata and artwork should remain consistent across alternate versions unless the user explicitly configures different values.\n\n- The metadata settings should not need to be edited separately for 4K and 1080p copies of the same movie.\n\n### Jellyfin Server version\n\n12.2\n\n### Specify commit id\n\n_No response_\n\n### Specify unstable release number\n\n_No response_\n\n### Specify version number\n\n_No response_\n\n### Specify the build version\n\n12.3\n\n### Environment\n\n```markdown\n- OS: Synology DSM (host), Ubuntu 26.04 (LinuxServer Docker container)\n- Linux Kernel: 4.4.302+\n- Virtualization: Docker (LinuxServer.io image, managed via Portainer)\n- Clients: Jellyfin Web; Jellyfin for Kodi on Nvidia Shield TV Pro; Wholphin\n- Browser: Google Chrome on Windows (v156)\n- FFmpeg Version: Jellyfin FFmpeg 8.1.3\n- Playback Method: Direct Play\n- Hardware Acceleration: Intel Quick Sync (QSV)\n- CPU Model: Intel Celeron J4125\n- GPU Model: Intel UHD Graphics 600\n- Plugins: Kodi Sync Queue, Meilisearch\n- Reverse Proxy: Synology DSM built-in reverse proxy (HTTPS)\n- Networking: Docker networking (bridge)\n- Jellyfin Data Storage & Filesystem:\n```\n\n### Jellyfin logs\n\n```shell\nNot sure what log to paste for this, but in particular the two movie version would have separate library metadata image folders\n```\n\n### FFmpeg logs\n\n```shell\n\n```\n\n### Client / Browser logs\n\n_No response_\n\n### Relevant screenshots or videos\n\n<img width=\"1633\" height=\"960\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/cba9369b-fcd7-40ea-aab8-5c54e4b5ea09\" />\n\n<img width=\"1638\" height=\"914\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/d9815e40-0966-49e5-bbe6-42bb7e5a7891\" />\n\nSee that the title name is different for the two versions? Here I already changed the images to match.\n\n### Additional information\n\n_No response_",
+      "reactions": {
+        "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18565/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18565/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18562",
+      "repository_url": "https://api.github.com/repos/jellyfin/jellyfin",
+      "labels_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18562/labels{/name}",
+      "comments_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18562/comments",
+      "events_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18562/events",
+      "html_url": "https://github.com/jellyfin/jellyfin/issues/18562",
+      "id": 6127678287,
+      "node_id": "I_kwDOCZjZM88AAAABbTzzTw",
+      "number": 18562,
+      "title": "Live TV: missing ffprobe codec_type causes incorrect video selection and unnecessary transcoding",
+      "user": {
+        "login": "cheapjourney",
+        "id": 114882208,
+        "node_id": "U_kgDOBtj2oA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/114882208?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cheapjourney",
+        "html_url": "https://github.com/cheapjourney",
+        "followers_url": "https://api.github.com/users/cheapjourney/followers",
+        "following_url": "https://api.github.com/users/cheapjourney/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cheapjourney/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cheapjourney/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cheapjourney/subscriptions",
+        "organizations_url": "https://api.github.com/users/cheapjourney/orgs",
+        "repos_url": "https://api.github.com/users/cheapjourney/repos",
+        "events_url": "https://api.github.com/users/cheapjourney/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cheapjourney/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 0,
+      "created_at": "2026-10-30T22:05:28Z",
+      "updated_at": "2026-10-30T22:05:28Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": null,
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "This report separates the remaining stream-classification problem from the original probing crash reported in #18055.\n\nPR #18243 fixed the `GetAspectRatio()` exception caused by missing video dimensions. After upgrading to Jellyfin 12.3.0, probing completes successfully, but streams for which ffprobe omits `codec_type` are still interpreted as video streams.\n\nIf one of these unclassified streams appears before the real video stream, Jellyfin selects it and unnecessarily transcodes the video.\n\nPrevious investigation:\n- Initial analysis: https://github.com/jellyfin/jellyfin/issues/18055#issuecomment-6112652318\n- Detailed follow-up after upgrading to 12.3: https://github.com/jellyfin/jellyfin/issues/18055#issuecomment-6428720657\n- Related crash fix: #18243\n\n**Confirmed on 12.3.0. I have not yet verified this remaining problem on 12.4 or current master.**\n\n### Reproduction steps\n\n1. Play a DVB-C MPEG-TS channel through the official NextPVR plugin 15.0.0.0.\n2. Use a stream containing entries without `codec_type` before the actual video stream.\n3. Inspect the selected video metadata and transcoding decision.\n\nIn my setup, Das Erste HD produces this ffprobe stream order:\n\n```text\nindex 0: codec_type=data\nindex 1: codec_type key absent\nindex 2: codec_type key absent\nindex 3: codec_type key absent\nindex 4: codec_type=video, codec_name=h264,\n         width=1280, height=720, 50 fps, DAR=16:9\n... audio and subtitle streams ...\n```\n\nThe `codec_type` property is entirely absent for indexes 1–3, rather than explicitly set to null.\n\nAs a comparison, ZDF HD on the same setup places the actual H.264 video before the unclassified entries.\n\n### Current behavior\n\n**Das Erste HD:**\n- Selected video codec: null\n- Width and height: null\n- Transcode reasons include `ContainerNotSupported`, `VideoCodecNotSupported` and `AudioCodecNotSupported`\n- Video is transcoded.\n\n**ZDF HD:**\n- Selected video codec: h264\n- Width and height: 1280×720\n- Video is copied using `-codec:v:0 copy`.\n\nThe specific issue is unnecessary video transcoding. Container remuxing or audio conversion may still be required independently.\n\n### Expected behavior\n\nStreams without `codec_type` should not implicitly become video streams. Jellyfin should select the actual H.264 video with its correct metadata and allow video stream copying when the client supports it.\n\n### Environment\n\n- Jellyfin Server: 12.3.0\n- OS: Linux\n- Virtualization: LXC on Proxmox\n- FFmpeg: jellyfin-ffmpeg8 8.1.3\n- Plugin: official NextPVR 15.0.0.0\n- Input: DVB-C MPEG-TS Live TV\n\n### Suspected cause\n\nIn the investigated code, `MediaStreamInfo.CodecType` is non-nullable:\n\n```csharp\n[JsonPropertyName(\"codec_type\")]\npublic CodecType CodecType { get; set; }\n```\n\nSince `CodecType.Video == 0`, an omitted JSON property leaves the value at `Video`.\n\n`ProbeResultNormalizer.GetMediaStream()` consequently creates a video entry without a codec or dimensions.\n\n`LiveStreamHelper.AddMediaInfoWithProbe()` then selects the first video entry using effectively:\n\n```csharp\nmediaStreams\n    .Where(i => i.Type == MediaStreamType.Video)\n    .Take(1)\n```\n\nFor the observed ARD stream, an unclassified entry wins over the real H.264 stream at index 4. For ZDF, the real video comes first, explaining the different result.\n\n### Possible fix and regression test\n\nOne possible approach is to make `CodecType` nullable and explicitly classify missing values as data/unknown, rather than implicitly video. Ignoring unclassified streams would be another possible policy.\n\nA regression fixture could contain unclassified entries before a valid H.264 video stream and verify that:\n\n- Unclassified entries do not become video streams.\n- The real video retains its codec, width and height.\n- Live TV selects that real video stream.\n\nA proof-of-concept diff and fixture/test were prepared during the earlier investigation, but have not been compiled or executed. They should be considered a proposal, not a validated fix.\n\n### Diagnostic material\n\nThe linked comments contain extracted ffprobe fields, the ARD/ZDF comparison and the detailed code-path analysis. Full raw server/FFmpeg logs and a complete fixture are not attached to this report.",
+      "reactions": {
+        "url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18562/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/jellyfin/jellyfin/issues/18562/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    }
+  ],
+  "search_type": "lexical"
+}

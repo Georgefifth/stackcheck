@@ -1,0 +1,54 @@
+# Example stack — what STACKCHECK preloads, labelled "Example" on screen (instant demo path)
+
+Committed 2026-12-02. Expected summary: "Checked 5 services — 2 with reports" (jellyfin + gitea).
+Quotes verified as contiguous substrings of their raw sources after whitespace normalization
+(raw sources: evidence/fixtures-raw/).
+
+compose: |
+  services:
+    jellyfin:
+      image: jellyfin/jellyfin:12.3
+    gitea:
+      image: gitea/gitea:1.25.4
+    nginx:
+      image: nginx:1.27
+    redis:
+      image: redis:7.2
+    postgres:
+      image: postgres:16.4
+
+services:
+  - service: jellyfin
+    image: jellyfin/jellyfin:12.3
+    expected_card: flagship breakage card (identical expectations to evidence/representative-stack.yml, jellyfin entry): "2 users reported", quotes linking to https://github.com/jellyfin/jellyfin/issues/18584, the "Not in the release notes" flag beside the 63-word notes, and the re-pin step naming jellyfin/jellyfin:12.3 and /config/encoding.xml
+  - service: gitea
+    image: gitea/gitea:1.25.4
+    repo: go-gitea/gitea
+    pinned: 1.25.4
+    covered_until: 1.26.0
+    expected_card: dispute card. Verdict line reads "maintainers and reporters disagree here" with both sides' linked quotes:
+    finding_quote_source: issue title (labelled "issue title")
+    finding_quote: 'Missing documentation of breaking change in release notes v1.26.0'
+    finding_source: https://github.com/go-gitea/gitea/issues/37390
+    reporter_position:
+      quote: 'From our perspective, both of these changes introduce breaking behavior.'
+      source: https://github.com/go-gitea/gitea/issues/37390 (comment by thbeu, 2026-04-23)
+    maintainer_position:
+      quote: 'have a migration for the change, so that it will not be considered as a break change.'
+      source: https://github.com/go-gitea/gitea/issues/37390 (comment by lunny, MEMBER, 2026-04-23)
+    count_label: 1 user reported
+  - service: nginx
+    image: nginx:1.27
+    expected_row: "No saved reports for this service yet"
+  - service: redis
+    image: redis:7.2
+    expected_row: "No saved reports for this service yet"
+  - service: postgres
+    image: postgres:16.4
+    expected_row: "No saved reports for this service yet"
+
+expected_summary:
+  text: Checked 5 services — 2 with reports
+  cards: 5
+  cards_with_findings: 2
+  cards_with_findings_names: jellyfin, gitea
