@@ -33,7 +33,7 @@ Size scale: display 52px desktop / 32px mobile, section 24px, body 17px, small 1
 
 ## Layout archetype
 
-Evidence workbench: one centered column (max-width 1080px) on warm paper. The input state is a single centered card — the whole screen is one heading, one sentence, one compose box and one pill. The result state keeps the column and adds a summary line ("Checked 5 services — 2 with reports"), then stacks one finding row per service separated by hairlines: collapsed row = service name, pinned tag in mono, chip, report count; expanded row = verbatim quote blocks, maintainer verdicts, the re-pin step, and a footer with the cached-as-of note and links. A "Sort by risk" toggle sits in the results header. The primary action lives on the input card; every secondary action is an outlined quiet pill.
+Evidence workbench: one centered column (max-width 1080px) on warm paper. The input state is a single centered card — the whole screen is one heading, one sentence, one compose box and one pill. The result state keeps the column and adds a summary line ("Checked 5 services — 2 with reports"), then stacks one finding row per service separated by hairlines: collapsed row = service name, pinned tag in mono, chip, report count; expanded row = verbatim quote blocks, maintainer verdicts, the re-pin step, and a footer with the cached-as-of note and links. Cards with findings render expanded by default — quotes, flags and re-pin steps are visible without any interaction (collapsing is optional); rows without findings stay collapsed. A "Sort by risk" toggle sits in the results header. The primary action lives on the input card; every secondary action is an outlined quiet pill.
 
 ## Signature element
 

@@ -1,14 +1,30 @@
 # Claims ledger: STACKCHECK
 
-Every public claim (README, Devpost, video, UI) must trace to evidence here. Run `python3 scripts/audit_claims.py` before any gate that checks claims.
+Every public claim (README, Devpost, video, UI) must trace to evidence here. `python3 scripts/audit_claims.py` runs each row's evidence: `cmd` must exit 0, `file` must exist, `url` must return HTTP 200.
 
-| Claim (public wording) | Evidence | Status |
-|---|---|---|
-| Release notes under-report breaking changes; issue trackers carry the real reports | evidence/recall-check.md (two verified omissions: Jellyfin v12.4 https://github.com/jellyfin/jellyfin/issues/18584 vs 63-word notes; Immich v3.4.0 https://github.com/immich-app/immich/issues/33194 vs 1,909-word notes) | verified 2026-12-02 |
-| "2 users reported hardware acceleration silently reset" (Jellyfin v12.4 card) | evidence/recall-check.md quotes + https://github.com/jellyfin/jellyfin/issues/18584 comments (1 reporter + "I can confirm this." + VA-API/AMF variant) | verified 2026-12-02 |
-| Uncurated recall: 23 of 50 issue candidates survived maintainer scrutiny across 5 uncurated services (<=46% on one broad query) | evidence/recall-check.md (method, classification, one maintainer-rejected case) | verified 2026-12-02 |
-| Every card quote traces verbatim to a real issue body | quote-or-drop gate in the build; contracts/slice.md checks 3-4 | to be shown at slice |
-| Maintainer disputes and rejections are shown, not hidden | Gitea #37390 dispute fixture + paperless#14795 rejection fixture (evidence/recall-check.md) | verified 2026-12-02 |
-| Instant demo works with no account, no token, no key | cached fixture path, contracts/slice.md checks 1-2 | to be shown at slice |
-| Prior art credited: UpgradeRiskAnalyzer, augur, landmines, palier ship issue-mining elsewhere; STACKCHECK is the compose-native, zero-install, quote-or-drop packaging | evaluation/idea-cross-check.md (round-4 verifications with URLs) | verified 2026-12-02 |
-| Judging never hits GitHub rate limits (60 req/h unauthenticated) | dual cache design; project/spec.md Risks; zero GitHub calls on judged path | to be shown at slice |
+| Claim | Evidence | Kind |
+| --- | --- | --- |
+| Release notes under-report breaking changes; the real reports live in issues (two verified omissions: Jellyfin v12.4's 63-word notes, Immich v3.4.0's 1,909-word notes) | evidence/recall-check.md | file |
+| The Jellyfin v12.4 card reads "2 users reported hardware acceleration silently reset", counted per the rule below | evidence/fixtures-raw/jellyfin-18584-comments.json | file |
+| Every rendered quote appears word for word in its linked source under the matching rule below | evidence/recall-check.md | file |
+| The quote-or-drop gate rejects a seeded corrupted quote | npm run test -- --run gate | cmd |
+| Uncurated recall: 23 of 50 issue candidates survived maintainer scrutiny across 5 uncurated services (one broad query) | evidence/recall-check.md | file |
+| Maintainer disputes and rejections are shown, never hidden (Gitea #37390 dispute, paperless-ngx #14795 maintainer rejection) | evidence/fixtures-raw/gitea-37390-comments.json | file |
+| The instant demo works with no account, no token and no key, on the labelled example stack | evidence/example-stack.yml | file |
+| The representative product-use case is reproducible from a committed input and expected list | evidence/representative-stack.yml | file |
+| GitHub's unauthenticated REST limit is 60 requests per hour, so the judged path never calls GitHub | https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api | url |
+| Issue-mining prior art is credited openly (UpgradeRiskAnalyzer, augur, landmines, palier); this build is the compose-native, zero-install, quote-or-drop packaging | evaluation/idea-cross-check.md | file |
+
+## Definitions (rules the on-screen quotes and numbers must follow)
+
+- Quote matching rule: a rendered quote must be a contiguous substring of the stored raw source text (issue body, issue title, or issue comment) after both sides have whitespace runs collapsed to single spaces. On-screen, each quote carries the line "quote checked against the issue body, word for word", and the report footer states the rule. Verbatim issue titles are a valid quote source and are labelled "issue title".
+- Counting rule: a card's "N users reported" is the number of distinct GitHub accounts, reporter included, whose issue or comment text matched the same symptom. The Jellyfin v12.4 count of 2 is the reporter plus the exact "I can confirm this." confirmation; the VA-API-to-AMF variant renders as a related report line and is not counted. Cards never count anonymous or unverifiable sources.
+
+## Measured figures kept out of public copy
+
+- The "about 20 minutes" current-workflow figure for a 12-service stack is an unmeasured estimate. It stays out of README, Devpost and video copy until timed, or is labelled an estimate where it appears.
+
+## Status notes (kept current)
+
+- Verified 2026-12-02: the two release-note omissions, the recall counts, the dispute and rejection fixtures, the rate-limit figure (re-fetched by the round-4 cross-check and the contract review).
+- To be shown at slice evaluation: the quote-or-drop gate behavior on the seeded corrupted quote, the zero-call judged path, and the on-screen counts equal to the cards shown.

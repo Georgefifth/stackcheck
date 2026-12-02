@@ -34,7 +34,15 @@ False positives are manageable: (a) 48% precision on a deliberately broad single
 
 The round-4 reviewer found one evidence-curation defect and its fix is binding on the product design: maintainer verdicts are first-class card data. (a) Every card shows maintainer verdicts — labels, `state_reason`, `closed_by`, in-thread maintainer comments — alongside user reports; (b) paperless-ngx#14795 is dropped as a card fixture and retained only as an explicitly maintainer-rejected weak-signal fixture (below); (c) the recall figure is restated honestly as "23 of 50 candidates survived maintainer scrutiny on the sample; 1 was rejected by maintainers as a user configuration error" (<=46% precision). Source: evaluation/idea-cross-check.md, "Mandatory fix before build"; raw verification in evidence/round4-cross-check-verification.md.
 
-## Two verified "in issues, not in release notes" cases (uncurated)
+## Quote matching and counting rules (defined 2026-12-02, after the contract review found two defective quotes)
+
+The contract review (evaluation/contract-review-slice.md, "Truth findings") probed every retained quote and found one editorial truncation (vaultwarden#7530, re-extracted above) and one quote that only matched after whitespace normalization (the jellyfin#18584 flagship). The rules are now fixed and binding on the build, and are repeated in project/claims.md so the on-screen claims cannot drift from them:
+
+- Matching rule: a rendered quote must be a contiguous substring of the stored raw source text (issue body, issue title, or issue comment) after both sides have whitespace runs collapsed to single spaces. Every fixture quote below and in evidence/representative-stack.yml / evidence/example-stack.yml was verified under exactly this rule against evidence/fixtures-raw/ (six body quotes: PASS). On screen, each quote carries "quote checked against the issue body, word for word" and the report footer states the rule.
+- Title rule: verbatim issue titles are a legitimate quote source and are labelled "issue title" (the vaultwarden#7607 retention above is a title and is now labelled).
+- Counting rule: "N users reported" is the number of distinct GitHub accounts, reporter included, whose issue or comment text matched the same symptom. The Jellyfin v12.4 count of 2 is the reporter plus the exact "I can confirm this." confirmation (raw: evidence/fixtures-raw/jellyfin-18584-comments.json); the VA-API-to-AMF variant renders as a related report line and is not counted.
+
+
 
 ### 1. Jellyfin v12.4 — migration silently resets hardware acceleration
 
@@ -59,8 +67,8 @@ Release notes (GitHub API `releases/tags/v3.4.0`, fetched 2026-12-02) are 1,909 
 - grafana/grafana#138872: "After upgrading from 13.1.4 to 13.3.1, every public (shared) dashboard page GET /public-dashboards/:accessToken returns HTTP 500 with the error page "Failed to get settings"." (https://github.com/grafana/grafana/issues/138872)
 - paperless-ngx/paperless-ngx#14795 — DOWNGRADED by the round-4 cross-check, not a card fixture: "After upgrading the Docker image to `ghcr.io/paperless-ngx/paperless-ngx:3.5.0`, the container fails during startup inside the `init-migrations` s6 service and exits immediately." (https://github.com/paperless-ngx/paperless-ngx/issues/14795) is real and quoted verbatim, but the issue is closed `not_planned` by maintainer shamoon with labels "not a bug" ("not a bug in paperless-ngx") and "ai" ("ai did this"), because the reporter's own diff commented out `PAPERLESS_APPS` (verified by the round-4 reviewer, evidence/round4-cross-check-verification.md). Retained only as the maintainer-rejected / maintainer-verdict fixture: any card for it must read "maintainers classified this as a user configuration error" and must never claim an upgrade regression.
 - paperless-ngx/paperless-ngx#14747: "After the update to 3.4.2 my custom fields are missing." (https://github.com/paperless-ngx/paperless-ngx/issues/14747)
-- dani-garcia/vaultwarden#7530: "After upgrading from 1.36.0 to 1.37.0 (and confirmed still present on 1.37.1), login via the web v[ault hangs]" (https://github.com/dani-garcia/vaultwarden/issues/7530)
-- dani-garcia/vaultwarden#7607: "Bitwarden clients since version 2026.8.0 fails" — 124-comment compatibility thread against server 1.37.x (https://github.com/dani-garcia/vaultwarden/issues/7607), the pinned-version-compat case.
+- dani-garcia/vaultwarden#7530: "After upgrading from 1.36.0 to 1.37.0 (and confirmed still present on 1.37.1), login via the web vault (browser) hangs indefinitely on the \"unlocking\" spinner and never completes." (https://github.com/dani-garcia/vaultwarden/issues/7530) — quote re-extracted verbatim from the raw body on 2026-12-02 after the contract review found the earlier retention was an editorial truncation; it now verifies as a contiguous substring of the stored raw body under the matching rule below.
+- dani-garcia/vaultwarden#7607: "Bitwarden clients since version 2026.8.0 fails" — issue title, verbatim (titles are a labelled quote source under the matching rule below); 124-comment compatibility thread against server 1.37.x (https://github.com/dani-garcia/vaultwarden/issues/7607), the pinned-version-compat case.
 
 ## Rate-limit observations (judging-week risk)
 
