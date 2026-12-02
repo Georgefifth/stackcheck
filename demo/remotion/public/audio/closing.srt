@@ -1,0 +1,11 @@
+1
+00:00:00,100 --> 00:00:01,804
+Stackcheck.
+
+2
+00:00:01,754 --> 00:00:03,918
+Paste a compose file.
+
+3
+00:00:03,918 --> 00:00:09,411
+See what actually broke when people upgraded each pinned image, before you touch your stack.

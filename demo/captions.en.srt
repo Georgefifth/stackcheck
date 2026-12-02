@@ -1,0 +1,203 @@
+1
+00:00:00,100 --> 00:00:01,971
+You run a homelab.
+
+2
+00:00:01,971 --> 00:00:05,060
+Your compose file pins every image.
+
+3
+00:00:05,060 --> 00:00:07,620
+Tonight you want to bump a few of them.
+
+4
+00:00:07,620 --> 00:00:10,384
+The release notes say bugfixes.
+
+5
+00:00:10,384 --> 00:00:12,919
+What they leave out is already waiting in the
+
+6
+00:00:12,919 --> 00:00:16,073
+issue tracker, filed by people who upgraded before you.
+
+7
+00:00:16,233 --> 00:00:18,801
+Stackcheck does three things.
+
+8
+00:00:18,801 --> 00:00:22,443
+It reads the pinned image tags in your compose file.
+
+9
+00:00:22,443 --> 00:00:25,880
+It matches each version to real issue reports.
+
+10
+00:00:25,880 --> 00:00:30,267
+Then a quote gate drops any claim that is not verbatim in its source.
+
+11
+00:00:30,267 --> 00:00:32,736
+What survives is evidence: what users
+
+12
+00:00:32,736 --> 00:00:35,540
+reported, and what maintainers concluded.
+
+13
+00:00:35,700 --> 00:00:37,739
+Here is the whole product.
+
+14
+00:00:37,739 --> 00:00:40,888
+The example stack is already in the box.
+
+15
+00:00:40,888 --> 00:00:42,487
+One click.
+
+16
+00:00:42,487 --> 00:00:46,092
+The report is on screen in ninety-nine milliseconds.
+
+17
+00:00:46,092 --> 00:00:47,727
+No account.
+
+18
+00:00:47,727 --> 00:00:49,173
+No token.
+
+19
+00:00:49,333 --> 00:00:51,516
+Jellyfin comes first.
+
+20
+00:00:51,516 --> 00:00:54,252
+Two users reported that upgrading to twelve
+
+21
+00:00:54,252 --> 00:00:57,370
+point four silently reset hardware acceleration.
+
+22
+00:00:57,370 --> 00:01:00,567
+A red stamp: not in the release notes.
+
+23
+00:01:00,567 --> 00:01:02,333
+Open the notes.
+
+24
+00:01:02,333 --> 00:01:05,194
+Sixty-three words of bugfixes.
+
+25
+00:01:05,194 --> 00:01:07,775
+And here are their exact words, linked to the
+
+26
+00:01:07,775 --> 00:01:10,873
+issue, each checked word for word against the source.
+
+27
+00:01:11,033 --> 00:01:12,723
+How to recover.
+
+28
+00:01:12,723 --> 00:01:18,024
+Stay on twelve point three and back up encoding dot xml before you upgrade.
+
+29
+00:01:18,024 --> 00:01:20,464
+One click copies the step.
+
+30
+00:01:20,464 --> 00:01:23,204
+Now watch: reload the page.
+
+31
+00:01:23,204 --> 00:01:26,740
+The report and your compose come back exactly as they were.
+
+32
+00:01:26,900 --> 00:01:29,227
+Not every report is settled.
+
+33
+00:01:29,227 --> 00:01:31,980
+Gitea's card shows a live dispute.
+
+34
+00:01:31,980 --> 00:01:35,045
+The reporter says: breaking change.
+
+35
+00:01:35,045 --> 00:01:38,374
+The maintainer says: it has a migration.
+
+36
+00:01:38,374 --> 00:01:40,958
+Both sides are quoted and linked.
+
+37
+00:01:40,958 --> 00:01:43,470
+Stackcheck shows the argument.
+
+38
+00:01:43,470 --> 00:01:45,340
+It does not pick a winner.
+
+39
+00:01:45,500 --> 00:01:47,839
+Now paste a real stack.
+
+40
+00:01:47,839 --> 00:01:52,659
+Paperless-ngx has two reports, and the maintainers rejected both.
+
+41
+00:01:52,659 --> 00:01:56,866
+They render as weak signals, with the maintainer's own words.
+
+42
+00:01:56,866 --> 00:01:59,342
+Never as confirmed breaks.
+
+43
+00:01:59,342 --> 00:02:01,907
+Weak evidence stays visibly weak.
+
+44
+00:02:02,067 --> 00:02:06,882
+This paste carries one deliberately corrupted quote, our own self-test.
+
+45
+00:02:06,882 --> 00:02:10,572
+The gate drops it and counts it: one claim dropped.
+
+46
+00:02:10,572 --> 00:02:14,070
+Nothing renders unless its words match the source.
+
+47
+00:02:14,070 --> 00:02:17,240
+Every number on screen is a real gate decision.
+
+48
+00:02:17,400 --> 00:02:19,054
+Stackcheck.
+
+49
+00:02:19,054 --> 00:02:21,218
+Paste a compose file.
+
+50
+00:02:21,218 --> 00:02:24,035
+See what actually broke when people upgraded each
+
+51
+00:02:24,035 --> 00:02:26,507
+pinned image, before you touch your stack.

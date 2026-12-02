@@ -1,0 +1,27 @@
+1
+00:00:00,100 --> 00:00:02,477
+Not every report is settled.
+
+2
+00:00:02,427 --> 00:00:05,180
+Gitea's card shows a live dispute.
+
+3
+00:00:05,180 --> 00:00:08,245
+The reporter says: breaking change.
+
+4
+00:00:08,245 --> 00:00:11,574
+The maintainer says: it has a migration.
+
+5
+00:00:11,574 --> 00:00:14,158
+Both sides are quoted and linked.
+
+6
+00:00:14,158 --> 00:00:16,670
+Stackcheck shows the argument.
+
+7
+00:00:16,670 --> 00:00:18,786
+It does not pick a winner.

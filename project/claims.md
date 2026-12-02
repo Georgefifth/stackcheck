@@ -19,6 +19,7 @@ Every public claim (README, Devpost, video, UI) must trace to evidence here. `py
 | The invalid-token path fails against real GitHub's 401 with a plain message and keeps the cached labels | evidence/live-mock/real-github-401.json | file |
 | On live re-check the quote-or-drop gate drops and counts a claim whose source text changed | evidence/live-mock/altered-comment.json | file |
 | A completed check survives F5 (report and compose restored within a 30-minute TTL) and "Reset to Example" clears it | evidence/sprint-01/persistence.json | file |
+| 69% of the demo video is real product footage (101.7 s live of 146.6 s, measured from the render timeline) | demo/remotion/src/timeline.json | file |
 
 ## Definitions (rules the on-screen quotes and numbers must follow)
 

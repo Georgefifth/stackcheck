@@ -1,0 +1,15 @@
+1
+00:00:00,100 --> 00:00:04,965
+This paste carries one deliberately corrupted quote, our own self-test.
+
+2
+00:00:04,915 --> 00:00:08,605
+The gate drops it and counts it: one claim dropped.
+
+3
+00:00:08,605 --> 00:00:12,103
+Nothing renders unless its words match the source.
+
+4
+00:00:12,103 --> 00:00:15,480
+Every number on screen is a real gate decision.

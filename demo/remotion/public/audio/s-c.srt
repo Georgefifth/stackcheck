@@ -1,0 +1,19 @@
+1
+00:00:00,100 --> 00:00:01,840
+How to recover.
+
+2
+00:00:01,790 --> 00:00:07,091
+Stay on twelve point three and back up encoding dot xml before you upgrade.
+
+3
+00:00:07,091 --> 00:00:09,531
+One click copies the step.
+
+4
+00:00:09,531 --> 00:00:12,271
+Now watch: reload the page.
+
+5
+00:00:12,271 --> 00:00:16,045
+The report and your compose come back exactly as they were.

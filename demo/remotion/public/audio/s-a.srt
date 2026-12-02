@@ -1,0 +1,23 @@
+1
+00:00:00,100 --> 00:00:02,189
+Here is the whole product.
+
+2
+00:00:02,139 --> 00:00:05,288
+The example stack is already in the box.
+
+3
+00:00:05,288 --> 00:00:06,887
+One click.
+
+4
+00:00:06,887 --> 00:00:10,492
+The report is on screen in ninety-nine milliseconds.
+
+5
+00:00:10,492 --> 00:00:12,127
+No account.
+
+6
+00:00:12,127 --> 00:00:13,762
+No token.

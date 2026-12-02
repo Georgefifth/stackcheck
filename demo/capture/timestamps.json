@@ -1,0 +1,159 @@
+[
+  {
+    "idx": 0,
+    "name": "s-a",
+    "session": "demo",
+    "focus": [
+      {
+        "t": 3.32,
+        "x": 709,
+        "y": 806
+      }
+    ],
+    "file": "/home/yap/Test/Zyrelyx/demo/capture/raw/session-demo.webm",
+    "range": [
+      0,
+      12.13
+    ]
+  },
+  {
+    "idx": 1,
+    "name": "s-b",
+    "session": "demo",
+    "focus": [
+      {
+        "t": 3.42,
+        "x": 1045,
+        "y": 360
+      },
+      {
+        "t": 8,
+        "x": 960,
+        "y": 791
+      },
+      {
+        "t": 14.9,
+        "x": 960,
+        "y": 930
+      }
+    ],
+    "file": "/home/yap/Test/Zyrelyx/demo/capture/raw/session-demo.webm",
+    "range": [
+      12.13,
+      32.31
+    ]
+  },
+  {
+    "idx": 2,
+    "name": "s-c",
+    "session": "demo",
+    "focus": [
+      {
+        "t": 0.42,
+        "x": 976,
+        "y": 264
+      },
+      {
+        "t": 2.42,
+        "x": 590,
+        "y": 570
+      }
+    ],
+    "file": "/home/yap/Test/Zyrelyx/demo/capture/raw/session-demo.webm",
+    "range": [
+      32.31,
+      46.36
+    ]
+  },
+  {
+    "idx": 3,
+    "name": "s-d1",
+    "session": "demo",
+    "focus": [
+      {
+        "t": 0.39,
+        "x": 960,
+        "y": 1461
+      },
+      {
+        "t": 3.97,
+        "x": 960,
+        "y": 597
+      }
+    ],
+    "file": "/home/yap/Test/Zyrelyx/demo/capture/raw/session-demo.webm",
+    "range": [
+      46.36,
+      61.81
+    ]
+  },
+  {
+    "idx": 4,
+    "name": "s-d2",
+    "session": "demo",
+    "focus": [
+      {
+        "t": 0.42,
+        "x": 544,
+        "y": -875
+      },
+      {
+        "t": 0.81,
+        "x": 960,
+        "y": 587
+      },
+      {
+        "t": 2.4,
+        "x": 709,
+        "y": 810
+      },
+      {
+        "t": 2.83,
+        "x": 960,
+        "y": 3220
+      },
+      {
+        "t": 6.42,
+        "x": 960,
+        "y": 552
+      }
+    ],
+    "file": "/home/yap/Test/Zyrelyx/demo/capture/raw/session-demo.webm",
+    "range": [
+      61.81,
+      75.41
+    ]
+  },
+  {
+    "idx": 5,
+    "name": "s-d3",
+    "session": "demo",
+    "focus": [
+      {
+        "t": 0.41,
+        "x": 544,
+        "y": -2634
+      },
+      {
+        "t": 0.77,
+        "x": 960,
+        "y": 591
+      },
+      {
+        "t": 2.58,
+        "x": 709,
+        "y": 810
+      },
+      {
+        "t": 3,
+        "x": 567,
+        "y": 791
+      }
+    ],
+    "file": "/home/yap/Test/Zyrelyx/demo/capture/raw/session-demo.webm",
+    "range": [
+      75.41,
+      89.88
+    ]
+  }
+]

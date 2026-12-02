@@ -1,0 +1,399 @@
+[
+  {
+    "name": "s-a",
+    "url": "http://localhost:5173",
+    "session": "demo",
+    "actions": [
+      {
+        "type": "waitFor",
+        "sel": "#compose",
+        "__focus": null
+      },
+      {
+        "type": "wait",
+        "ms": 2600,
+        "__focus": null
+      },
+      {
+        "type": "click",
+        "sel": ".primary-button",
+        "__focus": [
+          709,
+          806.28125
+        ]
+      },
+      {
+        "type": "waitFor",
+        "sel": ".report-shell",
+        "__focus": null
+      },
+      {
+        "type": "wait",
+        "ms": 8200,
+        "__focus": null
+      }
+    ],
+    "__focusLog": [
+      {
+        "t": 3.33,
+        "x": 709,
+        "y": 806
+      }
+    ]
+  },
+  {
+    "name": "s-b",
+    "session": "demo",
+    "actions": [
+      {
+        "type": "waitFor",
+        "sel": ".stamp",
+        "__focus": null
+      },
+      {
+        "type": "wait",
+        "ms": 3000,
+        "__focus": null
+      },
+      {
+        "type": "click",
+        "sel": ".notes-details summary",
+        "__focus": [
+          1045,
+          360.296875
+        ]
+      },
+      {
+        "type": "wait",
+        "ms": 4200,
+        "__focus": null
+      },
+      {
+        "type": "scrollIntoView",
+        "sel": ".quote-text",
+        "__focus": [
+          960,
+          790.6875
+        ]
+      },
+      {
+        "type": "wait",
+        "ms": 6500,
+        "__focus": null
+      },
+      {
+        "type": "hover",
+        "sel": ".verified-line",
+        "__focus": [
+          960,
+          929.578125
+        ]
+      },
+      {
+        "type": "wait",
+        "ms": 4300,
+        "__focus": null
+      }
+    ],
+    "__focusLog": [
+      {
+        "t": 15.6,
+        "x": 1045,
+        "y": 360
+      },
+      {
+        "t": 20.19,
+        "x": 960,
+        "y": 791
+      },
+      {
+        "t": 27.11,
+        "x": 960,
+        "y": 930
+      }
+    ]
+  },
+  {
+    "name": "s-c",
+    "session": "demo",
+    "actions": [
+      {
+        "type": "click",
+        "sel": ".recovery-link",
+        "__focus": [
+          976,
+          263.546875
+        ]
+      },
+      {
+        "type": "wait",
+        "ms": 1600,
+        "__focus": null
+      },
+      {
+        "type": "click",
+        "sel": ".repin .secondary-button",
+        "__focus": [
+          590,
+          569.671875
+        ]
+      },
+      {
+        "type": "wait",
+        "ms": 2400,
+        "__focus": null
+      },
+      {
+        "type": "goto",
+        "url": "http://localhost:5173",
+        "__focus": null
+      },
+      {
+        "type": "waitFor",
+        "sel": ".report-shell",
+        "__focus": null
+      },
+      {
+        "type": "wait",
+        "ms": 8200,
+        "__focus": null
+      }
+    ],
+    "__focusLog": [
+      {
+        "t": 32.83,
+        "x": 976,
+        "y": 264
+      },
+      {
+        "t": 34.84,
+        "x": 590,
+        "y": 570
+      }
+    ]
+  },
+  {
+    "name": "s-d1",
+    "session": "demo",
+    "actions": [
+      {
+        "type": "scrollIntoView",
+        "sel": ".service-dispute",
+        "__focus": [
+          960,
+          1461.3046875
+        ]
+      },
+      {
+        "type": "wait",
+        "ms": 3200,
+        "__focus": null
+      },
+      {
+        "type": "hover",
+        "sel": ".dispute-side .mini-quote",
+        "__focus": [
+          960,
+          597.109375
+        ]
+      },
+      {
+        "type": "wait",
+        "ms": 10500,
+        "__focus": null
+      }
+    ],
+    "__focusLog": [
+      {
+        "t": 46.89,
+        "x": 960,
+        "y": 1461
+      },
+      {
+        "t": 50.49,
+        "x": 960,
+        "y": 597
+      }
+    ]
+  },
+  {
+    "name": "s-d2",
+    "session": "demo",
+    "actions": [
+      {
+        "type": "click",
+        "sel": ".quiet-button",
+        "__focus": [
+          543.5,
+          -875
+        ]
+      },
+      {
+        "type": "waitFor",
+        "sel": "#compose",
+        "__focus": null
+      },
+      {
+        "type": "fill",
+        "sel": "#compose",
+        "text": "services:\n  grafana:\n    image: grafana/grafana:13.1.4\n  jellyfin:\n    image: jellyfin/jellyfin:12.3\n  immich-server:\n    image: ghcr.io/immich-app/immich-server:v3.1.0\n  vaultwarden:\n    image: vaultwarden/server:1.36.0\n  paperless-ngx:\n    image: ghcr.io/paperless-ngx/paperless-ngx:3.3.0\n",
+        "__focus": [
+          960,
+          586.78125
+        ]
+      },
+      {
+        "type": "wait",
+        "ms": 1200,
+        "__focus": null
+      },
+      {
+        "type": "click",
+        "sel": ".primary-button",
+        "__focus": [
+          709,
+          810.28125
+        ]
+      },
+      {
+        "type": "waitFor",
+        "sel": ".report-shell",
+        "__focus": null
+      },
+      {
+        "type": "scrollIntoView",
+        "sel": ".service-weak",
+        "__focus": [
+          960,
+          3219.640625
+        ]
+      },
+      {
+        "type": "wait",
+        "ms": 3200,
+        "__focus": null
+      },
+      {
+        "type": "hover",
+        "sel": ".service-weak .mini-quote",
+        "__focus": [
+          960,
+          552.390625
+        ]
+      },
+      {
+        "type": "wait",
+        "ms": 6200,
+        "__focus": null
+      }
+    ],
+    "__focusLog": [
+      {
+        "t": 62.42,
+        "x": 544,
+        "y": -875
+      },
+      {
+        "t": 62.81,
+        "x": 960,
+        "y": 587
+      },
+      {
+        "t": 64.41,
+        "x": 709,
+        "y": 810
+      },
+      {
+        "t": 64.84,
+        "x": 960,
+        "y": 3220
+      },
+      {
+        "t": 68.44,
+        "x": 960,
+        "y": 552
+      }
+    ]
+  },
+  {
+    "name": "s-d3",
+    "session": "demo",
+    "actions": [
+      {
+        "type": "click",
+        "sel": ".quiet-button",
+        "__focus": [
+          543.5,
+          -2634
+        ]
+      },
+      {
+        "type": "waitFor",
+        "sel": "#compose",
+        "__focus": null
+      },
+      {
+        "type": "fill",
+        "sel": "#compose",
+        "text": "services:\n  grafana:\n    image: grafana/grafana:13.1.4\n",
+        "__focus": [
+          960,
+          590.78125
+        ]
+      },
+      {
+        "type": "wait",
+        "ms": 1400,
+        "__focus": null
+      },
+      {
+        "type": "click",
+        "sel": ".primary-button",
+        "__focus": [
+          709,
+          810.28125
+        ]
+      },
+      {
+        "type": "waitFor",
+        "sel": ".drop-counter",
+        "__focus": null
+      },
+      {
+        "type": "scrollIntoView",
+        "sel": ".drop-counter",
+        "__focus": [
+          566.5,
+          791.1875
+        ]
+      },
+      {
+        "type": "wait",
+        "ms": 10500,
+        "__focus": null
+      }
+    ],
+    "__focusLog": [
+      {
+        "t": 76.05,
+        "x": 544,
+        "y": -2634
+      },
+      {
+        "t": 76.42,
+        "x": 960,
+        "y": 591
+      },
+      {
+        "t": 78.23,
+        "x": 709,
+        "y": 810
+      },
+      {
+        "t": 78.65,
+        "x": 567,
+        "y": 791
+      }
+    ]
+  }
+]

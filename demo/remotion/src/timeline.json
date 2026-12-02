@@ -1,0 +1,474 @@
+{
+  "fps": 30,
+  "frames": 4397,
+  "beats": [
+    {
+      "id": "photo-open",
+      "kind": "slide",
+      "vo": "You run a homelab. Your compose file pins every image. Tonight you want to bump a few of them. The release notes say bugfixes. What they leave out is already waiting in the issue tracker, filed by people who upgraded before you.",
+      "minSeconds": 14,
+      "audioDuration": 15.552,
+      "voice": "en-US-ChristopherNeural",
+      "from": 0,
+      "frames": 484,
+      "durationSec": 16.133,
+      "audioDur": 15.552
+    },
+    {
+      "id": "flow",
+      "kind": "slide",
+      "vo": "Stackcheck does three things. It reads the pinned image tags in your compose file. It matches each version to real issue reports. Then a quote gate drops any claim that is not verbatim in its source. What survives is evidence: what users reported, and what maintainers concluded.",
+      "minSeconds": 18,
+      "audioDuration": 18.912,
+      "voice": "en-US-ChristopherNeural",
+      "from": 484,
+      "frames": 584,
+      "durationSec": 19.467,
+      "audioDur": 18.912
+    },
+    {
+      "id": "s-a",
+      "kind": "live",
+      "segment": "s-a",
+      "vo": "Here is the whole product. The example stack is already in the box. One click. The report is on screen in ninety-nine milliseconds. No account. No token.",
+      "minSeconds": 9,
+      "audioDuration": 13.056,
+      "voice": "en-US-ChristopherNeural",
+      "from": 1068,
+      "frames": 409,
+      "durationSec": 13.633,
+      "audioDur": 13.056,
+      "focusFrames": [
+        {
+          "frame": 112,
+          "x": 709,
+          "y": 806
+        }
+      ]
+    },
+    {
+      "id": "s-b",
+      "kind": "live",
+      "segment": "s-b",
+      "vo": "Jellyfin comes first. Two users reported that upgrading to twelve point four silently reset hardware acceleration. A red stamp: not in the release notes. Open the notes. Sixty-three words of bugfixes. And here are their exact words, linked to the issue, each checked word for word against the source.",
+      "minSeconds": 18,
+      "audioDuration": 21.144,
+      "voice": "en-US-ChristopherNeural",
+      "from": 1477,
+      "frames": 651,
+      "durationSec": 21.7,
+      "audioDur": 21.144,
+      "focusFrames": [
+        {
+          "frame": 110,
+          "x": 1045,
+          "y": 360
+        },
+        {
+          "frame": 258,
+          "x": 960,
+          "y": 791
+        },
+        {
+          "frame": 481,
+          "x": 960,
+          "y": 930
+        }
+      ]
+    },
+    {
+      "id": "s-c",
+      "kind": "live",
+      "segment": "s-c",
+      "vo": "How to recover. Stay on twelve point three and back up encoding dot xml before you upgrade. One click copies the step. Now watch: reload the page. The report and your compose come back exactly as they were.",
+      "minSeconds": 14,
+      "audioDuration": 15.312,
+      "voice": "en-US-ChristopherNeural",
+      "from": 2128,
+      "frames": 476,
+      "durationSec": 15.867,
+      "audioDur": 15.312,
+      "focusFrames": [
+        {
+          "frame": 14,
+          "x": 976,
+          "y": 264
+        },
+        {
+          "frame": 82,
+          "x": 590,
+          "y": 570
+        }
+      ]
+    },
+    {
+      "id": "s-d1",
+      "kind": "live",
+      "segment": "s-d1",
+      "vo": "Not every report is settled. Gitea's card shows a live dispute. The reporter says: breaking change. The maintainer says: it has a migration. Both sides are quoted and linked. Stackcheck shows the argument. It does not pick a winner.",
+      "minSeconds": 13,
+      "audioDuration": 18.048,
+      "voice": "en-US-ChristopherNeural",
+      "from": 2604,
+      "frames": 558,
+      "durationSec": 18.6,
+      "audioDur": 18.048,
+      "focusFrames": [
+        {
+          "frame": 14,
+          "x": 960,
+          "y": 1461
+        },
+        {
+          "frame": 143,
+          "x": 960,
+          "y": 597
+        }
+      ]
+    },
+    {
+      "id": "s-d2",
+      "kind": "live",
+      "segment": "s-d2",
+      "vo": "Now paste a real stack. Paperless-ngx has two reports, and the maintainers rejected both. They render as weak signals, with the maintainer's own words. Never as confirmed breaks. Weak evidence stays visibly weak.",
+      "minSeconds": 13,
+      "audioDuration": 16.008,
+      "voice": "en-US-ChristopherNeural",
+      "from": 3162,
+      "frames": 497,
+      "durationSec": 16.567,
+      "audioDur": 16.008,
+      "focusFrames": [
+        {
+          "frame": 15,
+          "x": 544,
+          "y": -875
+        },
+        {
+          "frame": 30,
+          "x": 960,
+          "y": 587
+        },
+        {
+          "frame": 88,
+          "x": 709,
+          "y": 810
+        },
+        {
+          "frame": 103,
+          "x": 960,
+          "y": 3220
+        },
+        {
+          "frame": 235,
+          "x": 960,
+          "y": 552
+        }
+      ]
+    },
+    {
+      "id": "s-d3",
+      "kind": "live",
+      "segment": "s-d3",
+      "vo": "This paste carries one deliberately corrupted quote, our own self-test. The gate drops it and counts it: one claim dropped. Nothing renders unless its words match the source. Every number on screen is a real gate decision.",
+      "minSeconds": 13,
+      "audioDuration": 14.76,
+      "voice": "en-US-ChristopherNeural",
+      "from": 3659,
+      "frames": 460,
+      "durationSec": 15.333,
+      "audioDur": 14.76,
+      "focusFrames": [
+        {
+          "frame": 13,
+          "x": 544,
+          "y": -2634
+        },
+        {
+          "frame": 24,
+          "x": 960,
+          "y": 591
+        },
+        {
+          "frame": 82,
+          "x": 709,
+          "y": 810
+        },
+        {
+          "frame": 95,
+          "x": 567,
+          "y": 791
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "kind": "slide",
+      "vo": "Stackcheck. Paste a compose file. See what actually broke when people upgraded each pinned image, before you touch your stack.",
+      "minSeconds": 8,
+      "audioDuration": 8.688,
+      "voice": "en-US-ChristopherNeural",
+      "from": 4119,
+      "frames": 278,
+      "durationSec": 9.267,
+      "audioDur": 8.688
+    }
+  ],
+  "captions": [
+    {
+      "startMs": 100,
+      "endMs": 1971,
+      "text": "You run a homelab."
+    },
+    {
+      "startMs": 1971,
+      "endMs": 5060,
+      "text": "Your compose file pins every image."
+    },
+    {
+      "startMs": 5060,
+      "endMs": 7620,
+      "text": "Tonight you want to bump a few of them."
+    },
+    {
+      "startMs": 7620,
+      "endMs": 10384,
+      "text": "The release notes say bugfixes."
+    },
+    {
+      "startMs": 10384,
+      "endMs": 12919,
+      "text": "What they leave out is already waiting in the"
+    },
+    {
+      "startMs": 12919,
+      "endMs": 16073,
+      "text": "issue tracker, filed by people who upgraded before you."
+    },
+    {
+      "startMs": 16233,
+      "endMs": 18801,
+      "text": "Stackcheck does three things."
+    },
+    {
+      "startMs": 18801,
+      "endMs": 22443,
+      "text": "It reads the pinned image tags in your compose file."
+    },
+    {
+      "startMs": 22443,
+      "endMs": 25880,
+      "text": "It matches each version to real issue reports."
+    },
+    {
+      "startMs": 25880,
+      "endMs": 30267,
+      "text": "Then a quote gate drops any claim that is not verbatim in its source."
+    },
+    {
+      "startMs": 30267,
+      "endMs": 32736,
+      "text": "What survives is evidence: what users"
+    },
+    {
+      "startMs": 32736,
+      "endMs": 35540,
+      "text": "reported, and what maintainers concluded."
+    },
+    {
+      "startMs": 35700,
+      "endMs": 37739,
+      "text": "Here is the whole product."
+    },
+    {
+      "startMs": 37739,
+      "endMs": 40888,
+      "text": "The example stack is already in the box."
+    },
+    {
+      "startMs": 40888,
+      "endMs": 42487,
+      "text": "One click."
+    },
+    {
+      "startMs": 42487,
+      "endMs": 46092,
+      "text": "The report is on screen in ninety-nine milliseconds."
+    },
+    {
+      "startMs": 46092,
+      "endMs": 47727,
+      "text": "No account."
+    },
+    {
+      "startMs": 47727,
+      "endMs": 49173,
+      "text": "No token."
+    },
+    {
+      "startMs": 49333,
+      "endMs": 51516,
+      "text": "Jellyfin comes first."
+    },
+    {
+      "startMs": 51516,
+      "endMs": 54252,
+      "text": "Two users reported that upgrading to twelve"
+    },
+    {
+      "startMs": 54252,
+      "endMs": 57370,
+      "text": "point four silently reset hardware acceleration."
+    },
+    {
+      "startMs": 57370,
+      "endMs": 60567,
+      "text": "A red stamp: not in the release notes."
+    },
+    {
+      "startMs": 60567,
+      "endMs": 62333,
+      "text": "Open the notes."
+    },
+    {
+      "startMs": 62333,
+      "endMs": 65194,
+      "text": "Sixty-three words of bugfixes."
+    },
+    {
+      "startMs": 65194,
+      "endMs": 67775,
+      "text": "And here are their exact words, linked to the"
+    },
+    {
+      "startMs": 67775,
+      "endMs": 70873,
+      "text": "issue, each checked word for word against the source."
+    },
+    {
+      "startMs": 71033,
+      "endMs": 72723,
+      "text": "How to recover."
+    },
+    {
+      "startMs": 72723,
+      "endMs": 78024,
+      "text": "Stay on twelve point three and back up encoding dot xml before you upgrade."
+    },
+    {
+      "startMs": 78024,
+      "endMs": 80464,
+      "text": "One click copies the step."
+    },
+    {
+      "startMs": 80464,
+      "endMs": 83204,
+      "text": "Now watch: reload the page."
+    },
+    {
+      "startMs": 83204,
+      "endMs": 86740,
+      "text": "The report and your compose come back exactly as they were."
+    },
+    {
+      "startMs": 86900,
+      "endMs": 89227,
+      "text": "Not every report is settled."
+    },
+    {
+      "startMs": 89227,
+      "endMs": 91980,
+      "text": "Gitea's card shows a live dispute."
+    },
+    {
+      "startMs": 91980,
+      "endMs": 95045,
+      "text": "The reporter says: breaking change."
+    },
+    {
+      "startMs": 95045,
+      "endMs": 98374,
+      "text": "The maintainer says: it has a migration."
+    },
+    {
+      "startMs": 98374,
+      "endMs": 100958,
+      "text": "Both sides are quoted and linked."
+    },
+    {
+      "startMs": 100958,
+      "endMs": 103470,
+      "text": "Stackcheck shows the argument."
+    },
+    {
+      "startMs": 103470,
+      "endMs": 105340,
+      "text": "It does not pick a winner."
+    },
+    {
+      "startMs": 105500,
+      "endMs": 107839,
+      "text": "Now paste a real stack."
+    },
+    {
+      "startMs": 107839,
+      "endMs": 112659,
+      "text": "Paperless-ngx has two reports, and the maintainers rejected both."
+    },
+    {
+      "startMs": 112659,
+      "endMs": 116866,
+      "text": "They render as weak signals, with the maintainer's own words."
+    },
+    {
+      "startMs": 116866,
+      "endMs": 119342,
+      "text": "Never as confirmed breaks."
+    },
+    {
+      "startMs": 119342,
+      "endMs": 121907,
+      "text": "Weak evidence stays visibly weak."
+    },
+    {
+      "startMs": 122067,
+      "endMs": 126882,
+      "text": "This paste carries one deliberately corrupted quote, our own self-test."
+    },
+    {
+      "startMs": 126882,
+      "endMs": 130572,
+      "text": "The gate drops it and counts it: one claim dropped."
+    },
+    {
+      "startMs": 130572,
+      "endMs": 134070,
+      "text": "Nothing renders unless its words match the source."
+    },
+    {
+      "startMs": 134070,
+      "endMs": 137240,
+      "text": "Every number on screen is a real gate decision."
+    },
+    {
+      "startMs": 137400,
+      "endMs": 139054,
+      "text": "Stackcheck."
+    },
+    {
+      "startMs": 139054,
+      "endMs": 141218,
+      "text": "Paste a compose file."
+    },
+    {
+      "startMs": 141218,
+      "endMs": 144035,
+      "text": "See what actually broke when people upgraded each"
+    },
+    {
+      "startMs": 144035,
+      "endMs": 146507,
+      "text": "pinned image, before you touch your stack."
+    }
+  ]
+}

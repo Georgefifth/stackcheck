@@ -1,0 +1,19 @@
+1
+00:00:00,100 --> 00:00:02,021
+You run a homelab.
+
+2
+00:00:01,971 --> 00:00:05,060
+Your compose file pins every image.
+
+3
+00:00:05,060 --> 00:00:07,620
+Tonight you want to bump a few of them.
+
+4
+00:00:07,620 --> 00:00:10,384
+The release notes say bugfixes.
+
+5
+00:00:10,384 --> 00:00:16,286
+What they leave out is already waiting in the issue tracker, filed by people who upgraded before you.

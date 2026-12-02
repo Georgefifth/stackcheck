@@ -1,0 +1,23 @@
+1
+00:00:00,100 --> 00:00:02,333
+Jellyfin comes first.
+
+2
+00:00:02,283 --> 00:00:08,137
+Two users reported that upgrading to twelve point four silently reset hardware acceleration.
+
+3
+00:00:08,137 --> 00:00:11,334
+A red stamp: not in the release notes.
+
+4
+00:00:11,334 --> 00:00:13,100
+Open the notes.
+
+5
+00:00:13,100 --> 00:00:15,961
+Sixty-three words of bugfixes.
+
+6
+00:00:15,961 --> 00:00:21,862
+And here are their exact words, linked to the issue, each checked word for word against the source.

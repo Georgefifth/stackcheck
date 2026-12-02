@@ -1,0 +1,62 @@
+[
+  {
+    "id": "photo-open",
+    "kind": "slide",
+    "vo": "You run a homelab. Your compose file pins every image. Tonight you want to bump a few of them. The release notes say bugfixes. What they leave out is already waiting in the issue tracker, filed by people who upgraded before you.",
+    "minSeconds": 14
+  },
+  {
+    "id": "flow",
+    "kind": "slide",
+    "vo": "Stackcheck does three things. It reads the pinned image tags in your compose file. It matches each version to real issue reports. Then a quote gate drops any claim that is not verbatim in its source. What survives is evidence: what users reported, and what maintainers concluded.",
+    "minSeconds": 18
+  },
+  {
+    "id": "s-a",
+    "kind": "live",
+    "segment": "s-a",
+    "vo": "Here is the whole product. The example stack is already in the box. One click. The report is on screen in ninety-nine milliseconds. No account. No token.",
+    "minSeconds": 9
+  },
+  {
+    "id": "s-b",
+    "kind": "live",
+    "segment": "s-b",
+    "vo": "Jellyfin comes first. Two users reported that upgrading to twelve point four silently reset hardware acceleration. A red stamp: not in the release notes. Open the notes. Sixty-three words of bugfixes. And here are their exact words, linked to the issue, each checked word for word against the source.",
+    "minSeconds": 18
+  },
+  {
+    "id": "s-c",
+    "kind": "live",
+    "segment": "s-c",
+    "vo": "How to recover. Stay on twelve point three and back up encoding dot xml before you upgrade. One click copies the step. Now watch: reload the page. The report and your compose come back exactly as they were.",
+    "minSeconds": 14
+  },
+  {
+    "id": "s-d1",
+    "kind": "live",
+    "segment": "s-d1",
+    "vo": "Not every report is settled. Gitea's card shows a live dispute. The reporter says: breaking change. The maintainer says: it has a migration. Both sides are quoted and linked. Stackcheck shows the argument. It does not pick a winner.",
+    "minSeconds": 13
+  },
+  {
+    "id": "s-d2",
+    "kind": "live",
+    "segment": "s-d2",
+    "vo": "Now paste a real stack. Paperless-ngx has two reports, and the maintainers rejected both. They render as weak signals, with the maintainer's own words. Never as confirmed breaks. Weak evidence stays visibly weak.",
+    "minSeconds": 13
+  },
+  {
+    "id": "s-d3",
+    "kind": "live",
+    "segment": "s-d3",
+    "vo": "This paste carries one deliberately corrupted quote, our own self-test. The gate drops it and counts it: one claim dropped. Nothing renders unless its words match the source. Every number on screen is a real gate decision.",
+    "minSeconds": 13
+  },
+  {
+    "id": "closing",
+    "kind": "slide",
+    "vo": "Stackcheck. Paste a compose file. See what actually broke when people upgraded each pinned image, before you touch your stack.",
+    "minSeconds": 8
+  }
+]

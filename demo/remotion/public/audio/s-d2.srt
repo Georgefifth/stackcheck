@@ -1,0 +1,19 @@
+1
+00:00:00,100 --> 00:00:02,489
+Now paste a real stack.
+
+2
+00:00:02,439 --> 00:00:07,259
+Paperless-ngx has two reports, and the maintainers rejected both.
+
+3
+00:00:07,259 --> 00:00:11,466
+They render as weak signals, with the maintainer's own words.
+
+4
+00:00:11,466 --> 00:00:13,942
+Never as confirmed breaks.
+
+5
+00:00:13,942 --> 00:00:16,706
+Weak evidence stays visibly weak.

@@ -1,21 +1,8 @@
 {
   "stage": 5,
   "title": "Independent review",
-  "exit": 1,
-  "at": "2026-12-02T15:39:08+00:00",
-  "failed": [
-    {
-      "check": "fresh-clone test passed",
-      "detail": "run scripts/fresh_clone_test.sh"
-    },
-    {
-      "check": "fresh-clone test ran on the current commit",
-      "detail": "tested none, HEAD is 5b286acc"
-    },
-    {
-      "check": "every fixture has a recorded result (failures included)",
-      "detail": "11 results for 10 fixtures"
-    }
-  ],
+  "exit": 0,
+  "at": "2026-12-02T15:41:07+00:00",
+  "failed": [],
   "human": []
 }
