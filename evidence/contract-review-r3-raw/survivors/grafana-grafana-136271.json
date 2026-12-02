@@ -1,0 +1,126 @@
+{
+  "url": "https://api.github.com/repos/grafana/grafana/issues/136271",
+  "repository_url": "https://api.github.com/repos/grafana/grafana",
+  "labels_url": "https://api.github.com/repos/grafana/grafana/issues/136271/labels{/name}",
+  "comments_url": "https://api.github.com/repos/grafana/grafana/issues/136271/comments",
+  "events_url": "https://api.github.com/repos/grafana/grafana/issues/136271/events",
+  "html_url": "https://github.com/grafana/grafana/issues/136271",
+  "id": 6078096484,
+  "node_id": "I_kwDOAOaWjc8AAAABakhkZA",
+  "number": 136271,
+  "title": "Dashboards: browse view's quota check returns 501 and logs an error on every page load (OSS 13.3.0)",
+  "user": {
+    "login": "abnotus",
+    "id": 146918937,
+    "node_id": "U_kgDOCMHOGQ",
+    "avatar_url": "https://avatars.githubusercontent.com/u/146918937?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/abnotus",
+    "html_url": "https://github.com/abnotus",
+    "followers_url": "https://api.github.com/users/abnotus/followers",
+    "following_url": "https://api.github.com/users/abnotus/following{/other_user}",
+    "gists_url": "https://api.github.com/users/abnotus/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/abnotus/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/abnotus/subscriptions",
+    "organizations_url": "https://api.github.com/users/abnotus/orgs",
+    "repos_url": "https://api.github.com/users/abnotus/repos",
+    "events_url": "https://api.github.com/users/abnotus/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/abnotus/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 70176318,
+      "node_id": "MDU6TGFiZWw3MDE3NjMxOA==",
+      "url": "https://api.github.com/repos/grafana/grafana/labels/type/bug",
+      "name": "type/bug",
+      "color": "d73a4a",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 257674271,
+      "node_id": "MDU6TGFiZWwyNTc2NzQyNzE=",
+      "url": "https://api.github.com/repos/grafana/grafana/labels/area/backend/api",
+      "name": "area/backend/api",
+      "color": "c7def8",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 2835272226,
+      "node_id": "MDU6TGFiZWwyODM1MjcyMjI2",
+      "url": "https://api.github.com/repos/grafana/grafana/labels/type/regression",
+      "name": "type/regression",
+      "color": "d73a4a",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 7450580076,
+      "node_id": "LA_kwDOAOaWjc8AAAABvBbUbA",
+      "url": "https://api.github.com/repos/grafana/grafana/labels/automated-triage",
+      "name": "automated-triage",
+      "color": "ededed",
+      "default": false,
+      "description": null,
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 2,
+  "created_at": "2026-10-28T11:33:24Z",
+  "updated_at": "2026-12-01T16:26:21Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "NONE",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": null,
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### What happened?\n\nAfter upgrading to 13.3.0, every page load of the dashboard browser logs two error-level lines:\n\n```\nlogger=context ... level=error msg=\"Request Completed\" method=GET path=/apis/quotas.grafana.app/v0alpha1/namespaces/default/usage status=501\n```\n\n`useQuotaLimits` (`public/app/features/browse-dashboards/hooks/useQuotaLimits.ts`) always calls `useGetUsageQuery` for dashboards and folders. On the server, `GetQuotaUsage` in `pkg/storage/unified/resource/server.go` returns 501 (\"overrides service not configured on resource server\") whenever `[unified_storage] overrides_path` is unset, which is the default for a self-hosted instance. The request logger records each 501 at error level, so anything alerting on Grafana's error lines fires on every visit.\n\nWorkaround: setting `[unified_storage] overrides_path` (here through `GF_UNIFIED_STORAGE_OVERRIDES_PATH`) to a file containing `overrides: {}` makes the API answer with the default limits, and the errors stop. Confirmed by browsing the UI afterwards, with no 501s logged.\n\n\n### What did you expect to happen?\n\nNo request to a quota API that the instance isn't configured to serve, or a non-error response when quotas aren't configured.\n\n### Did this work before?\n\nYes. 13.2.4 logged no quota 501s over the previous 10 days of normal use.\n\n### How do we reproduce it?\n\n1. Run `grafana/grafana:13.3.0` with default settings (no `[unified_storage] overrides_path`).\n2. Open the dashboard browser, or any dashboard.\n3. Grafana's log shows two `status=501` lines for `/apis/quotas.grafana.app/v0alpha1/namespaces/default/usage` per page load.\n\n### Is the bug inside a dashboard panel?\n\nNo\n\n### Environment (with versions)?\n\nGrafana: 13.3.0 (commit 6f8ce3c693b493043ebcd4787566d2b6b118b0f0), OSS, SQLite\nOS: host Ubuntu 26.04 (arm64); Grafana runs in the official Docker image\nBrowser: Firefox 159.0\n\n### Grafana platform?\n\nDocker\n\n### Datasource(s)?\n\n_No response_",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/grafana/grafana/issues/136271/reactions",
+    "total_count": 2,
+    "+1": 2,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/grafana/grafana/issues/136271/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}
