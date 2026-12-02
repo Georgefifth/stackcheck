@@ -1,0 +1,95 @@
+[
+  {
+    "text": "After upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, `/config/encoding.xml` was rewritten with `<HardwareAccelerationType>none</HardwareAccelerationType>` although NVIDIA NVENC hardware acceleration was configured and working before the upgrade. All transcodes silently fell back to `libx264` on the CPU (~350% CPU usage, stuttering playback) with no warning in the logs or the dashboard.",
+    "link": "https://github.com/jellyfin/jellyfin/issues/18584",
+    "kind": "quote",
+    "from": "example"
+  },
+  {
+    "text": "I can confirm this.",
+    "link": "https://github.com/jellyfin/jellyfin/issues/18584#issuecomment-6602027720",
+    "kind": "quote",
+    "from": "example"
+  },
+  {
+    "text": "Missing documentation of breaking change in release notes v1.26.0",
+    "link": "https://github.com/go-gitea/gitea/issues/37390",
+    "kind": "quote",
+    "from": "example"
+  },
+  {
+    "text": "After upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, `/config/encoding.xml` was rewritten with `<HardwareAccelerationType>none</HardwareAccelerationType>` although NVIDIA NVENC hardware acceleration was configured and working before the upgrade. All transcodes silently fell back to `libx264` on the CPU (~350% CPU usage, stuttering playback) with no warning in the logs or the dashboard.",
+    "link": "https://github.com/jellyfin/jellyfin/issues/18584",
+    "kind": "quote",
+    "from": "representative"
+  },
+  {
+    "text": "I can confirm this.",
+    "link": "https://github.com/jellyfin/jellyfin/issues/18584#issuecomment-6602027720",
+    "kind": "quote",
+    "from": "representative"
+  },
+  {
+    "text": "After upgrading from 13.1.4 to 13.3.1, every public (shared) dashboard page GET /public-dashboards/:accessToken returns HTTP 500 with the error page \"Failed to get settings\".",
+    "link": "https://github.com/grafana/grafana/issues/138872",
+    "kind": "quote",
+    "from": "representative"
+  },
+  {
+    "text": "After updating to Immich v3.4.0, the telemetry endpoints (`IMMICH_API_METRICS_PORT` default 8081, `IMMICH_MICROSERVICES_METRICS_PORT` default 8082) are only bound to loopback inside the `immich-server` container. Prometheus running in another container on the same Docker network gets \"connection refused\".",
+    "link": "https://github.com/immich-app/immich/issues/33194",
+    "kind": "quote",
+    "from": "representative"
+  },
+  {
+    "text": "After upgrading from 1.36.0 to 1.37.0 (and confirmed still present on 1.37.1), login via the web vault (browser) hangs indefinitely on the \"unlocking\" spinner and never completes.",
+    "link": "https://github.com/dani-garcia/vaultwarden/issues/7530",
+    "kind": "quote",
+    "from": "representative"
+  },
+  {
+    "text": "After the update to 3.4.2 my custom fields are missing.",
+    "link": "https://github.com/paperless-ngx/paperless-ngx/issues/14747",
+    "kind": "quote",
+    "from": "representative"
+  },
+  {
+    "text": "After upgrading the Docker image to `ghcr.io/paperless-ngx/paperless-ngx:3.5.0`, the container fails during startup inside the `init-migrations` s6 service and exits immediately.",
+    "link": "https://github.com/paperless-ngx/paperless-ngx/issues/14795",
+    "kind": "quote",
+    "from": "representative"
+  },
+  {
+    "text": "From our perspective, both of these changes introduce breaking behavior.",
+    "link": "https://github.com/go-gitea/gitea/issues/37390#issuecomment-4306472480",
+    "role": "Reporters said",
+    "kind": "verdict",
+    "from": "example"
+  },
+  {
+    "text": "have a migration for the change, so that it will not be considered as a break change.",
+    "link": "https://github.com/go-gitea/gitea/issues/37390#issuecomment-4306422003",
+    "role": "Maintainers said",
+    "kind": "verdict",
+    "from": "example"
+  },
+  {
+    "text": "The steps described do not reproduce anything",
+    "link": "https://github.com/paperless-ngx/paperless-ngx/issues/14747#issuecomment-6826531928",
+    "role": "maintainers could not reproduce this and closed it as not a bug",
+    "kind": "verdict",
+    "from": "representative"
+  },
+  {
+    "text": "For me it was different - I was using VA-API with AMD for the past releases and now after upgrading to 12.4 it was suddenly changed to AMF instead, which didn't work in the container (at least that's what the UI said, didn't check the xml).",
+    "link": "https://github.com/jellyfin/jellyfin/issues/18584#issuecomment-6603811526",
+    "kind": "related",
+    "from": "example"
+  },
+  {
+    "text": "For me it was different - I was using VA-API with AMD for the past releases and now after upgrading to 12.4 it was suddenly changed to AMF instead, which didn't work in the container (at least that's what the UI said, didn't check the xml).",
+    "link": "https://github.com/jellyfin/jellyfin/issues/18584#issuecomment-6603811526",
+    "kind": "related",
+    "from": "representative"
+  }
+]

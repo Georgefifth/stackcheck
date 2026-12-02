@@ -1,0 +1,42 @@
+[
+  {
+    "name": "retest-check2-two-quotes-linked",
+    "ok": true,
+    "detail": "[\"https://github.com/jellyfin/jellyfin/issues/18584\",\"https://github.com/jellyfin/jellyfin/issues/18584#issuecomment-6602027720\"]"
+  },
+  {
+    "name": "retest-edge1-empty-message",
+    "ok": true,
+    "detail": "{\"error\":\"Paste a docker compose file — the part with image: lines\",\"value\":\"\"}"
+  },
+  {
+    "name": "retest-edge10-clipboard",
+    "ok": true,
+    "detail": "clipboard=\"stay on jellyfin/jellyfin:12.3 and back up /config/encoding.xml before upgrading to 12.4\" | button=Copied|Copy the re-pin step"
+  },
+  {
+    "name": "retest-check5-14747",
+    "ok": false,
+    "detail": "{\"weakClass\":\"report report-weak\",\"chip\":\"reported once, not confirmed\",\"quote\":\"After the update to 3.4.2 my custom fields are missing.\",\"quoteLink\":\"https://github.com/paperless-ngx/paperless-ngx/issues/14747\",\"verified\":\"quote checked against the issue body, word for word\",\"verdictLine\":\"maintainers could not reproduce this and closed it as not a bug\",\"maintainerQuote\":\"The steps described do not reproduce anything\",\"maintainerLink\":\"https://github.com/paperless-ngx/paperless-ngx/issues/14747"
+  },
+  {
+    "name": "retest-check5-14795",
+    "ok": true,
+    "detail": "{\"weakClass\":\"report report-weak\",\"chip\":\"reported once, not confirmed\",\"quote\":\"After upgrading the Docker image to `ghcr.io/paperless-ngx/paperless-ngx:3.5.0`, the container fails during startup inside the `init-migrations` s6 service and exits immediately.\",\"quoteLink\":\"https://github.com/paperless-ngx/paperless-ngx/issues/14795\",\"verified\":\"quote checked against the issue body, word for word\",\"verdictLine\":\"maintainers classified this as a user configuration error\",\"stateLine\":\"closed as not"
+  },
+  {
+    "name": "retest-check5-excluded-from-count",
+    "ok": true,
+    "detail": "weak signals only"
+  },
+  {
+    "name": "retest-empty-token-fresh-report",
+    "ok": true,
+    "detail": "Add a read-only token first."
+  },
+  {
+    "name": "retest-edge9-fullwidth",
+    "ok": true,
+    "detail": "{\"scrollW\":390,\"cardW\":358,\"boxW\":324,\"pillW\":324,\"pillH\":48,\"boxFillsForm\":true,\"pillFillsForm\":true,\"boxFillsCard\":true}"
+  }
+]

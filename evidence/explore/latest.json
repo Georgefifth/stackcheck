@@ -1,8 +1,8 @@
 {
-  "url": "http://127.0.0.1:5173",
+  "url": "http://localhost:5173",
   "seed": 42,
   "steps_per_viewport": 20,
-  "checked_at": "2026-12-02T13:59:55.631Z",
+  "checked_at": "2026-12-02T14:23:47.641Z",
   "viewports": [
     {
       "viewport": "desktop",
@@ -272,5 +272,5 @@
   "status": "ok",
   "reproduced": null,
   "flaky_warning": false,
-  "replay_command": "node scripts/browser/explore.mjs \"http://127.0.0.1:5173\" --seed 42 --steps 20 --out \"/home/yap/Test/Zyrelyx/evidence/explore\""
+  "replay_command": "node scripts/browser/explore.mjs \"http://localhost:5173\" --seed 42 --steps 20 --out \"evidence/explore\""
 }

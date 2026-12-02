@@ -1,0 +1,267 @@
+[
+  {
+    "name": "edge6-preloaded-example",
+    "ok": true,
+    "detail": "[object Object]"
+  },
+  {
+    "name": "check1-demo-under-10s",
+    "ok": true,
+    "detail": "[object Object]"
+  },
+  {
+    "name": "check1-console-clean",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "check2-count-2-users",
+    "ok": true,
+    "detail": "2 users reported hardware acceleration silently reset · how to recover"
+  },
+  {
+    "name": "check2-two-quotes-linked-verified",
+    "ok": false,
+    "detail": "[{\"text\":\"After upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, `/config/encoding.xml` was rewritten with `<HardwareAccelerationType>none</HardwareAccelerationType>` although NVIDIA NVENC hardware acceleration was configured and working before the upgrade. All transcodes silently fell back to `libx264` on the CPU (~350% CPU usage, stuttering playback) with no warning in the "
+  },
+  {
+    "name": "check2-quotes-visible-no-expand",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "check2-stamp",
+    "ok": true,
+    "detail": "Not in the release notes"
+  },
+  {
+    "name": "check2-notes-evidence-beside",
+    "ok": true,
+    "detail": "What the v12.4 release notes say (63 words)"
+  },
+  {
+    "name": "check2-repin-step",
+    "ok": true,
+    "detail": "stay on jellyfin/jellyfin:12.3 and back up /config/encoding.xml before upgrading to 12.4"
+  },
+  {
+    "name": "check2-related-not-counted",
+    "ok": true,
+    "detail": "Related report, not counted: “For me it was different - I was using VA-API with AMD for the past releases and now after "
+  },
+  {
+    "name": "check2-notes-body-63-words",
+    "ok": true,
+    "detail": "63 words | # :rocket: Jellyfin Server 12.4\n\nWe are pleased to announce the latest stable release of Jellyfin, version 12.4! This mi"
+  },
+  {
+    "name": "check5-gitea-dispute",
+    "ok": true,
+    "detail": "{\"chip\":\"disputed report\",\"verdictLine\":\"maintainers and reporters disagree here\",\"sides\":[{\"who\":\"Reporters said\",\"quote\":\"From our perspective, both of these changes introduce breaking behavior.\",\"link\":\"https://github.com/go-gitea/gitea/issues/37390#issuecomment-4306472480\"},{\"who\":\"Maintainers said\",\"quote\":\"have a migration for the change, so that it will not be considered as a break change.\""
+  },
+  {
+    "name": "check6-every-card-verdict",
+    "ok": true,
+    "detail": "[{\"service\":\"jellyfin\",\"hasVerdict\":true,\"verdictText\":\"no maintainer verdict yet\"},{\"service\":\"gitea\",\"hasVerdict\":true,\"verdictText\":\"maintainers and reporters disagree here\"},{\"service\":\"nginx\",\"hasVerdict\":true,\"verdictText\":\"no maintainer verdict yet\"},{\"service\":\"redis\",\"hasVerdict\":true,\"verdictText\":\"no maintainer verdict yet\"},{\"service\":\"postgres\",\"hasVerdict\":true,\"verdictText\":\"no main"
+  },
+  {
+    "name": "check7-cached-footer",
+    "ok": true,
+    "detail": "{\"dataLabel\":\"cached as of 2026-12-02\",\"tokenControl\":true,\"dropCounter\":\"Claims dropped by the quote check: 0\",\"quoteRule\":\"Every claim shown here matches a real issue word for word: a quote is kept only if it is a contiguous substring of the stored raw source text after whitespace runs are collapsed to single spaces.\",\"liveWording\":false}"
+  },
+  {
+    "name": "check7-drop-counter-example",
+    "ok": true,
+    "detail": "Claims dropped by the quote check: 0"
+  },
+  {
+    "name": "check7-invalid-token-plain-keeps-cached",
+    "ok": true,
+    "detail": "{\"afterInvalid\":{\"message\":\"GitHub did not accept that token. Showing saved results instead.\",\"dataLabel\":\"cached as of 2026-12-02\",\"summary\":\"Checked 5 services — 2 with reports\",\"liveWording\":false},\"github\":[]}"
+  },
+  {
+    "name": "check7-empty-token-message",
+    "ok": false,
+    "detail": "GitHub did not accept that token. Showing saved results instead."
+  },
+  {
+    "name": "edge5-counts-equal-cards",
+    "ok": true,
+    "detail": "{\"rendered\":5,\"summaryServices\":5,\"summaryWith\":2,\"withFindings\":2}"
+  },
+  {
+    "name": "edge10-copy-repin-clipboard",
+    "ok": false,
+    "detail": "clipboard=\"CLIPBOARD-ERROR: NotAllowedError: Failed to execute 'readText' on 'Clipboard': Read permission denied.\" expected=\"stay on jellyfin/jellyfin:12.3 and back up /config/encoding.xml before upgrading to 12.4\""
+  },
+  {
+    "name": "edge3-five-cards",
+    "ok": true,
+    "detail": "grafana,immich-server,jellyfin,paperless-ngx,vaultwarden"
+  },
+  {
+    "name": "edge3-summary-4-confirmed",
+    "ok": true,
+    "detail": "Checked 5 services — 4 with reports"
+  },
+  {
+    "name": "edge3-subline-weak-only",
+    "ok": true,
+    "detail": "1 more card has only rejected reports, so it is not counted as breaks."
+  },
+  {
+    "name": "edge3-exactly-4-confirmed-cards",
+    "ok": true,
+    "detail": "grafana,immich-server,jellyfin,vaultwarden"
+  },
+  {
+    "name": "check5-paperless-weak-only",
+    "ok": false,
+    "detail": "{\"status\":\"service-card service-weak\",\"chip\":\"weak signals only\",\"verdicts\":[\"maintainers could not reproduce this and closed it as not a bug\",\"maintainers classified this as a user configuration error\"]}"
+  },
+  {
+    "name": "check5-14747-verdict",
+    "ok": true,
+    "detail": "[{\"line\":\"maintainers could not reproduce this and closed it as not a bug\",\"quotes\":[\"The steps described do not reproduce anything\"],\"links\":[\"https://github.com/paperless-ngx/paperless-ngx/issues/14747#issuecomment-6826531928\"]},{\"line\":\"maintainers classified this as a user configuration error\",\"quotes\":[],\"links\":[]}]"
+  },
+  {
+    "name": "check5-14795-verdict",
+    "ok": true,
+    "detail": "[\"maintainers could not reproduce this and closed it as not a bug\",\"maintainers classified this as a user configuration error\"]"
+  },
+  {
+    "name": "check5-weak-chips",
+    "ok": false,
+    "detail": "weak signals only,reported once, not confirmed,reported once, not confirmed"
+  },
+  {
+    "name": "check3-repin-per-finding-card",
+    "ok": true,
+    "detail": "[]"
+  },
+  {
+    "name": "edge3-expected-reports-surface",
+    "ok": true,
+    "detail": "[\"https://github.com/jellyfin/jellyfin/issues/18584\",\"https://github.com/jellyfin/jellyfin/issues/18584#issuecomment-6602027720\",\"https://github.com/grafana/grafana/issues/138872\",\"https://github.com/immich-app/immich/issues/33194\",\"https://github.com/dani-garcia/vaultwarden/issues/7530\",\"https://github.com/paperless-ngx/paperless-ngx/issues/14747\",\"https://github.com/paperless-ngx/paperless-ngx/i"
+  },
+  {
+    "name": "edge3-jellyfin-2-users",
+    "ok": true,
+    "detail": "2 users reported hardware acceleration silently reset · how to recover"
+  },
+  {
+    "name": "check6-representative-verdicts",
+    "ok": true,
+    "detail": "[]"
+  },
+  {
+    "name": "representative-console-clean",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "check4-real-report-renders",
+    "ok": true,
+    "detail": "set the version back to grafana/grafana:13.1.4 before upgrading to 13.3.1."
+  },
+  {
+    "name": "check4-corrupted-claim-absent",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "check4-drop-counter-real",
+    "ok": true,
+    "detail": "Claims dropped by the quote check: 1"
+  },
+  {
+    "name": "edge4-no-124-findings",
+    "ok": true,
+    "detail": "{\"summary\":\"Checked 5 services — 3 with reports\",\"status\":\"service-card service-none\",\"message\":\"No reports for this upgrade. The newest saved report is for 12.4.\",\"quoteText\":null,\"stamp\":null}"
+  },
+  {
+    "name": "edge4-version-matched-not-repo-wide",
+    "ok": true,
+    "detail": "Checked 5 services — 3 with reports"
+  },
+  {
+    "name": "edge1-empty-message",
+    "ok": false,
+    "detail": ""
+  },
+  {
+    "name": "edge1-message-and-kept",
+    "ok": true,
+    "detail": "{\"error\":\"Paste a docker compose file — the part with image: lines\",\"kept\":\"this is just some prose, not yaml\",\"ariaInvalid\":\"true\"}"
+  },
+  {
+    "name": "edge2-mixed",
+    "ok": true,
+    "detail": "{\"summary\":\"Checked 2 services — 1 with reports\",\"jfStatus\":\"service-card service-finding\",\"jfStamp\":\"Not in the release notes\",\"ngMessage\":\"No saved reports for this service yet\"}"
+  },
+  {
+    "name": "edge7-nothing-reported",
+    "ok": true,
+    "detail": "{\"empty\":\"Nothing reported for these versions\\nResults come from saved data fetched 2026-12-02.\",\"dataLabel\":\"cached as of 2026-12-02\",\"findings\":0,\"summary\":\"Checked 2 services — 0 with reports\"}"
+  },
+  {
+    "name": "edge8-plain-error-retry",
+    "ok": true,
+    "detail": "{\"h1\":\"The check did not finish\",\"lede\":\"The check could not finish. The server may be offline. Try again.\",\"retry\":true}"
+  },
+  {
+    "name": "edge8-retry-works",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "edge11-progress-names-services",
+    "ok": true,
+    "detail": "[\"Checking grafana…\",\"Checking jellyfin…\",\"Checking immich-server…\"]"
+  },
+  {
+    "name": "edge9-mobile-input",
+    "ok": false,
+    "detail": "{\"scrollW\":390,\"innerW\":390,\"boxW\":324,\"pillW\":324,\"pillH\":48,\"boxFullWidth\":false,\"pillFullWidth\":false,\"ledeSize\":\"16px\"}"
+  },
+  {
+    "name": "edge9-mobile-report",
+    "ok": true,
+    "detail": "{\"scrollW\":390,\"minBody\":16,\"overflow\":false}"
+  },
+  {
+    "name": "probe-double-click",
+    "ok": true,
+    "detail": "console: "
+  },
+  {
+    "name": "probe-200-services",
+    "ok": true,
+    "detail": "{\"cards\":200,\"summary\":\"Checked 200 services — 0 with reports\",\"ms\":1180}"
+  },
+  {
+    "name": "probe-200-console",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "probe-untagged-image",
+    "ok": true,
+    "detail": "{\"status\":\"service-card service-unpinned\",\"message\":\"No exact version pinned — add a tag after the image name to check reports\"}"
+  },
+  {
+    "name": "probe-keyboard-enter-submits",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "probe-focus-visible",
+    "ok": true,
+    "detail": "{\"outline\":\"solid\",\"outlineWidth\":\"2px\",\"boxShadow\":false}"
+  },
+  {
+    "name": "probe-back-keeps-compose",
+    "ok": true,
+    "detail": ""
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "from": "example",
+    "kind": "quote",
+    "issue": "18584",
+    "link": "https://github.com/jellyfin/jellyfin/issues/18584",
+    "quote": "After upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, `/config/enco",
+    "verified": true,
+    "where": "jellyfin-search.json body"
+  },
+  {
+    "from": "example",
+    "kind": "quote",
+    "issue": "18584",
+    "link": "https://github.com/jellyfin/jellyfin/issues/18584#issuecomment-6602027720",
+    "quote": "I can confirm this.",
+    "verified": true,
+    "where": "jellyfin-18584-comments.json body"
+  },
+  {
+    "from": "example",
+    "kind": "quote",
+    "issue": "37390",
+    "link": "https://github.com/go-gitea/gitea/issues/37390",
+    "quote": "Missing documentation of breaking change in release notes v1.26.0",
+    "verified": true,
+    "where": "gitea-37390-issue.json title"
+  },
+  {
+    "from": "representative",
+    "kind": "quote",
+    "issue": "18584",
+    "link": "https://github.com/jellyfin/jellyfin/issues/18584",
+    "quote": "After upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, `/config/enco",
+    "verified": true,
+    "where": "jellyfin-search.json body"
+  },
+  {
+    "from": "representative",
+    "kind": "quote",
+    "issue": "18584",
+    "link": "https://github.com/jellyfin/jellyfin/issues/18584#issuecomment-6602027720",
+    "quote": "I can confirm this.",
+    "verified": true,
+    "where": "jellyfin-18584-comments.json body"
+  },
+  {
+    "from": "representative",
+    "kind": "quote",
+    "issue": "138872",
+    "link": "https://github.com/grafana/grafana/issues/138872",
+    "quote": "After upgrading from 13.1.4 to 13.3.1, every public (shared) dashboard page GET /public-da",
+    "verified": true,
+    "where": "grafana-search.json body"
+  },
+  {
+    "from": "representative",
+    "kind": "quote",
+    "issue": "33194",
+    "link": "https://github.com/immich-app/immich/issues/33194",
+    "quote": "After updating to Immich v3.4.0, the telemetry endpoints (`IMMICH_API_METRICS_PORT` defaul",
+    "verified": true,
+    "where": "immich-search.json body"
+  },
+  {
+    "from": "representative",
+    "kind": "quote",
+    "issue": "7530",
+    "link": "https://github.com/dani-garcia/vaultwarden/issues/7530",
+    "quote": "After upgrading from 1.36.0 to 1.37.0 (and confirmed still present on 1.37.1), login via t",
+    "verified": true,
+    "where": "vaultwarden-search.json body"
+  },
+  {
+    "from": "representative",
+    "kind": "quote",
+    "issue": "14747",
+    "link": "https://github.com/paperless-ngx/paperless-ngx/issues/14747",
+    "quote": "After the update to 3.4.2 my custom fields are missing.",
+    "verified": true,
+    "where": "paperless-ngx-search.json body"
+  },
+  {
+    "from": "representative",
+    "kind": "quote",
+    "issue": "14795",
+    "link": "https://github.com/paperless-ngx/paperless-ngx/issues/14795",
+    "quote": "After upgrading the Docker image to `ghcr.io/paperless-ngx/paperless-ngx:3.5.0`, the conta",
+    "verified": true,
+    "where": "paperless-ngx-search.json body"
+  },
+  {
+    "from": "example",
+    "kind": "verdict",
+    "issue": "37390",
+    "link": "https://github.com/go-gitea/gitea/issues/37390#issuecomment-4306472480",
+    "quote": "From our perspective, both of these changes introduce breaking behavior.",
+    "verified": true,
+    "where": "gitea-37390-comments.json body"
+  },
+  {
+    "from": "example",
+    "kind": "verdict",
+    "issue": "37390",
+    "link": "https://github.com/go-gitea/gitea/issues/37390#issuecomment-4306422003",
+    "quote": "have a migration for the change, so that it will not be considered as a break change.",
+    "verified": true,
+    "where": "gitea-37390-comments.json body"
+  },
+  {
+    "from": "representative",
+    "kind": "verdict",
+    "issue": "14747",
+    "link": "https://github.com/paperless-ngx/paperless-ngx/issues/14747#issuecomment-6826531928",
+    "quote": "The steps described do not reproduce anything",
+    "verified": true,
+    "where": "paperless-14747-comments.json body"
+  },
+  {
+    "from": "example",
+    "kind": "related",
+    "issue": "18584",
+    "link": "https://github.com/jellyfin/jellyfin/issues/18584#issuecomment-6603811526",
+    "quote": "For me it was different - I was using VA-API with AMD for the past releases and now after ",
+    "verified": true,
+    "where": "jellyfin-18584-comments.json body"
+  },
+  {
+    "from": "representative",
+    "kind": "related",
+    "issue": "18584",
+    "link": "https://github.com/jellyfin/jellyfin/issues/18584#issuecomment-6603811526",
+    "quote": "For me it was different - I was using VA-API with AMD for the past releases and now after ",
+    "verified": true,
+    "where": "jellyfin-18584-comments.json body"
+  }
+]

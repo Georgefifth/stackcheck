@@ -138,7 +138,7 @@ input[type="password"] {
 }
 
 textarea {
-  min-height: 218px;
+  min-height: 234px;
   resize: none;
   font-family: var(--font-data);
   font-size: 16px;
@@ -148,6 +148,7 @@ textarea {
   overflow-wrap: normal;
   word-break: normal;
   overflow-x: auto;
+  overflow-y: auto;
   overscroll-behavior-inline: contain;
 }
 
@@ -759,7 +760,7 @@ input[type="password"] {
   }
 
   .check-card textarea {
-    height: 218px;
+    height: 234px;
     min-height: 0;
   }
 

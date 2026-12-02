@@ -1,0 +1,9 @@
+{
+  "probe": "refresh-mid-action",
+  "onCheckScreen": true,
+  "composeShown": "services:\n  jellyfin:\n    image: jellyfin/jellyfin:12.3\n  gitea:\n    image: gitea/gitea:1.25.4\n  nginx:\n    image: nginx:1.27\n  redis:\n    image: redis:7.2\n  postgres:\n    image: postgres:16.4\n",
+  "isExample": true,
+  "pastedSurvived": false,
+  "broken": false,
+  "finding": "F5 during a check returns to the input screen preloaded with the Example; the pasted compose is discarded (P3)"
+}

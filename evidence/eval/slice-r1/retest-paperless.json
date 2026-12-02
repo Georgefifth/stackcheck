@@ -1,0 +1,29 @@
+{
+  "status": "service-card service-weak",
+  "cardChip": "weak signals only",
+  "countLabel": "2 reports, not confirmed — custom fields missing after the update",
+  "reports": [
+    {
+      "weakClass": "report report-weak",
+      "chip": "reported once, not confirmed",
+      "quote": "After the update to 3.4.2 my custom fields are missing.",
+      "quoteLink": "https://github.com/paperless-ngx/paperless-ngx/issues/14747",
+      "verified": "quote checked against the issue body, word for word",
+      "verdictLine": "maintainers could not reproduce this and closed it as not a bug",
+      "maintainerQuote": "The steps described do not reproduce anything",
+      "maintainerLink": "https://github.com/paperless-ngx/paperless-ngx/issues/14747#issuecomment-6826531928",
+      "stateLine": "closed as not planned · labels: not a bug · close state on GitHub",
+      "repin": null
+    },
+    {
+      "weakClass": "report report-weak",
+      "chip": "reported once, not confirmed",
+      "quote": "After upgrading the Docker image to `ghcr.io/paperless-ngx/paperless-ngx:3.5.0`, the container fails during startup inside the `init-migrations` s6 service and exits immediately.",
+      "quoteLink": "https://github.com/paperless-ngx/paperless-ngx/issues/14795",
+      "verified": "quote checked against the issue body, word for word",
+      "verdictLine": "maintainers classified this as a user configuration error",
+      "stateLine": "closed as not planned · labels: not a bug, ai · close state on GitHub",
+      "repin": null
+    }
+  ]
+}

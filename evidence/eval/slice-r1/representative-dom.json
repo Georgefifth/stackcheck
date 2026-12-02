@@ -1,0 +1,181 @@
+{
+  "summary": "Checked 5 services — 4 with reports",
+  "subline": "1 more card has only rejected reports, so it is not counted as breaks.",
+  "dropCounter": "Claims dropped by the quote check: 1",
+  "dataLabel": "cached as of 2026-12-02",
+  "cards": [
+    {
+      "service": "jellyfin",
+      "image": "jellyfin/jellyfin:12.3",
+      "status": "service-card service-finding",
+      "chip": "confirmed report",
+      "countLabel": "2 users reported hardware acceleration silently reset · how to recover",
+      "message": null,
+      "repin": "stay on jellyfin/jellyfin:12.3 and back up /config/encoding.xml before upgrading to 12.4",
+      "quotes": [
+        {
+          "text": "After upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, `/config/encoding.xml` was rewritten with `<HardwareAccelerationType>none</HardwareAccelerationType>` although NVIDIA NVENC hardware acceleration was configured and working before the upgrade. All transcodes silently fell back to `libx264` on the CPU (~350% CPU usage, stuttering playback) with no warning in the logs or the dashboard.",
+          "link": "https://github.com/jellyfin/jellyfin/issues/18584"
+        },
+        {
+          "text": "I can confirm this.",
+          "link": "https://github.com/jellyfin/jellyfin/issues/18584#issuecomment-6602027720"
+        }
+      ],
+      "verdicts": [
+        {
+          "line": "no maintainer verdict yet",
+          "quotes": [],
+          "links": []
+        }
+      ],
+      "chips": []
+    },
+    {
+      "service": "grafana",
+      "image": "grafana/grafana:13.1.4",
+      "status": "service-card service-finding",
+      "chip": "confirmed report",
+      "countLabel": "1 user reported public dashboard pages returning HTTP 500 · how to recover",
+      "message": null,
+      "repin": "set the version back to grafana/grafana:13.1.4 before upgrading to 13.3.1.",
+      "quotes": [
+        {
+          "text": "After upgrading from 13.1.4 to 13.3.1, every public (shared) dashboard page GET /public-dashboards/:accessToken returns HTTP 500 with the error page \"Failed to get settings\".",
+          "link": "https://github.com/grafana/grafana/issues/138872"
+        }
+      ],
+      "verdicts": [
+        {
+          "line": "no maintainer verdict yet",
+          "quotes": [],
+          "links": []
+        }
+      ],
+      "chips": []
+    },
+    {
+      "service": "immich-server",
+      "image": "ghcr.io/immich-app/immich-server:v3.1.0",
+      "status": "service-card service-finding",
+      "chip": "confirmed report",
+      "countLabel": "1 user reported monitoring ports reachable only inside the container · how to recover",
+      "message": null,
+      "repin": "set the version back to ghcr.io/immich-app/immich-server:v3.1.0 before upgrading to v3.4.0.",
+      "quotes": [
+        {
+          "text": "After updating to Immich v3.4.0, the telemetry endpoints (`IMMICH_API_METRICS_PORT` default 8081, `IMMICH_MICROSERVICES_METRICS_PORT` default 8082) are only bound to loopback inside the `immich-server` container. Prometheus running in another container on the same Docker network gets \"connection refused\".",
+          "link": "https://github.com/immich-app/immich/issues/33194"
+        }
+      ],
+      "verdicts": [
+        {
+          "line": "maintainers closed this as completed · close state on GitHub",
+          "quotes": [],
+          "links": []
+        }
+      ],
+      "chips": []
+    },
+    {
+      "service": "vaultwarden",
+      "image": "vaultwarden/server:1.36.0",
+      "status": "service-card service-finding",
+      "chip": "confirmed report",
+      "countLabel": "1 user reported web vault login hanging · how to recover",
+      "message": null,
+      "repin": "re-pin vaultwarden/server:1.36.0 (current tag) before upgrading",
+      "quotes": [
+        {
+          "text": "After upgrading from 1.36.0 to 1.37.0 (and confirmed still present on 1.37.1), login via the web vault (browser) hangs indefinitely on the \"unlocking\" spinner and never completes.",
+          "link": "https://github.com/dani-garcia/vaultwarden/issues/7530"
+        }
+      ],
+      "verdicts": [
+        {
+          "line": "maintainers closed this as completed · close state on GitHub",
+          "quotes": [],
+          "links": []
+        }
+      ],
+      "chips": []
+    },
+    {
+      "service": "paperless-ngx",
+      "image": "ghcr.io/paperless-ngx/paperless-ngx:3.3.0",
+      "status": "service-card service-weak",
+      "chip": "weak signals only",
+      "countLabel": "2 reports, not confirmed — custom fields missing after the update",
+      "message": null,
+      "repin": null,
+      "quotes": [
+        {
+          "text": "After the update to 3.4.2 my custom fields are missing.",
+          "link": "https://github.com/paperless-ngx/paperless-ngx/issues/14747"
+        },
+        {
+          "text": "After upgrading the Docker image to `ghcr.io/paperless-ngx/paperless-ngx:3.5.0`, the container fails during startup inside the `init-migrations` s6 service and exits immediately.",
+          "link": "https://github.com/paperless-ngx/paperless-ngx/issues/14795"
+        }
+      ],
+      "verdicts": [
+        {
+          "line": "maintainers could not reproduce this and closed it as not a bug",
+          "quotes": [
+            "The steps described do not reproduce anything"
+          ],
+          "links": [
+            "https://github.com/paperless-ngx/paperless-ngx/issues/14747#issuecomment-6826531928"
+          ]
+        },
+        {
+          "line": "maintainers classified this as a user configuration error",
+          "quotes": [],
+          "links": []
+        }
+      ],
+      "chips": [
+        "weak signals only",
+        "reported once, not confirmed",
+        "reported once, not confirmed"
+      ]
+    }
+  ],
+  "allQuotes": [
+    {
+      "text": "After upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, `/config/encoding.xml` was rewritten with `<HardwareAccelerationType>none</HardwareAccelerationType>` although NVIDIA NVENC hardware acceleration was configured and working before the upgrade. All transcodes silently fell back to `libx264` on the CPU (~350% CPU usage, stuttering playback) with no warning in the logs or the dashboard.",
+      "link": "https://github.com/jellyfin/jellyfin/issues/18584",
+      "kind": null
+    },
+    {
+      "text": "I can confirm this.",
+      "link": "https://github.com/jellyfin/jellyfin/issues/18584#issuecomment-6602027720",
+      "kind": "(issue comment)"
+    },
+    {
+      "text": "After upgrading from 13.1.4 to 13.3.1, every public (shared) dashboard page GET /public-dashboards/:accessToken returns HTTP 500 with the error page \"Failed to get settings\".",
+      "link": "https://github.com/grafana/grafana/issues/138872",
+      "kind": null
+    },
+    {
+      "text": "After updating to Immich v3.4.0, the telemetry endpoints (`IMMICH_API_METRICS_PORT` default 8081, `IMMICH_MICROSERVICES_METRICS_PORT` default 8082) are only bound to loopback inside the `immich-server` container. Prometheus running in another container on the same Docker network gets \"connection refused\".",
+      "link": "https://github.com/immich-app/immich/issues/33194",
+      "kind": null
+    },
+    {
+      "text": "After upgrading from 1.36.0 to 1.37.0 (and confirmed still present on 1.37.1), login via the web vault (browser) hangs indefinitely on the \"unlocking\" spinner and never completes.",
+      "link": "https://github.com/dani-garcia/vaultwarden/issues/7530",
+      "kind": null
+    },
+    {
+      "text": "After the update to 3.4.2 my custom fields are missing.",
+      "link": "https://github.com/paperless-ngx/paperless-ngx/issues/14747",
+      "kind": null
+    },
+    {
+      "text": "After upgrading the Docker image to `ghcr.io/paperless-ngx/paperless-ngx:3.5.0`, the container fails during startup inside the `init-migrations` s6 service and exits immediately.",
+      "link": "https://github.com/paperless-ngx/paperless-ngx/issues/14795",
+      "kind": null
+    }
+  ]
+}

@@ -145,13 +145,13 @@ function ReportScreen({
             </button>
           </div>
           <p className="small-note">Used for this check only. Never saved.</p>
-          {result.token_error ? (
-            <p className="token-message" role="status">
-              {result.token_error}
-            </p>
-          ) : tokenMessage ? (
+          {tokenMessage ? (
             <p className="token-message" role="status">
               {tokenMessage}
+            </p>
+          ) : result.token_error ? (
+            <p className="token-message" role="status">
+              {result.token_error}
             </p>
           ) : null}
         </form>
@@ -233,7 +233,13 @@ function CheckScreen({
 }
 
 export default function App() {
-  const [compose, setCompose] = useState(EXAMPLE_COMPOSE);
+  const [compose, setCompose] = useState(() => {
+    try {
+      return window.localStorage.getItem("stackcheck.compose") || EXAMPLE_COMPOSE;
+    } catch {
+      return EXAMPLE_COMPOSE;
+    }
+  });
   const [phase, setPhase] = useState<Phase>("check");
   const [result, setResult] = useState<CheckResult | null>(null);
   const [badInput, setBadInput] = useState("");
@@ -241,6 +247,14 @@ export default function App() {
   const [progressIndex, setProgressIndex] = useState(0);
   const [progressNames, setProgressNames] = useState<string[]>([]);
   const [liveBusy, setLiveBusy] = useState(false);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem("stackcheck.compose", compose);
+    } catch {
+      // Storage can be unavailable (private mode); the paste still works in-session.
+    }
+  }, [compose]);
 
   useEffect(() => {
     if (phase !== "loading" || progressNames.length < 2) return;

@@ -1,0 +1,88 @@
+[
+  {
+    "pass": "desktop",
+    "step": "landing",
+    "ok": true,
+    "loadMs": 977,
+    "firstScreenText": [
+      "Stackcheck",
+      "See what actually broke when people upgraded each pinned image",
+      "Paste a docker compose file and see what users reported after each upgrade, with the exact words and the version to go back to.",
+      "Docker compose file",
+      "Example",
+      "Enter checks, Shift+Enter adds a line.",
+      "2026-12-02",
+      "Check this stack"
+    ],
+    "buttons": [
+      {
+        "text": "Check this stack",
+        "w": 280,
+        "h": 52
+      }
+    ]
+  },
+  {
+    "pass": "desktop",
+    "step": "report",
+    "ok": true,
+    "reportMs": 99,
+    "foldText": [
+      "Stackcheck",
+      "Checked 5 services — 2 with reports",
+      "jellyfin",
+      "jellyfin/jellyfin:12.3",
+      "confirmed report",
+      "2 users reported",
+      "Not in the release notes",
+      "What the v12.4 release notes say (63 words)",
+      "After upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, `/config/encoding.xml` was rewritten with `<HardwareAccelerationType>none</HardwareAccelerationType>` although NVIDIA NVENC hardware acceleration was configured and working before the upgrade. All transcodes silently fell back to `libx264` on the CPU (~350% CPU usage, stuttering playback) with no warning in the logs or the dashboard.",
+      "I can confirm this.",
+      "(issue comment)",
+      "Related report, not counted:",
+      "what the project maintainers concluded"
+    ],
+    "consoleErrors": []
+  },
+  {
+    "pass": "mobile",
+    "step": "landing",
+    "ok": true,
+    "loadMs": 887,
+    "firstScreenText": [
+      "Stackcheck",
+      "See what actually broke when people upgraded each pinned image",
+      "Paste a docker compose file and see what users reported after each upgrade, with the exact words and the version to go back to.",
+      "Docker compose file",
+      "Example",
+      "Enter checks, Shift+Enter adds a line.",
+      "2026-12-02",
+      "Check this stack"
+    ],
+    "buttons": [
+      {
+        "text": "Check this stack",
+        "w": 324,
+        "h": 48
+      }
+    ]
+  },
+  {
+    "pass": "mobile",
+    "step": "report",
+    "ok": true,
+    "reportMs": 73,
+    "foldText": [
+      "Stackcheck",
+      "Checked 5 services — 2 with reports",
+      "jellyfin",
+      "jellyfin/jellyfin:12.3",
+      "confirmed report",
+      "2 users reported",
+      "Not in the release notes",
+      "What the v12.4 release notes say (63 words)",
+      "After upgrading (docker image pull + container recreate) to Jellyfin 12.4.0, `/config/encoding.xml` was rewritten with `<HardwareAccelerationType>none</HardwareAccelerationType>` although NVIDIA NVENC hardware acceleration was configured and working before the upgrade. All transcodes silently fell back to `libx264` on the CPU (~350% CPU usage, stuttering playback) with no warning in the logs or the dashboard."
+    ],
+    "consoleErrors": []
+  }
+]

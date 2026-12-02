@@ -1,0 +1,13 @@
+{
+  "before": {
+    "linkInFold": true,
+    "linkText": "how to recover",
+    "linkTop": 275
+  },
+  "after": {
+    "repinInFold": true,
+    "repinTop": 248,
+    "text": "stay on jellyfin/jellyfin:12.3 and back up /config/encoding.xml before upgrading to 12.4"
+  },
+  "pass": true
+}
