@@ -3,7 +3,7 @@
 - stage: 1
 - check that kept failing: gate 1, "idea {ID} is supported by the independent review" (evidence-first path)
 - attempts: 3
-- status: open
+- status: resolved
 
 ## What was tried
 
@@ -23,6 +23,10 @@ Two viable paths, both human-gated (do not run another unilateral discovery roun
 2. A non-devtool scene sourced from the human's own life or domain — a workflow of a non-technical community that the OSS/MCP ecosystem does not serve, where the demand evidence must still be public and first-hand. This is the only search direction where two adversarial sweeps plausibly cannot produce a shipped mechanism, because no builder population is looking there.
 
 For any future round, change the search protocol first: before drafting a dossier, adversarially search the MECHANISM (not the use case) across npm, PyPI, NuGet, pub.dev, crates.io, Go packages, Product Hunt, MCP directories, GitHub topics and arXiv; read the top incumbents' own documentation before stating what they lack; and treat any "unclaimed" phrasing as a hypothesis to falsify, not a feature.
+
+## Resolution (2026-12-02)
+
+Resolved via the postmortem's path 1 (the repositioned STACKCHECK bet), with all three preconditions discharged: (a) the same-day uncurated recall check PASSED (evidence/recall-check.md — 23 maintainer-surviving breakage reports of 50 candidates across 5 uncurated services, two verified release-note omissions); (b) the token precondition was designed out of the judged path — verified cached fixtures plus a server response cache and a client-side cache carry the instant demo, with a user-provided read-only token as optional live enrichment; (c) every card is framed "N users reported" with maintainer verdicts and disputes as first-class data (labels, close reason, dispute comments). Round 4 made no unclaimed-mechanism claim, cited UpgradeRiskAnalyzer, augur, landmines and palier as absorbed prior art, and won a `supported` verdict from the independent cross-check (evaluation/idea-cross-check.md, vultr/glm-5.3). The root-cause lesson is now baked into pipeline/stages/01-ideation.md and the skills: absorb proven mechanisms, beat on friction, never chase obscure "unclaimed" mechanisms.
 
 ## Rule proposal (optional, if statically preventable)
 

@@ -1,10 +1,8 @@
 {
   "stage": 1,
   "title": "Idea selection",
-  "exit": 10,
-  "at": "2026-12-02T07:01:54+00:00",
+  "exit": 0,
+  "at": "2026-12-02T11:11:00+00:00",
   "failed": [],
-  "human": [
-    "No idea cleared the evidence and product review. Start a new discovery round or stop."
-  ]
+  "human": []
 }

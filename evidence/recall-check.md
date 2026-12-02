@@ -2,7 +2,7 @@
 
 - date: 2026-12-02 (same day as the round-4 dossier)
 - question: does issue-mining surface real post-upgrade breakage reports on five UNCURATED pinned services, with manageable false positives?
-- verdict: PASS — real breakage reports surfaced on 5/5 services (bar was >=1); 24/50 candidates were true positives on a deliberately broad query; two "documented in issues, not in release notes" cases were verified verbatim (the product's core claim)
+- verdict: PASS — real breakage reports surfaced on 5/5 services (bar was >=1); 23/50 candidates were true positives surviving maintainer scrutiny (<=46% precision) on one deliberately broad query; two "documented in issues, not in release notes" cases were verified verbatim (the product's core claim); one candidate (paperless-ngx#14795) was rejected by maintainers as a user configuration error and is retained only as a maintainer-verdict fixture (see "Mandatory fix applied")
 - method note: services were chosen BEFORE any issue search, by a fixed rule, to avoid curating known hits
 
 ## Selection rule (fixed before searching)
@@ -24,11 +24,15 @@ Classification: a candidate is a TRUE POSITIVE (TP) when the report ties concret
 | grafana/grafana | 3 | 7 | #138872 (regression 13.1.4 -> 13.3.1), #137970 (13.3.1 dashboard layout regression), #136271 (OSS 13.3.0 quota-check 501) |
 | immich-app/immich | 6 | 4 | #33743 (v3.1.0 -> v3.4.2 startup failure in migration), #33427 (startup break after base-images #409), #33343 (v3.4.1 temp-file blowup), #33269 (v3.4.1 blank timeline without SSE4.1), #33194 (v3.4.0 metrics ports loopback-only), #33188 (v3.4.0 boot failure) |
 | jellyfin/jellyfin | 5 | 5 | #18661 (12.x blocked by Windows Smart App Control), #18658 (12.1.0/12.4.0 album-artist regression), #18648 (12.4.0 start failure on low disk), #18619 (since 12.4 web player breaks), #18584 (12.4.0 migration resets hardware acceleration) |
-| paperless-ngx/paperless-ngx | 3 | 7 | #14795 (v3.5.0 container fails to start), #14747 (custom fields missing after update to 3.4.2), #14233 (release locks incompatible dependency pair) |
+| paperless-ngx/paperless-ngx | 2 | 8 | #14747 (custom fields missing after update to 3.4.2), #14233 (release locks incompatible dependency pair); #14795 reported a v3.5.0 startup failure but was maintainer-rejected (see below) |
 | dani-garcia/vaultwarden | 7 | 3 | #7876 (1.37.4 serde error), #7724 (1.37.2 SSO failure), #7631/#7618/#7607 (client 2026.08 compat break vs server 1.37.x), #7545 (1.37.x web-vault save hang), #7530 (1.37.0/1.37.1 login hang) |
-| **Total** | **24** | **26** | 48% precision on one broad phrase query |
+| **Total** | **23** | **27** | <=46% precision on one broad phrase query: 23 of 50 candidates survived maintainer scrutiny on the sample; 1 (#14795) was rejected by maintainers as a user configuration error |
 
 False positives are manageable: (a) 48% precision on a deliberately broad single query; (b) every TP names a version or an upgrade while most FPs name none — the product's pinned-version-match filter drops them; (c) the UI only emits a card when a version-matched report survives the quote-or-drop gate, so noise becomes "1 weak signal" rows, not cards.
+
+## Mandatory fix applied (2026-12-02, from the round-4 cross-check)
+
+The round-4 reviewer found one evidence-curation defect and its fix is binding on the product design: maintainer verdicts are first-class card data. (a) Every card shows maintainer verdicts — labels, `state_reason`, `closed_by`, in-thread maintainer comments — alongside user reports; (b) paperless-ngx#14795 is dropped as a card fixture and retained only as an explicitly maintainer-rejected weak-signal fixture (below); (c) the recall figure is restated honestly as "23 of 50 candidates survived maintainer scrutiny on the sample; 1 was rejected by maintainers as a user configuration error" (<=46% precision). Source: evaluation/idea-cross-check.md, "Mandatory fix before build"; raw verification in evidence/round4-cross-check-verification.md.
 
 ## Two verified "in issues, not in release notes" cases (uncurated)
 
@@ -53,7 +57,7 @@ Release notes (GitHub API `releases/tags/v3.4.0`, fetched 2026-12-02) are 1,909 
 ### Additional verbatim quotes retained as demo-fixture candidates
 
 - grafana/grafana#138872: "After upgrading from 13.1.4 to 13.3.1, every public (shared) dashboard page GET /public-dashboards/:accessToken returns HTTP 500 with the error page "Failed to get settings"." (https://github.com/grafana/grafana/issues/138872)
-- paperless-ngx/paperless-ngx#14795: "After upgrading the Docker image to `ghcr.io/paperless-ngx/paperless-ngx:3.5.0`, the container fails during startup inside the `init-migrations` s6 service and exits immediately." (https://github.com/paperless-ngx/paperless-ngx/issues/14795)
+- paperless-ngx/paperless-ngx#14795 — DOWNGRADED by the round-4 cross-check, not a card fixture: "After upgrading the Docker image to `ghcr.io/paperless-ngx/paperless-ngx:3.5.0`, the container fails during startup inside the `init-migrations` s6 service and exits immediately." (https://github.com/paperless-ngx/paperless-ngx/issues/14795) is real and quoted verbatim, but the issue is closed `not_planned` by maintainer shamoon with labels "not a bug" ("not a bug in paperless-ngx") and "ai" ("ai did this"), because the reporter's own diff commented out `PAPERLESS_APPS` (verified by the round-4 reviewer, evidence/round4-cross-check-verification.md). Retained only as the maintainer-rejected / maintainer-verdict fixture: any card for it must read "maintainers classified this as a user configuration error" and must never claim an upgrade regression.
 - paperless-ngx/paperless-ngx#14747: "After the update to 3.4.2 my custom fields are missing." (https://github.com/paperless-ngx/paperless-ngx/issues/14747)
 - dani-garcia/vaultwarden#7530: "After upgrading from 1.36.0 to 1.37.0 (and confirmed still present on 1.37.1), login via the web v[ault hangs]" (https://github.com/dani-garcia/vaultwarden/issues/7530)
 - dani-garcia/vaultwarden#7607: "Bitwarden clients since version 2026.8.0 fails" — 124-comment compatibility thread against server 1.37.x (https://github.com/dani-garcia/vaultwarden/issues/7607), the pinned-version-compat case.
@@ -64,4 +68,4 @@ Unauthenticated GitHub search (10 req/min) and core REST (60 req/h per IP) were 
 
 ## Conclusion vs the postmortem precondition
 
-PASS. The precondition required issue-mining to surface at least one real breakage report beyond the 3 curated cases with manageable false positives; it surfaced 24 across all five uncurated services, including two verified release-note-omission cases (Jellyfin v12.4, Immich v3.4.0) with exact quotes and grepped release notes. The residue is real: the mechanism is worth building even though it is not unclaimed (see evaluation/idea-cross-check.md and the prior-art absorb list in project/ideas.md).
+PASS. The precondition required issue-mining to surface at least one real breakage report beyond the 3 curated cases with manageable false positives; it surfaced 23 maintainer-surviving reports across all five uncurated services (plus one maintainer-rejected report, retained as a verdict fixture), including two verified release-note-omission cases (Jellyfin v12.4, Immich v3.4.0) with exact quotes and grepped release notes. The residue is real: the mechanism is worth building even though it is not unclaimed (see evaluation/idea-cross-check.md and the prior-art absorb list in project/ideas.md).
