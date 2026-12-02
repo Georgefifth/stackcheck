@@ -4,8 +4,8 @@ Frozen inputs: `candidates/candidate-1/` and `candidates/candidate-2/` are ident
 
 | Lane | Builder model (pipeline/profiles/vultr-review.json workers) | Workspace | Port | Start (UTC) | Stop (UTC) | Modern Web Guidance version |
 |---|---|---|---|---|---|---|
-| candidate-1 | vultr/deepseek-v4.1-flash-1017 | candidates/candidate-1 | 4183 | (recorded by builder) | (recorded by builder) | (recorded at install) |
-| candidate-2 | vultr/glm-5.3-flash | candidates/candidate-2 | 4184 | (recorded by builder) | (recorded by builder) | (recorded at install) |
+| candidate-1 | vultr/deepseek-v4.1-flash-1017 | candidates/candidate-1 | 4183 | (recorded by builder) | (recorded by builder) | 2026_11_26-0b45137d (installed 2026-12-02, `.agents/skills/modern-web-guidance`) |
+| candidate-2 | vultr/glm-5.3-flash | candidates/candidate-2 | 4184 | (recorded by builder) | (recorded by builder) | 2026_11_26-0b45137d (installed 2026-12-02, `.agents/skills/modern-web-guidance`) |
 
 Time budget: identical for both lanes — at most 45 minutes wall clock from each lane's recorded start, single build pass, then stop and report. No repair rounds at this stage (repairs happen only on the selected candidate).
 
