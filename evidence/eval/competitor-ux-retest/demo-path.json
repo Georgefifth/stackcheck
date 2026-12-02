@@ -1,0 +1,13 @@
+{
+  "summary": "Checked 5 services — 2 with reports",
+  "cardOrder": [
+    "jellyfin",
+    "gitea",
+    "nginx",
+    "redis",
+    "postgres"
+  ],
+  "jellyfinHeadingY": 185,
+  "renderMs": 79,
+  "consoleErrors": []
+}

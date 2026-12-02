@@ -1,0 +1,9 @@
+{
+  "samples": [
+    "0ms: Copy the re-pin step",
+    "100ms: Copied",
+    "reset at 2000ms after flip: Copy the re-pin step"
+  ],
+  "clipboard": "stay on jellyfin/jellyfin:12.3 and back up /config/encoding.xml before upgrading to 12.4",
+  "consoleMsgs": []
+}

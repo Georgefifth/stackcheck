@@ -1,0 +1,36 @@
+{
+  "summary": {
+    "y": 92,
+    "h": 36
+  },
+  "jellyfinHeading": {
+    "y": 209
+  },
+  "chip": {
+    "y": 211
+  },
+  "stamp": {
+    "y": 362,
+    "h": 28
+  },
+  "quotePanel": {
+    "y": 431,
+    "h": 212,
+    "bottom": 643
+  },
+  "confirmQuote": {
+    "y": 701
+  },
+  "related": {
+    "y": 814
+  },
+  "verdict": {
+    "y": 927
+  },
+  "repin": {
+    "y": 1002
+  },
+  "jellyfinCopyBtn": {
+    "y": 1039
+  }
+}

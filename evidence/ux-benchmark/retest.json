@@ -1,0 +1,98 @@
+{
+  "status": "compared",
+  "task": "Before upgrading a pinned docker compose stack, a homelabber wants to know what users actually reported after upgrading jellyfin/jellyfin from 12.3 to 12.4 and how to recover. Starting input: the 5-service compose stack with image: jellyfin/jellyfin:12.3 (ours: paste the compose file into STACKCHECK; manual ritual: knowing the pin is 12.3 and the newest release is 12.4, open the GitHub releases page and the repo's issue search). Expected useful outcome: learn that 2 users reported hardware acceleration silently resetting after the 12.4 upgrade, with verbatim quotes; see that this is not mentioned in the v12.4 release notes; and get a recovery step (stay on jellyfin/jellyfin:12.3, back up /config/encoding.xml).",
+  "viewport": "1366x625",
+  "model": "vultr/mimo-v2.6-flash",
+  "products": {
+    "ours": {
+      "kind": "ours",
+      "access": "observed",
+      "trace": "ours-after.md",
+      "captures": {
+        "image1": {
+          "state": "first",
+          "file": "ours-first-after.png",
+          "sha256": "44397d150a25336eac80c839b8f03bc2106daae638b8dfedd936cf915d03c2ec"
+        },
+        "image2": {
+          "state": "outcome",
+          "file": "ours-outcome-after.png",
+          "sha256": "249bec44e2a719050a18e4303aab148678787ced75c157add5537c539ca702f5"
+        }
+      },
+      "ratings": {
+        "hierarchy": {
+          "score": 4,
+          "observation": "The primary outcome is ordered to the top: the results open with the summary 'Checked 5 services — 4 with reports', and the flagship jellyfin card comes first in risk order with '2 users reported hardware acceleration silently reset' (y=275) and the red 'Not in the release notes' stamp plus release-notes evidence (y=362), all above the 625px fold; the landing screen states the whole task in one headline and a single 'Check this stack' CTA. The one hierarchy gap is the third expected outcome — the re-pin / backup recovery step — which sits at y=967 below the fold and needs a scroll.",
+          "evidence": "image2"
+        },
+        "craft": {
+          "score": 5,
+          "observation": "Coherent editorial layout at 1366x625: single-weight display headline, one-column label → textarea → helper → CTA stack with consistent gutters and radii, and on the results screen uniform card padding with matching pill badges ('confirmed report', 'Not in the release notes'), a dashed stamp row aligned to the card edge, and a monospace quote block that wraps without overflow.",
+          "evidence": "image1"
+        },
+        "feedback": {
+          "score": 4,
+          "observation": "The click on 'Check this stack' produces a clear state change: checked-service counts, the 'confirmed report' badge, the red stamp with 'What the v12.4 release notes say (63 words)', and a source link to issue #18584 all confirm what was found and where it came from; the visible 'Sort by risk' toggle reflects the new default ordering. Small issue: the first results screen offers no affordance pointing to the next action — the re-pin/backup step only appears after scrolling inside the card.",
+          "evidence": "browser trace"
+        },
+        "task friction": {
+          "score": 5,
+          "observation": "Four actions total (load, paste, click, read), no account or token, no per-service repetition: the user count, the verbatim quote and the notes-omission flag are all learned without scrolling, and the only residual movement is a single in-card scroll to reach the re-pin step — no unnecessary decisions, dead ends, or extra recovery detours.",
+          "evidence": "browser trace"
+        }
+      }
+    },
+    "manual-ritual": {
+      "kind": "competitor",
+      "access": "observed",
+      "trace": "competitor-1.md",
+      "captures": {
+        "image3": {
+          "state": "first",
+          "file": "github-first.png",
+          "sha256": "2a1424c78d7cfc6ff5730814ec0731d947d1595bf1b7172e7881d38340c1e3cb"
+        },
+        "image4": {
+          "state": "outcome",
+          "file": "github-outcome.png",
+          "sha256": "cd7c1e13268a3c5dc86b35d91d6a6f0690428e9a87229752892dc5d945f36060"
+        }
+      },
+      "ratings": {
+        "hierarchy": {
+          "score": 3,
+          "observation": "The entry screen (GitHub v12.4 release notes) foregrounds the changelog but offers no visual path to what users reported — the reader must independently decide to open Issues and search; the expected outcome's key elements (a '2 users reported' count, a 'not in the release notes' flag, a pre-upgrade recovery step) never surface as first-class content on any page. The issue page does make the primary report itself obvious, so the ritual works, just without hierarchy guidance.",
+          "evidence": "image3"
+        },
+        "craft": {
+          "score": 4,
+          "observation": "GitHub's typography, dividers and spacing are consistent and clean, but at the 1366x625 viewport the stacked global header, repo tab bar and page header consume roughly the top third of the screen, and the issue title wraps to three lines, pushing the report body and 'Reproduction steps' to the fold — coherent craft with a density problem at this size.",
+          "evidence": "image4"
+        },
+        "feedback": {
+          "score": 3,
+          "observation": "The issue search works without a sign-in wall and lands on #18584 in one step, and the issue page clearly shows Open state, author and the verbatim report the reader came for. However, nothing signals the release-notes omission or a reporter count, the 'Workaround' heading (y=1299) and confirming comment (y=1554) sit about two screens below the fold, and no pre-upgrade guidance exists anywhere — the reader is not shown what to do next until they scroll deep, with only GitHub's generic 'take a full backup' as a cue.",
+          "evidence": "browser trace"
+        },
+        "task friction": {
+          "score": 2,
+          "observation": "8 actions across 3 pages plus roughly two screens of scrolling per service, and the whole ritual must be repeated service-by-service across the 5-service stack; the count, the notes-omission flag and the pre-upgrade 'stay on 12.3 / back up /config/encoding.xml' step are all left for the user to infer, so the expected recovery outcome is only partially reachable.",
+          "evidence": "browser trace"
+        }
+      }
+    },
+    "landmine": {
+      "kind": "competitor",
+      "access": "blocked",
+      "trace": "competitor-2-landmine.md",
+      "reason": "Browser surface is a marketing page for a coding-agent lockfile tool; its only input, the 'Package and exact version' lookup, rejects docker compose image pins (\"jellyfin/jellyfin:12.3 is not an npm package name\", captured in the trace). The actual product paths (npx CLI scan, or the hosted MCP server added to an agent client) require installing a Node CLI or connecting an MCP client, so this task cannot be attempted in a browser session."
+    },
+    "palier": {
+      "kind": "competitor",
+      "access": "blocked",
+      "trace": "competitor-3-palier.md",
+      "reason": "Self-hosted Go binary / container that requires installation and Docker-socket access before it can do anything; the README states 'One Go binary, one container, the Docker socket' and the docs site offers no hosted demo, web app or browser version, so this task cannot be attempted in a browser session."
+    }
+  }
+}

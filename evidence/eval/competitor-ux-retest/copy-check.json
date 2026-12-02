@@ -1,0 +1,7 @@
+{
+  "before": "Copy the re-pin step",
+  "after": "Copy the re-pin step",
+  "clipboard": "stay on jellyfin/jellyfin:12.3 and back up /config/encoding.xml before upgrading to 12.4",
+  "toastLine": [],
+  "consoleErrors": []
+}

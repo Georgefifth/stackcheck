@@ -1,4 +1,4 @@
-import { Check, Copy, ExternalLink } from "lucide-react";
+import { ArrowDown, Check, Copy, ExternalLink } from "lucide-react";
 import type { Card, Quote, Report, Verdict } from "../types";
 
 function issueLink(quote: Quote, report: Report) {
@@ -122,11 +122,13 @@ function ReportBody({
   copiedId,
   onCopy,
   showHeading,
+  service,
 }: {
   report: Report;
   copiedId: string;
   onCopy: (id: string, text: string) => void;
   showHeading: boolean;
+  service: string;
 }) {
   const weak = report.classification === "weak";
   return (
@@ -170,7 +172,7 @@ function ReportBody({
       <VerdictBlock verdict={report.verdict} />
 
       {report.re_pin ? (
-        <div className="repin">
+        <div className="repin" id={`recover-${service}`}>
           <p className="label">set the version back</p>
           <p className="repin-text">{report.re_pin}</p>
           <button
@@ -197,6 +199,7 @@ export function ServiceCard({
   onCopy: (id: string, text: string) => void;
 }) {
   const lead = card.confirmed[0] || card.weak[0];
+  const firstRepin = [...card.confirmed, ...card.weak].find((report) => report.re_pin);
   return (
     <section className={`service-card service-${card.status}`} aria-labelledby={`service-${card.service}`}>
       <header className="service-head">
@@ -226,6 +229,22 @@ export function ServiceCard({
               · {card.confirmed.length + card.weak.length} reports below
             </span>
           ) : null}
+          {firstRepin ? (
+            <>
+              {" · "}
+              <a
+                href={`#recover-${card.service}`}
+                className="recovery-link"
+                onClick={(event) => {
+                  event.preventDefault();
+                  document.getElementById(`recover-${card.service}`)?.scrollIntoView({ block: "center" });
+                }}
+              >
+                how to recover
+                <ArrowDown size={14} aria-hidden="true" />
+              </a>
+            </>
+          ) : null}
         </p>
       ) : null}
 
@@ -244,6 +263,7 @@ export function ServiceCard({
           report={report}
           copiedId={copiedId}
           onCopy={onCopy}
+          service={card.service}
           showHeading={card.confirmed.length + card.weak.length > 1 || report.classification === "weak"}
         />
       ))}
@@ -253,6 +273,7 @@ export function ServiceCard({
           report={report}
           copiedId={copiedId}
           onCopy={onCopy}
+          service={card.service}
           showHeading={card.confirmed.length + card.weak.length > 1 || report.classification === "weak"}
         />
       ))}

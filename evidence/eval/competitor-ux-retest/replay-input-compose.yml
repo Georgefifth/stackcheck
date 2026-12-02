@@ -1,0 +1,11 @@
+services:
+  grafana:
+    image: grafana/grafana:13.1.4
+  jellyfin:
+    image: jellyfin/jellyfin:12.3
+  immich-server:
+    image: ghcr.io/immich-app/immich-server:v3.1.0
+  vaultwarden:
+    image: vaultwarden/server:1.36.0
+  paperless-ngx:
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.3.0

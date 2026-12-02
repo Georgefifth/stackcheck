@@ -1,0 +1,42 @@
+{
+  "builder_model": "vultr/deepseek-v4.1-flash-1017",
+  "builder_note": "Slice built by vultr/deepseek-v4.1-flash-1017; operator refinement followed the lane build. RETEST: results default to risk order (flagged breaks first), flag+notes evidence moved above the quotes per the direction's signature element.",
+  "task": "Before upgrading a pinned docker compose stack, a homelabber wants to know what users actually reported after upgrading jellyfin/jellyfin from 12.3 to 12.4 and how to recover. Starting input: the 5-service compose stack with image: jellyfin/jellyfin:12.3 (ours: paste the compose file into STACKCHECK; manual ritual: knowing the pin is 12.3 and the newest release is 12.4, open the GitHub releases page and the repo's issue search). Expected useful outcome: learn that 2 users reported hardware acceleration silently resetting after the 12.4 upgrade, with verbatim quotes; see that this is not mentioned in the v12.4 release notes; and get a recovery step (stay on jellyfin/jellyfin:12.3, back up /config/encoding.xml).",
+  "viewport": "1366x625",
+  "products": [
+    {
+      "id": "ours",
+      "kind": "ours",
+      "access": "observed",
+      "trace": "ours-after.md",
+      "screens": {
+        "first": "ours-first-after.png",
+        "outcome": "ours-outcome-after.png"
+      }
+    },
+    {
+      "id": "manual-ritual",
+      "kind": "competitor",
+      "access": "observed",
+      "trace": "competitor-1.md",
+      "screens": {
+        "first": "github-first.png",
+        "outcome": "github-outcome.png"
+      }
+    },
+    {
+      "id": "landmine",
+      "kind": "competitor",
+      "access": "blocked",
+      "trace": "competitor-2-landmine.md",
+      "reason": "Browser surface is a marketing page for a coding-agent lockfile tool; its only input, the 'Package and exact version' lookup, rejects docker compose image pins (\"jellyfin/jellyfin:12.3 is not an npm package name\", captured in the trace). The actual product paths (npx CLI scan, or the hosted MCP server added to an agent client) require installing a Node CLI or connecting an MCP client, so this task cannot be attempted in a browser session."
+    },
+    {
+      "id": "palier",
+      "kind": "competitor",
+      "access": "blocked",
+      "trace": "competitor-3-palier.md",
+      "reason": "Self-hosted Go binary / container that requires installation and Docker-socket access before it can do anything; the README states 'One Go binary, one container, the Docker socket' and the docs site offers no hosted demo, web app or browser version, so this task cannot be attempted in a browser session."
+    }
+  ]
+}

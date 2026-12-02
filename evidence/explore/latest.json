@@ -2,7 +2,7 @@
   "url": "http://127.0.0.1:5173",
   "seed": 42,
   "steps_per_viewport": 20,
-  "checked_at": "2026-12-02T13:51:33.469Z",
+  "checked_at": "2026-12-02T13:59:55.631Z",
   "viewports": [
     {
       "viewport": "desktop",
@@ -17,9 +17,10 @@
         },
         {
           "step": 2,
-          "action": "click",
-          "targetIdx": 5,
-          "label": "button:Check GitHub now"
+          "action": "fill",
+          "targetIdx": 6,
+          "value": "Test <>&\"' 日本語 🚀",
+          "label": "input:Read-only token"
         },
         {
           "step": 3,
@@ -30,14 +31,15 @@
         {
           "step": 4,
           "action": "click",
-          "targetIdx": 1,
-          "label": "button:Sort by risk"
+          "targetIdx": 2,
+          "label": "a:how to recover"
         },
         {
           "step": 5,
-          "action": "click",
-          "targetIdx": 5,
-          "label": "button:Check GitHub now"
+          "action": "fill",
+          "targetIdx": 6,
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "label": "input:Read-only token"
         },
         {
           "step": 6,
@@ -47,10 +49,9 @@
         },
         {
           "step": 7,
-          "action": "fill",
-          "targetIdx": 4,
-          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-          "label": "input:Read-only token"
+          "action": "click",
+          "targetIdx": 5,
+          "label": "button:Copy the re-pin step"
         },
         {
           "step": 8,
@@ -60,10 +61,9 @@
         },
         {
           "step": 9,
-          "action": "fill",
-          "targetIdx": 4,
-          "value": "Test <>&\"' 日本語 🚀",
-          "label": "input:Read-only token"
+          "action": "click",
+          "targetIdx": 5,
+          "label": "button:Copy the re-pin step"
         },
         {
           "step": 10,
@@ -164,22 +164,21 @@
         },
         {
           "step": 4,
-          "action": "fill",
-          "targetIdx": 4,
-          "value": "-999999",
-          "label": "input:Read-only token"
+          "action": "click",
+          "targetIdx": 5,
+          "label": "button:Copy the re-pin step"
         },
         {
           "step": 5,
           "action": "dblclick",
-          "targetIdx": 3,
-          "label": "button:Copy the re-pin step"
+          "targetIdx": 4,
+          "label": "a:how to recover"
         },
         {
           "step": 6,
           "action": "dblclick",
-          "targetIdx": 1,
-          "label": "button:Sort by risk"
+          "targetIdx": 2,
+          "label": "a:how to recover"
         },
         {
           "step": 7,
@@ -196,7 +195,7 @@
         {
           "step": 9,
           "action": "dblclick",
-          "targetIdx": 5,
+          "targetIdx": 7,
           "label": "button:Check GitHub now"
         },
         {
@@ -213,7 +212,7 @@
         {
           "step": 12,
           "action": "dblclick",
-          "targetIdx": 5,
+          "targetIdx": 7,
           "label": "button:Check GitHub now"
         },
         {
