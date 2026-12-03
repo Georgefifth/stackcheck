@@ -7,7 +7,7 @@ Every public claim (README, Devpost, video, UI) must trace to evidence here. `py
 | Release notes under-report breaking changes; the real reports live in issues (two verified omissions: Jellyfin v12.4's 63-word notes, Immich v3.4.0's 1,909-word notes) | evidence/recall-check.md | file |
 | The Jellyfin v12.4 card reads "2 users reported hardware acceleration silently reset", counted per the rule below | evidence/fixtures-raw/jellyfin-18584-comments.json | file |
 | Every rendered quote appears word for word in its linked source under the matching rule below | evidence/recall-check.md | file |
-| The quote-or-drop gate rejects a seeded corrupted quote | cd app && npm run test -- --run gate | cmd |
+| The quote-or-drop gate rejects a seeded corrupted quote (3 tests pass) | cd app && npm run test -- --run gate | cmd |
 | The example report appears 99 ms after the click (measured at slice evaluation; the sprint-01 re-check still completes in well under a second) | evaluation/slice-round-1.md | file |
 | Uncurated recall: 24 of 50 issue candidates tied breakage to an upgrade on the initial read (48%), 3 maintainer-rejected, 21 survived maintainer scrutiny (42%) across 5 uncurated services (one broad query) | evidence/recall-check.md | file |
 | Maintainer disputes and rejections are shown, never hidden (Gitea #37390 dispute, paperless-ngx #14795 maintainer rejection) | evidence/fixtures-raw/gitea-37390-comments.json | file |
@@ -20,6 +20,12 @@ Every public claim (README, Devpost, video, UI) must trace to evidence here. `py
 | On live re-check the quote-or-drop gate drops and counts a claim whose source text changed | evidence/live-mock/altered-comment.json | file |
 | A completed check survives F5 (report and compose restored within a 30-minute TTL) and "Reset to Example" clears it | evidence/sprint-01/persistence.json | file |
 | 69% of the demo video is real product footage (101.1 s live of 145.7 s, measured from the render timeline) | demo/remotion/src/timeline.json | file |
+| Final rendered demo MP4 (`submission/assets/demo.mp4`, 31.8 MiB / 33.4 MB, 145.7 s, 1920x1080) passes decode and silence audit | evidence/demo-audit/verification.json | file |
+| Deployed live on Vercel and reachable with zero login | https://stackcheck-zyrelyx.vercel.app | url |
+| Public GitHub repository reachable with MIT LICENSE and README | https://github.com/Georgefifth/stackcheck | url |
+| All 14 unit tests pass (parse, version matching, fixtures, quote-or-drop gate) | cd app && npm run test -- --run | cmd |
+| 10 of 10 real-input fixture cases pass (5 public compose sources + 5 edge/negative cases) | evaluation/fixture-results.md | file |
+| Zero console errors or warnings on the live Vercel URL via headless Chromium | evidence/probe/latest.json | file |
 
 ## Definitions (rules the on-screen quotes and numbers must follow)
 

@@ -2,25 +2,24 @@
 
 - hackathon: Zyrelyx
 - url: https://zyrelyx-global-ai-hackathon.devpost.com/
-- stage: 6
+- stage: 7
 - status: in_progress
 - human_confirmed_eligible: yes
 - human_approved_idea: yes
 - human_approved_slice: yes
-- human_approved_demo: no
+- human_approved_demo: yes
 - human_submitted: no
-- updated: 2026-12-02
+- updated: 2026-12-03
 
 ## Handoff
 
-STAGES 4-6 COMPLETE + LIVE DEPLOYED. `https://stackcheck-zyrelyx.vercel.app` is live and verified (`probe.mjs` 0 warnings, `/api/health` 200, `/api/check` 200). `python3 scripts/gate.py 4` EXIT 0, `python3 scripts/gate.py 5` EXIT 0; `python3 scripts/gate.py 6` EXIT 10 — WAITING ON HUMAN: `human_approved_demo` (watch `submission/assets/demo.mp4` once with sound, then set `human_approved_demo: yes` in STATE.md). Everything in git stays local (no git push yet) until you approve Stage 7.
+STAGE 7 SUBMISSION PACKAGE READY + PUBLIC DEPLOYED (`https://stackcheck-zyrelyx.vercel.app` + `https://github.com/Georgefifth/stackcheck`). `python3 scripts/gate.py 6` EXIT 0 (`human_approved_demo: yes`); `python3 scripts/gate.py 7` EXIT 10 — WAITING ONLY ON HUMAN: upload `submission/assets/demo.mp4` (145.7 s, 1080p) to YouTube/Vimeo as Public/Unlisted, paste the URL into `submission/fields.md`, submit on Devpost before Dec 7 10:30am IST, and set `human_submitted: yes`.
 
-THE HUMAN GATE (what to do now):
-1. Watch `submission/assets/demo.mp4` (145.69 s, 1920x1080, 33.4 MB) once with sound. Upgraded `demo-recorder` (`aspect-ratio: 16/9`, `object-fit: fill`, `{ type: "measure" }` DOM bounding boxes) so all 8 spotlight boxes align pixel-accurately with zero margin bleed or transition overlap. Set `human_approved_demo: yes` in STATE.md when satisfied.
-2. Stage 7 (next step): run `submission-pack` + `truthful-copy` for `submission/fields.md` and push the public repo before submitting on Devpost (live URL `https://stackcheck-zyrelyx.vercel.app` is already deployed and verified).
-3. Optional: the server-side LLM key / read-only GitHub token decisions (the judged demo needs neither).
-
-Exact state: live_url `https://stackcheck-zyrelyx.vercel.app` (Vercel production + `app/api/index.mjs` + `app/vercel.json`); demo `submission/assets/demo.mp4` 145.69 s / 1920x1080 / 33.4 MB (`verify-demo.mjs` ok: true, max voice silence 0.97 s, 0 suspicious gaps; all 8 spotlight midpoints + 30-frame contact sheet inspected); `demo/storyboard.md` 9 timed rows, 101.1 s live = 69%. Contracts: `contracts/sprint-01.md` 16/16 ticked (evaluation/sprint-01-round-1.md PASS 5/5/4/4/4/5), `contracts/slice.md` 18/18 ticked (check 7 closed via loopback mock). `evaluation/final-round-1.md` PASS (function=5 clarity=5 design=4 originality=4 craft=4 truth=5, p0=0 p1=0, stranger test 3rd PASS). `evidence/fresh-clone.json` ok on HEAD. claims ledger audited clean. Key files: project/config.json, project/pitch.md, README.md, app/README.md, project/claims.md, project/memory.md.
+Exact state:
+- Live URL: `https://stackcheck-zyrelyx.vercel.app` (verified 200 `/api/health`, `/api/check`, `probe.mjs` 0 warnings).
+- Public Repo: `https://github.com/Georgefifth/stackcheck` (MIT `LICENSE`, `README.md`, `app/README.md`, `fresh_clone_test.sh` ok on final HEAD).
+- Submission Pack: `submission/fields.md`, `submission/checklist.md`, `submission/assets/thumbnail.png` (3:2), `submission/assets/gallery-01..05.png` (all 3:2 live screenshots), `submission/assets/demo.mp4` (145.7 s, 1080p, 69% live).
+- Reminder: verify the Devpost `"Students only"` eligibility flag with organizer `zyrelyx@gmail.com` if any team member is not a student.
 
 AFTER the human approves the video: stage 7 (`pipeline/stages/07-submission.md`) — the submission pack from the `submission-pack` skill + truthful-copy, then the human-only Devpost submit. Feature freeze was Dec 4 10:30am IST; deadline Dec 7 10:30am IST.
 
